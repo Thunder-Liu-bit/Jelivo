@@ -19,9 +19,12 @@ Jelivo is an independently maintained, open-source fork of [Chevey339/Kelivo](ht
 
 Work through a long chat on your PC, then pick it up on your phone. New replies, edits, summaries and model settings can travel back over your local network. Organize chats in folders, archive them and find them later by searching their messages. History stays on your devices. Pairing requires no Jelivo account or relay server.
 
-![Android screens showing folders, a message with three revisions, and message search](docs/branding/organize.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/branding/screens/hero-en-dark.png">
+  <img src="docs/branding/screens/hero-en-light.png" width="100%" alt="Jelivo on Windows and Android showing the third revision of the same autumn walk request">
+</picture>
 
-<sub>Android screenshots with sample conversations. From left to right, collapsible folders, message revisions and scoped search.</sub>
+<sub>The same sample chat on Windows and Android. The desktop preview uses the current source. Version 1.0.0 still shows the previous title bar icon.</sub>
 
 ## Download and migrate
 
@@ -63,14 +66,13 @@ All three APKs require Android 7.0 (API 24) or later. Select the one matching yo
 
 > Settings can include API keys, OAuth credentials, custom headers and request bodies. Pair only devices you control and protect your invitation. Local permissions, workspace paths, backup passwords and pairing credentials stay local. Chats with attachments require consent on both sides. Keep a separate full backup.
 
-<details>
-<summary>See a sync report, three revisions of one message and the refreshed model list</summary>
+<p align="center">
+  <a href="docs/branding/screens/sync-report-en.png"><img src="docs/branding/screens/sync-report-en.png" width="31%" alt="Sync report for seven updated chats and three folders"></a>
+  <a href="docs/branding/screens/version-history-en.png"><img src="docs/branding/screens/version-history-en.png" width="31%" alt="Three revisions of the walking route request with the third selected"></a>
+  <a href="docs/branding/screens/models-en.png"><img src="docs/branding/screens/models-en.png" width="31%" alt="Four demo models in the model picker after reconnecting"></a>
+</p>
 
-![Android sync details, chat revisions and the model picker](docs/branding/sync.png)
-
-This example transferred seven chats and three folders. Three conflicting settings retained their local values on first contact. The model picker shows four models after reconnecting.
-
-</details>
+<sub>Seven chats and three folders synced in this demo. Expand a chat in the report to inspect all three revisions of the request. When the devices reconnected, the model list grew from three to four without a new message.</sub>
 
 ### Organize long conversations
 
@@ -78,6 +80,14 @@ This example transferred seven chats and three folders. Three conflicting settin
 - **Extended message search.** Kelivo already searches messages globally and by assistant. Jelivo adds folder and archive filters, including the option to show archived chats only.
 - **Summary branches.** Start from the last applicable summary and include messages and revisions through the selected message. You can also branch from the beginning. The source chat is preserved.
 - **Location links.** Copy a conversation or message link and paste it into in-app search. A device with the same history can open the location. The link contains identifiers only.
+
+<p align="center">
+  <a href="docs/branding/screens/folders-en.png"><img src="docs/branding/screens/folders-en.png" width="31%" alt="The Field notes assistant with Drafts collapsed and Reading and Trips expanded"></a>
+  <a href="docs/branding/screens/summary-branch-en.png"><img src="docs/branding/screens/summary-branch-en.png" width="31%" alt="Branch history dialog with a preview of the latest summary and an option to start from the beginning"></a>
+  <a href="docs/branding/screens/search-en.png"><img src="docs/branding/screens/search-en.png" width="31%" alt="Searching unarchived chats in Field notes for walk finds two titles and four messages"></a>
+</p>
+
+<sub>Branch from the latest summary in Trips to keep the three-kilometre limit in mind. Later, search for “walk” to find the route in unarchived messages. Select any screenshot to enlarge it.</sub>
 
 ### Interface and translation languages
 

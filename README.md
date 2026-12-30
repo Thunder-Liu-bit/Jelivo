@@ -19,9 +19,12 @@ Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独�
 
 在电脑上聊到一半，拿起手机接着问。回到电脑后，新的问答、编辑版本、压缩摘要和模型设置能通过局域网传回来。对话多了，可以按文件夹整理，归档暂时不用的记录，再按消息正文搜回来。聊天记录保存在本机，设备间同步无需注册 Jelivo 账号或自建中转服务器。
 
-![Jelivo 安卓版界面，按助手整理文件夹、切换同一条消息的三个版本，并搜索“散步”](docs/branding/organize.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/branding/screens/hero-zh-dark.png">
+  <img src="docs/branding/screens/hero-zh-light.png" width="100%" alt="Windows 和 Android 上的 Jelivo 同时打开「秋天的城市散步路线」，两端都选中了第 3 个消息版本">
+</picture>
 
-<sub>Android 版截图使用演示会话。从左至右依次是可折叠文件夹、消息版本切换和按范围搜索。</sub>
+<sub>同一段演示对话在 Windows 和 Android 上的效果。桌面截图取自当前源码，1.0.0 的标题栏仍显示旧图标。</sub>
 
 ## 下载与迁移
 
@@ -63,14 +66,13 @@ Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独�
 
 > 配置可能包含 API 密钥、OAuth 凭证、自定义请求头和请求体。请只配对自己的可信设备，保管好配对码。增量同步不复制本机工具授权、工作区目录、备份密码或配对凭证。含附件的会话需要双端同意。同步无法代替完整备份。
 
-<details>
-<summary>查看同步明细、同一条消息的三个版本和重连后的模型列表</summary>
+<p align="center">
+  <a href="docs/branding/screens/sync-report.png"><img src="docs/branding/screens/sync-report.png" width="31%" alt="同步明细中有 7 个会话发生变化，3 项有差异的设置各自保留"></a>
+  <a href="docs/branding/screens/version-history.png"><img src="docs/branding/screens/version-history.png" width="31%" alt="查看同一条消息的 3 个版本，最后一次编辑的内容正在使用"></a>
+  <a href="docs/branding/screens/models.png"><img src="docs/branding/screens/models.png" width="31%" alt="重连后模型选择器中列出 4 个演示模型"></a>
+</p>
 
-![Jelivo 安卓版同步明细、消息修订记录和模型列表](docs/branding/sync.png)
-
-演示中有 7 个会话、3 个文件夹。首次同步时，两台设备保留了 3 项不同的设置。测试供应商的模型列表在设备重连后更新为 4 个。
-
-</details>
+<sub>本次测试同步了 7 个会话和 3 个文件夹。展开「同步明细」中的会话，可以查看同一条消息的 3 个版本。重连后，手机上的模型列表更新为 4 个。</sub>
 
 ### 整理和查找长对话
 
@@ -78,6 +80,14 @@ Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独�
 - **消息搜索增强**　沿用 Kelivo 的全局和助手内全文搜索，增加文件夹筛选，以及已归档、未归档和全部状态。可以只查某个助手的一个文件夹，再跳转到命中消息。
 - **从摘要建立分支**　在目标消息选择从最近适用的摘要开始，保留到该消息为止的内容和版本。也能从头分支，原会话继续保留。
 - **定位链接**　复制会话或消息的定位链接，粘贴到应用的搜索框。另一台设备已有同一记录时也能跳转。链接本身没有聊天正文，无法把私聊发布到网上。
+
+<p align="center">
+  <a href="docs/branding/screens/folders.png"><img src="docs/branding/screens/folders.png" width="31%" alt="灵感笔记助手下有 3 个文件夹，其中「写作草稿」已折叠"></a>
+  <a href="docs/branding/screens/summary-branch.png"><img src="docs/branding/screens/summary-branch.png" width="31%" alt="选择分支范围，预览最近的摘要，保留到所选消息为止的全部版本"></a>
+  <a href="docs/branding/screens/search.png"><img src="docs/branding/screens/search.png" width="31%" alt="在灵感笔记助手的未归档会话中搜索“散步”，命中 2 个标题和 4 条消息"></a>
+</p>
+
+<sub>从「旅行计划」里的对话建立分支，沿用摘要中“三公里以内”的偏好。以后只记得“散步”两个字，也能从消息正文里找回路线。点击图片可放大。</sub>
 
 ### 界面语言与消息翻译
 
