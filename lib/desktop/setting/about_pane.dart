@@ -348,7 +348,7 @@ class _AppHeaderCardState extends State<_AppHeaderCard> {
                         width: 56,
                         height: 56,
                         child: Image.asset(
-                          'assets/app_icon.png',
+                          JelivoProject.appIcon,
                           fit: BoxFit.cover,
                         ),
                       ),

@@ -1,5 +1,6 @@
-/// Project and upstream links shared by both About screens.
+/// Jelivo identity and links shared across mobile and desktop.
 abstract final class JelivoProject {
+  static const appIcon = 'assets/app_icon.png';
   static const upstreamVersion = '1.3.11';
   static const repository = 'https://github.com/Thunder-Liu-bit/Jelivo';
   static const issues = '$repository/issues';

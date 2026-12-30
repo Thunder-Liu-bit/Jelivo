@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 import 'desktop_nav_rail.dart';
 import 'desktop_media_creation_page.dart';
+import '../core/jelivo_project.dart';
 import '../core/providers/settings_provider.dart';
 import 'package:provider/provider.dart';
 import 'desktop_tab.dart';
@@ -402,7 +403,7 @@ class _TitleBarLeading extends StatelessWidget {
       children: [
         // App icon
         Image.asset(
-          'assets/icons/kelivo.png',
+          JelivoProject.appIcon,
           width: 16,
           height: 16,
           filterQuality: FilterQuality.medium,
