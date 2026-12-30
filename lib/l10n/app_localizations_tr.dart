@@ -206,7 +206,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get storageSpaceClearDisplacedDatabasesConfirmMessage =>
-      'Bu ayrılmış veritabanları silinsin mi? Kelivo, veritabanını yeniden oluştururken bunları sakladı ve bunlar o sohbetlerin ve ayarların hayatta kalan tek kopyası olabilir. Bu işlem geri alınamaz.';
+      'Bu ayrılmış veritabanları silinsin mi? Jelivo, veritabanını yeniden oluştururken bunları sakladı ve bunlar o sohbetlerin ve ayarların hayatta kalan tek kopyası olabilir. Bu işlem geri alınamaz.';
 
   @override
   String get storageSpaceRestoreTracesHint =>
@@ -410,13 +410,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPageStatistics => 'İstatistikler';
 
   @override
-  String get settingsPageDocs => 'Belgeler';
+  String get settingsPageDocs => 'Jelivo kılavuzu';
 
   @override
   String get settingsPageLogs => 'Günlükler';
 
   @override
-  String get settingsPageSponsor => 'Sponsor';
+  String get settingsPageSponsor => 'Jelivo’yu destekle';
 
   @override
   String get settingsPageShare => 'Paylaş';
@@ -479,28 +479,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statsPageCustomRangeApply => 'Uygula';
 
   @override
-  String get sponsorPageMethodsSectionTitle => 'Sponsorluk Yöntemleri';
+  String get sponsorPageSponsorsSectionTitle => 'Jelivo sponsoru';
 
   @override
-  String get sponsorPageSponsorsSectionTitle => 'Sponsorlar';
+  String get sponsorPageWeChatTitle => 'WeChat ile Jelivo’yu destekle';
 
   @override
-  String get sponsorPageEmpty => 'Henüz sponsor yok';
+  String get sponsorPageWeChatSubtitle => 'Jelivo WeChat destek kodu';
 
   @override
-  String get sponsorPageAfdianTitle => 'Afdian';
-
-  @override
-  String get sponsorPageAfdianSubtitle => 'afdian.com/a/kelivo';
-
-  @override
-  String get sponsorPageWeChatTitle => 'WeChat Sponsoru';
-
-  @override
-  String get sponsorPageWeChatSubtitle => 'WeChat sponsor kodu';
-
-  @override
-  String get sponsorPageScanQrHint => 'Sponsor olmak için QR kodunu tarayın';
+  String get sponsorPageScanQrHint =>
+      'WeChat ile tarayın veya WeChat tarayıcısında ekran görüntüsünü seçin. Jelivo’ya desteğiniz için teşekkürler!';
 
   @override
   String get languageDisplaySimplifiedChinese => 'Basitleştirilmiş Çince';
@@ -1684,7 +1673,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupPageChooseExternalFolder =>
-      'iCloud Drive\'ı veya \"iPhone\'um > Kelivo\" dışında bir klasör seçin. Kelivo klasöründeki dosyalar uygulamayla birlikte silinir. Yedek kaydedilmedi.';
+      'iCloud Drive\'ı veya \"iPhone\'um > Jelivo\" dışında bir klasör seçin. Jelivo klasöründeki dosyalar uygulamayla birlikte silinir. Yedek kaydedilmedi.';
 
   @override
   String get backupPageChooseNewFile =>
@@ -1769,23 +1758,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupPageRestartContent =>
-      'İçe aktarma başarılı. Güvenli şekilde uygulamak için Kelivo\'yu yeniden başlatın.';
+      'İçe aktarma başarılı. Güvenli şekilde uygulamak için Jelivo\'yu yeniden başlatın.';
 
   @override
   String backupPageRestartContentWithSkipped(int count) {
-    return 'İçe aktarma tamamlandı, ancak geçersiz mesaj sıralamasına sahip $count sohbet atlandı. İçe aktarılan verileri güvenli şekilde uygulamak için Kelivo\'yu yeniden başlatın.';
+    return 'İçe aktarma tamamlandı, ancak geçersiz mesaj sıralamasına sahip $count sohbet atlandı. İçe aktarılan verileri güvenli şekilde uygulamak için Jelivo\'yu yeniden başlatın.';
   }
 
   @override
   String get restartAppFailedMessage =>
-      'Kelivo otomatik olarak yeniden başlatılamadı. Tamamen kapatın, ardından yeniden açın.';
+      'Jelivo otomatik olarak yeniden başlatılamadı. Tamamen kapatın, ardından yeniden açın.';
 
   @override
   String get backupRestoreRolledBackTitle => 'Geri yükleme geri alındı';
 
   @override
   String get backupRestoreRolledBackContent =>
-      'Geri yükleme tamamlanamadı. Kelivo önceki verilerinizi doğruladı ve korudu.';
+      'Geri yükleme tamamlanamadı. Jelivo önceki verilerinizi doğruladı ve korudu.';
 
   @override
   String get backupRestoreDirectoryBlockedTitle =>
@@ -1803,15 +1792,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupRestoreFailureContent =>
-      'Kelivo eksiksiz bir eski veya yeni veri kümesini doğrulayamadı, bu nedenle sohbet verileri açılmadı. Kelivo\'yu kapatın ve tekrar deneyin. Sorun tekrarlanırsa destek için tanılama kodunu saklayın.';
+      'Jelivo eksiksiz bir eski veya yeni veri kümesini doğrulayamadı, bu nedenle sohbet verileri açılmadı. Jelivo\'yu kapatın ve tekrar deneyin. Sorun tekrarlanırsa destek için tanılama kodunu saklayın.';
 
   @override
   String get backupRestoreBusinessLeaseUnavailableTitle =>
-      'Kelivo zaten çalışıyor';
+      'Jelivo zaten çalışıyor';
 
   @override
   String get backupRestoreBusinessLeaseUnavailableContent =>
-      'Kelivo\'nun verileri hâlâ başka bir uygulama süreci tarafından kullanılıyor. Diğer Kelivo pencerelerini kapatın, ardından yeniden başlatın. Sohbet verileriniz bu süreç tarafından açılmadı.';
+      'Jelivo\'nun verileri hâlâ başka bir uygulama süreci tarafından kullanılıyor. Diğer Jelivo pencerelerini kapatın, ardından yeniden başlatın. Sohbet verileriniz bu süreç tarafından açılmadı.';
 
   @override
   String get databaseUpgradeTitle => 'Sohbet veritabanınız güncelleniyor';
@@ -1831,18 +1820,18 @@ class AppLocalizationsTr extends AppLocalizations {
       'Güncelleme öncesi yedek geri yükleniyor';
 
   @override
-  String get databaseUpgradeStageOpen => 'Kelivo açılıyor';
+  String get databaseUpgradeStageOpen => 'Jelivo açılıyor';
 
   @override
   String get databaseUpgradeKeepOpen =>
-      'Büyük sohbet geçmişleri biraz zaman alabilir. Lütfen Kelivo\'yu açık tutun.';
+      'Büyük sohbet geçmişleri biraz zaman alabilir. Lütfen Jelivo\'yu açık tutun.';
 
   @override
   String get restoreProgressTitle => 'Yedeğiniz geri yükleniyor';
 
   @override
   String get restoreProgressWarning =>
-      'Bu işlem bitene kadar Kelivo\'yu açık tutun. Şimdi kapatırsanız, bir sonraki başlatmada bu işlem baştan başlar.';
+      'Bu işlem bitene kadar Jelivo\'yu açık tutun. Şimdi kapatırsanız, bir sonraki başlatmada bu işlem baştan başlar.';
 
   @override
   String get restoreProgressStageCheckingBackup => 'Yedek kontrol ediliyor';
@@ -1866,7 +1855,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get restoreProgressStageFinishing => 'Tamamlanıyor';
 
   @override
-  String get backupRestoreFailureRestartButton => 'Kelivo\'yu yeniden başlat';
+  String get backupRestoreFailureRestartButton => 'Jelivo\'yu yeniden başlat';
 
   @override
   String get backupRestoreFailureCopyButton => 'Tanılama kodunu kopyala';
@@ -1935,7 +1924,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startupRecoveryResetFailed =>
-      'Sıfırlama başarısız oldu. Kelivo\'yu tamamen kapatın, ardından yeniden açın.';
+      'Sıfırlama başarısız oldu. Jelivo\'yu tamamen kapatın, ardından yeniden açın.';
 
   @override
   String get startupRecoveryResetDialogTitle =>
@@ -1943,7 +1932,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startupRecoveryResetDialogContent =>
-      'Bu işlem önceki sohbetlerinizi kurtarmaz. Kelivo mevcut veritabanını ve mevcut kopyaları koruyacak ve yeni bir boş sohbet listesi başlatacaktır. Sohbetlerinizi geri almak için iptal edip yerel bir kopya seçin.';
+      'Bu işlem önceki sohbetlerinizi kurtarmaz. Jelivo mevcut veritabanını ve mevcut kopyaları koruyacak ve yeni bir boş sohbet listesi başlatacaktır. Sohbetlerinizi geri almak için iptal edip yerel bir kopya seçin.';
 
   @override
   String get startupRecoveryResetDialogConfirm =>
@@ -2059,7 +2048,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startupRecoveryDangerBody =>
-      'Yeni bir başlangıç, mevcut verileri görünümden kaldırır. Kelivo, kurtarma için eski veritabanını ve mevcut kopyaları korur. Mümkünse önce bir veri kopyası dışa aktarın.';
+      'Yeni bir başlangıç, mevcut verileri görünümden kaldırır. Jelivo, kurtarma için eski veritabanını ve mevcut kopyaları korur. Mümkünse önce bir veri kopyası dışa aktarın.';
 
   @override
   String get startupRecoveryResetAcknowledge =>
@@ -2067,11 +2056,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startupDatabaseUpdateRequiredTitle =>
-      'Devam etmek için Kelivo\'yu güncelleyin';
+      'Devam etmek için Jelivo\'yu güncelleyin';
 
   @override
   String get startupDatabaseUpdateRequiredContent =>
-      'Bu cihazdaki sohbet veritabanı Kelivo\'nun daha yeni bir sürümü tarafından oluşturulmuş ve bu sürüm tarafından açılamıyor. Verileriniz değiştirilmedi. Kelivo\'nun en son sürümünü yükleyip tekrar açın.';
+      'Bu cihazdaki sohbet veritabanı Jelivo\'nun daha yeni bir sürümü tarafından oluşturulmuş ve bu sürüm tarafından açılamıyor. Verileriniz değiştirilmedi. Jelivo\'nun en son sürümünü yükleyip tekrar açın.';
 
   @override
   String get startupDatabaseUpdateRequiredDowngradeTitle =>
@@ -2083,11 +2072,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      'Kelivo\'nun en son sürümünü yükleyip açın, ardından Ayarlar → Yedek bölümünden bir yedek dışa aktarın.';
+      'Jelivo\'nun en son sürümünü yükleyip açın, ardından Ayarlar → Yedek bölümünden bir yedek dışa aktarın.';
 
   @override
   String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
-    return '$url adresini açın ve bu yedeği kullanmak istediğiniz eski sürüme dönüştürün.';
+    return '$url adresindeki resmî Kelivo aracını açın. Dönüştürmeden önce hedef biçimin desteklendiğini kontrol edin. Asıl yedeği saklayın.';
   }
 
   @override
@@ -2095,7 +2084,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu cihazdaki verilerin yedeklendiğini doğruladıktan sonra eski sürümü yükleyin ve dönüştürülmüş yedeği içe aktarın.';
 
   @override
-  String get startupDatabaseUpdateRequiredOpenTool => 'Dönüştürme aracını aç';
+  String get startupDatabaseUpdateRequiredOpenTool =>
+      'Kelivo dönüştürme aracını aç';
 
   @override
   String backupPageRestoreFailedMessage(String error) {
@@ -2142,7 +2132,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String backupPageForwardCompatBody(int backupVersion, int currentVersion) {
-    return 'Bu yedek, Kelivo\'nun daha yeni bir sürümü tarafından oluşturulmuş (veri biçimi $backupVersion; bu sürüm $currentVersion destekliyor) ve eski sürümlerin okuyup okuyamayacağı belirtilmemiş.\n\nDevam edebilirsiniz: bu sürümün tanımadığı her şey atlanır ve yedek dosyasının kendisi değiştirilmez. Ancak yeni sürüm mevcut verilerin saklanma biçimini değiştirdiyse bazı içerikler yanlış içe aktarılabilir.\n\nÖnce Kelivo\'yu güncellemek daha güvenli bir seçimdir.';
+    return 'Bu yedek, Jelivo\'nun daha yeni bir sürümü tarafından oluşturulmuş (veri biçimi $backupVersion; bu sürüm $currentVersion destekliyor) ve eski sürümlerin okuyup okuyamayacağı belirtilmemiş.\n\nDevam edebilirsiniz: bu sürümün tanımadığı her şey atlanır ve yedek dosyasının kendisi değiştirilmez. Ancak yeni sürüm mevcut verilerin saklanma biçimini değiştirdiyse bazı içerikler yanlış içe aktarılabilir.\n\nÖnce Jelivo\'yu güncellemek daha güvenli bir seçimdir.';
   }
 
   @override
@@ -2153,7 +2143,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupPageSchemaTooNewMessage =>
-      'Bu yedek, Kelivo\'nun daha yeni bir sürümü tarafından oluşturulmuş ve bu sürüm tarafından okunamıyor. Lütfen Kelivo\'yu güncelleyip tekrar deneyin.';
+      'Bu yedek, Jelivo\'nun daha yeni bir sürümü tarafından oluşturulmuş ve bu sürüm tarafından okunamıyor. Lütfen Jelivo\'yu güncelleyip tekrar deneyin.';
 
   @override
   String get backupPageBackupUploaded => 'Yedek yüklendi';
@@ -2304,16 +2294,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yeni Chatbox ve Cherry Studio 2.x yedekleri ile ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat ve LobeChat. Tarayıcınızda yerel olarak Kelivo yedeğine dönüştürülür; dosya yüklenmez.';
 
   @override
-  String get backupPageOpenImportToolbox => 'Araç Kutusunu Aç';
+  String get backupPageOpenImportToolbox => 'Kelivo resmî araç kutusunu aç';
 
   @override
   String backupPageImportToolboxOpenFailed(String url) {
-    return 'Tarayıcı açılamadı. Bu URL\'yi kendiniz açın: $url';
+    return 'Kelivo araç kutusu açılamadı. Tarayıcınızda $url adresini açın.';
   }
 
   @override
   String get backupPageToolboxImportMergeOnlyHint =>
-      'Bu dosya resmi araç kutusu tarafından dönüştürüldü. Mevcut verilerinizle birleştirilecek ve bu cihazdaki sohbetlerin veya asistanların yerini almayacak.';
+      'Bu dosya resmi Kelivo araç kutusu tarafından dönüştürüldü. Mevcut verilerinizle birleştirilecek ve bu cihazdaki sohbetlerin veya asistanların yerini almayacak.';
 
   @override
   String get backupPageNotSupportedYet => 'Henüz desteklenmiyor';
@@ -2605,26 +2595,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lanLocalMerged =>
-      'Bu cihazda birleştirme tamamlandı ancak diğer cihazdan onay gelmedi. Yeniden eşitlemeden önce Kelivo’yu yeniden başlatıp iki cihazdaki verileri kontrol edin.';
+      'Bu cihazda birleştirme tamamlandı ancak diğer cihazdan onay gelmedi. Yeniden eşitlemeden önce Jelivo’yu yeniden başlatıp iki cihazdaki verileri kontrol edin.';
 
   @override
   String get backupPageLocalBackup => 'Yerel Yedek';
 
   @override
   String get backupPageIosSystemBackupNote =>
-      'Kelivo\'nun yerel verileri iCloud cihaz yedeklemelerine dahil edilmez. Cihaz değiştirmeden veya uygulamayı silmeden önce iCloud Drive\'a ya da Kelivo dışında bir klasöre yedekleyin. \"iPhone\'um > Kelivo\" içindeki dosyalar uygulamayla birlikte silinir.';
+      'Jelivo\'nun yerel verileri iCloud cihaz yedeklemelerine dahil edilmez. Cihaz değiştirmeden veya uygulamayı silmeden önce iCloud Drive\'a ya da Jelivo dışında bir klasöre yedekleyin. \"iPhone\'um > Jelivo\" içindeki dosyalar uygulamayla birlikte silinir.';
 
   @override
   String get backupPageImportFromCherryStudio => 'Cherry Studio\'dan İçe Aktar';
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return 'Bu bir Cherry Studio 2.x yedeği (biçim sürümü $version) ve uygulamada doğrudan içe aktarılamaz. Resmi araç kutusuyla Kelivo yedeğine dönüştürün, ardından Yedek Dosyasını İçe Aktar\'ı kullanıp Birleştir\'i seçin. Dönüştürme tarayıcınızda gerçekleşir; dosya yüklenmez.';
+    return 'Bu bir Cherry Studio 2.x yedeği (biçim sürümü $version) ve uygulamada doğrudan içe aktarılamaz. Resmi Kelivo araç kutusuyla Kelivo yedeğine dönüştürün, ardından Yedek Dosyasını İçe Aktar\'ı kullanıp Birleştir\'i seçin. Dönüştürme tarayıcınızda gerçekleşir; dosya yüklenmez.';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return 'Bu daha yeni bir Chatbox yedeği (biçim sürümü $version) ve uygulamada doğrudan içe aktarılamaz. Resmi araç kutusuyla Kelivo yedeğine dönüştürün, ardından Yedek Dosyasını İçe Aktar\'ı kullanıp Birleştir\'i seçin. Dönüştürme tarayıcınızda gerçekleşir; dosya yüklenmez.';
+    return 'Bu daha yeni bir Chatbox yedeği (biçim sürümü $version) ve uygulamada doğrudan içe aktarılamaz. Resmi Kelivo araç kutusuyla Kelivo yedeğine dönüştürün, ardından Yedek Dosyasını İçe Aktar\'ı kullanıp Birleştir\'i seçin. Dönüştürme tarayıcınızda gerçekleşir; dosya yüklenmez.';
   }
 
   @override
@@ -5305,7 +5295,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get providerSponsorLaysoAiDescription =>
-      'Claude, GPT, Gemini, DeepSeek, Grok, Codex ve daha fazlası için tek bir API anahtarı kullanın. LAYSO AI, OpenAI API\'siyle tamamen uyumludur ve Kelivo ile diğer AI istemcilerine bağlanmak için akıllı yönlendirme kullanır. Abonelik olmadan kullandığınız kadar ödeyin. Seçili modeller resmi fiyatın %10\'undan daha ucuza gelir. Kaydolun ve 1🍪 kazanın. Bir arkadaşınız davetinizle kaydolduğunda her biriniz 1🍪 kazanır ve arkadaşınız her bakiye yüklediğinde komisyon kazanırsınız.';
+      'Claude, GPT, Gemini, DeepSeek, Grok, Codex ve daha fazlası için tek bir API anahtarı kullanın. LAYSO AI, OpenAI API\'siyle tamamen uyumludur ve Jelivo ile diğer AI istemcilerine bağlanmak için akıllı yönlendirme kullanır. Abonelik olmadan kullandığınız kadar ödeyin. Seçili modeller resmi fiyatın %10\'undan daha ucuza gelir. Kaydolun ve 1🍪 kazanın. Bir arkadaşınız davetinizle kaydolduğunda her biriniz 1🍪 kazanır ve arkadaşınız her bakiye yüklediğinde komisyon kazanırsınız.';
 
   @override
   String get providerSponsorX6AiDescription =>
@@ -6359,7 +6349,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu kapıdan zaten geçtiniz.';
 
   @override
-  String get aboutPageAppName => 'Kelivo';
+  String get aboutPageAppName => 'Jelivo';
 
   @override
   String get aboutPageAppDescription => 'Açık kaynaklı AI asistanı';
@@ -6405,16 +6395,16 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get aboutPageWebsite => 'Web sitesi';
+  String get aboutPageWebsite => 'Kelivo resmî sitesi';
 
   @override
-  String get aboutPageGithub => 'GitHub';
+  String get aboutPageGithub => 'GitHub’da Jelivo';
 
   @override
-  String get aboutPageLicense => 'Lisans';
+  String get aboutPageLicense => 'Lisans · AGPL-3.0';
 
   @override
-  String get aboutPageJoinQQGroup => 'QQ Grubumuza katılın';
+  String get aboutPageJoinQQGroup => 'Kelivo resmî QQ grupları';
 
   @override
   String get aboutPageQQGroupOne => 'Kelivo Grup 1';
@@ -6426,7 +6416,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aboutPageQQGroupThree => 'Kelivo Grup 3';
 
   @override
-  String get aboutPageJoinDiscord => 'Discord\'da bize katılın';
+  String get aboutPageJoinDiscord => 'Kelivo resmî Discord sunucusu';
 
   @override
   String get displaySettingsPageShowUserAvatarTitle =>
@@ -6825,14 +6815,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get macosDockIconFollowsAppearanceDescription =>
-      'Kelivo çalışırken Dock simgesi macOS ile birlikte açık ve koyu arasında geçiş yapar.';
+      'Jelivo çalışırken Dock simgesi macOS ile birlikte açık ve koyu arasında geçiş yapar.';
 
   @override
   String get desktopShowWindowPinButton => 'Pencere sabitleme düğmesini göster';
 
   @override
   String get desktopShowWindowPinButtonDescription =>
-      'Sabitleme, düğmeyi gizleseniz bile siz sabitlemeyi kaldırana veya Kelivo\'dan çıkana kadar sürer.';
+      'Sabitleme, düğmeyi gizleseniz bile siz sabitlemeyi kaldırana veya Jelivo\'dan çıkana kadar sürer.';
 
   @override
   String get desktopPinWindow => 'Pencereyi üstte tut';
@@ -7656,7 +7646,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get settingsShare => 'Kelivo - Açık Kaynak AI Asistanı';
+  String get settingsShare => 'Jelivo - Açık Kaynak AI Asistanı';
 
   @override
   String get searchProviderBingLocalDescription =>
@@ -8216,7 +8206,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get healthDataSettingsDescription =>
-      'Geçerli asistanın günlük sohbette kullanabileceği HealthKit sinyalleri. Anahtarlar Kelivo\'nun hangi aralığı okumayı deneyebileceğini belirler; gerçek Health erişimini yine iOS yönetir.';
+      'Geçerli asistanın günlük sohbette kullanabileceği HealthKit sinyalleri. Anahtarlar Jelivo\'nun hangi aralığı okumayı deneyebileceğini belirler; gerçek Health erişimini yine iOS yönetir.';
 
   @override
   String healthDataSettingsBadge(int selected, int total) {
@@ -9594,7 +9584,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get legacyMemoryExport => 'Dışa aktar';
 
   @override
-  String get legacyMemoryExportTitle => 'Kelivo eski anı dışa aktarımı';
+  String get legacyMemoryExportTitle => 'Jelivo eski anı dışa aktarımı';
 
   @override
   String legacyMemoryAssistantHeader(String name) {
@@ -10229,11 +10219,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get migrationIntroSubtitle =>
-      'Kelivo sohbet geçmişini daha hızlı bir SQLite veritabanına taşıyor. Verilerinizin tutarlı kalması için yükseltme uygulama açılmadan önce çalışır.';
+      'Jelivo sohbet geçmişini daha hızlı bir SQLite veritabanına taşıyor. Verilerinizin tutarlı kalması için yükseltme uygulama açılmadan önce çalışır.';
 
   @override
   String get migrationBackupNote =>
-      'Geçiş başlamadan önce Kelivo; ayarlar, sohbet geçmişi ve yerel dosyaları içeren bir ZIP yedeği dışa aktarır.';
+      'Geçiş başlamadan önce Jelivo; ayarlar, sohbet geçmişi ve yerel dosyaları içeren bir ZIP yedeği dışa aktarır.';
 
   @override
   String get migrationPerformanceNote =>
@@ -10273,14 +10263,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get migrationBackingUpSubtitle =>
-      'Ayarlar, sohbet geçmişi, yüklenen dosyalar, görseller ve yazı tipleri dışa aktarılıyor. Bu işlem bitene kadar Kelivo\'yu açık tutun.';
+      'Ayarlar, sohbet geçmişi, yüklenen dosyalar, görseller ve yazı tipleri dışa aktarılıyor. Bu işlem bitene kadar Jelivo\'yu açık tutun.';
 
   @override
   String get migrationMigratingTitle => 'SQLite\'a Geçiliyor';
 
   @override
   String get migrationMigratingSubtitle =>
-      'Büyük geçmişlerin belleği aşırı yüklememesi için sohbetler ve mesajlar toplu olarak yazılıyor. Geçiş bitene kadar Kelivo\'yu ön planda tutun.';
+      'Büyük geçmişlerin belleği aşırı yüklememesi için sohbetler ve mesajlar toplu olarak yazılıyor. Geçiş bitene kadar Jelivo\'yu ön planda tutun.';
 
   @override
   String migrationBackingUpDetail(String fileName) {
@@ -10341,7 +10331,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get migrationCompleteSubtitle =>
-      'Sohbet geçmişiniz artık SQLite\'ta saklanıyor. Yükseltilmiş uygulamaya girmek için Kelivo\'yu yeniden başlatın.';
+      'Sohbet geçmişiniz artık SQLite\'ta saklanıyor. Yükseltilmiş uygulamaya girmek için Jelivo\'yu yeniden başlatın.';
 
   @override
   String get migrationConversationCount => 'Sohbetler';
@@ -10359,7 +10349,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get migrationMissingFilesCount => 'Eksik dosyalar';
 
   @override
-  String get migrationRestartButton => 'Kelivo\'yu Yeniden Başlat';
+  String get migrationRestartButton => 'Jelivo\'yu Yeniden Başlat';
 
   @override
   String get migrationFailedTitle => 'Geçiş Başarısız';
@@ -10385,7 +10375,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get migrationSkipDialogMessage =>
-      'Kelivo boş bir sohbet veritabanıyla başlayacak. Eski sohbet geçmişiniz diskte kalır (.retired sonekiyle yeniden adlandırılır) ancak geçiş yapılmaz ve uygulamada görünmez. Daha sonra kurtarmanız gerekirse yedek ZIP dosyanızı kullanın.';
+      'Jelivo boş bir sohbet veritabanıyla başlayacak. Eski sohbet geçmişiniz diskte kalır (.retired sonekiyle yeniden adlandırılır) ancak geçiş yapılmaz ve uygulamada görünmez. Daha sonra kurtarmanız gerekirse yedek ZIP dosyanızı kullanın.';
 
   @override
   String get migrationSkipDialogCancel => 'İptal';
@@ -10833,7 +10823,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get localSnapshotEnabledSubtitle =>
-      'Kelivo veritabanının bir kopyasını düzenli olarak bu cihazda kaydeder, böylece verileriniz tek bir yerde kalmaz.';
+      'Jelivo veritabanının bir kopyasını düzenli olarak bu cihazda kaydeder, böylece verileriniz tek bir yerde kalmaz.';
 
   @override
   String get localSnapshotIntervalTitle => 'Sıklık';
@@ -10948,7 +10938,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get localSnapshotCopiesScopeNote =>
-      'Yerel kopyalar yalnızca bu cihazda bulunur. Uygulama içindeki verilerinizin zarar görmesine karşı korur; cihazın kaybolmasına veya Kelivo\'nun kaldırılmasına karşı korumaz — bunun için WebDAV veya S3 yedeğini kullanın.';
+      'Yerel kopyalar yalnızca bu cihazda bulunur. Uygulama içindeki verilerinizin zarar görmesine karşı korur; cihazın kaybolmasına veya Jelivo\'nun kaldırılmasına karşı korumaz — bunun için WebDAV veya S3 yedeğini kullanın.';
 
   @override
   String get localSnapshotOriginAutomatic => 'Otomatik';
@@ -10997,7 +10987,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get localSnapshotPreviewTooNew =>
-      'Bu kopyayı görüntülemek için Kelivo\'yu güncelleyin.';
+      'Bu kopyayı görüntülemek için Jelivo\'yu güncelleyin.';
 
   @override
   String get localSnapshotPreviewInvalid => 'Bu kopya doğrulanamadı.';
@@ -11806,7 +11796,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get workspaceEnvRestartBanner =>
-      'Tamamlamak için Kelivo\'yu yeniden başlatın';
+      'Tamamlamak için Jelivo\'yu yeniden başlatın';
 
   @override
   String get workspaceEnvDetectingMirrors => 'En hızlı yansılar algılanıyor…';
@@ -11905,7 +11895,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get workspaceEnvRepairRestartBanner =>
-      'Sandbox onarımının zaman sınırı içinde durduğu doğrulanamadı. Yeniden denemeden önce Kelivo\'yu tamamen kapatıp yeniden açın. Mevcut sandbox korundu.';
+      'Sandbox onarımının zaman sınırı içinde durduğu doğrulanamadı. Yeniden denemeden önce Jelivo\'yu tamamen kapatıp yeniden açın. Mevcut sandbox korundu.';
 
   @override
   String get workspaceEnvErrorCancelled => 'Yükleme iptal edildi.';
@@ -11933,7 +11923,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get workspaceEnvNativeExplanation =>
-      'Masaüstünde Kelivo, Linux sandbox yerine sistem kabuğunuzu kullanır.';
+      'Masaüstünde Jelivo, Linux sandbox yerine sistem kabuğunuzu kullanır.';
 
   @override
   String workspaceEnvNativeShellPath(String path) {
@@ -12870,7 +12860,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get workspaceDesktopManagedHint =>
-      'Kelivo bu proje için bir klasör oluşturur ve yönetir.';
+      'Jelivo bu proje için bir klasör oluşturur ve yönetir.';
 
   @override
   String get workspaceDesktopHostHint =>
@@ -13160,7 +13150,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get workspaceExternalStorageMessage =>
-      'Çalışma alanında ve Shell\'de harici klasörleri okuyup yazmak için Android ayarlarından Kelivo\'nun dosyaları yönetmesine izin verin. Android 11 veya üzerinde tüm dosyalara erişimi etkinleştirin. Ardından bağlamak için cihazdaki bir klasörü seçin.';
+      'Çalışma alanında ve Shell\'de harici klasörleri okuyup yazmak için Android ayarlarından Jelivo\'nun dosyaları yönetmesine izin verin. Android 11 veya üzerinde tüm dosyalara erişimi etkinleştirin. Ardından bağlamak için cihazdaki bir klasörü seçin.';
 
   @override
   String get workspaceExternalGrantAccess => 'Erişim ver';
@@ -13385,7 +13375,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backgroundSettingsTitle => 'Arka plan görevleri';
 
   @override
-  String get backgroundTaskTitle => 'Kelivo görevi';
+  String get backgroundTaskTitle => 'Jelivo görevi';
 
   @override
   String get backgroundCompleted => 'Oluşturma tamamlandı';
@@ -13528,7 +13518,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backgroundOverlayIcon => 'Yüzen simge';
 
   @override
-  String get backgroundIconDefault => 'Kelivo simgesi';
+  String get backgroundIconDefault => 'Jelivo simgesi';
 
   @override
   String get backgroundIconImage => 'Görsel seç';
@@ -13749,7 +13739,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startupRecoverySnapshotBody =>
-      'Veritabanı açılamasa bile sohbetlerinizi ve ayarlarınızı kurtarmak için bu cihazdaki bir anlık görüntüyü seçin. Kelivo\'yu kaldırmayın: kaldırmak bu anlık görüntüleri de siler.';
+      'Veritabanı açılamasa bile sohbetlerinizi ve ayarlarınızı kurtarmak için bu cihazdaki bir anlık görüntüyü seçin. Jelivo\'yu kaldırmayın: kaldırmak bu anlık görüntüleri de siler.';
 
   @override
   String get startupRecoverySnapshotEmpty =>
@@ -13760,7 +13750,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String startupRecoverySnapshotConfirm(String when) {
-    return 'Sohbetler ve ayarlar $when anlık görüntüsünden geri yüklensin mi? Bu anlık görüntüden sonra yapılan değişiklikler dahil edilmez. Mevcut ek dosyaları ve anlık görüntü korunur. Geri yüklemeyi tamamlamak için Kelivo yeniden başlatılacak.';
+    return 'Sohbetler ve ayarlar $when anlık görüntüsünden geri yüklensin mi? Bu anlık görüntüden sonra yapılan değişiklikler dahil edilmez. Mevcut ek dosyaları ve anlık görüntü korunur. Geri yüklemeyi tamamlamak için Jelivo yeniden başlatılacak.';
   }
 
   @override
@@ -13770,7 +13760,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startupRecoverySnapshotReady =>
-      'Anlık görüntü hazır. Geri yüklemeyi tamamlamak için Kelivo\'yu yeniden başlatın.';
+      'Anlık görüntü hazır. Geri yüklemeyi tamamlamak için Jelivo\'yu yeniden başlatın.';
 
   @override
   String get scheduledTasksTitle => 'Zamanlanmış görevler';
@@ -13844,7 +13834,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scheduledTasksReliability =>
-      'Daha güvenilir çalıştırma için Kelivo\'yu pil ayarlarında kısıtlamasız tutun. Uygulamayı zorla durdurmak, yeniden açana kadar alarmları iptal eder. Kaçırılan çalıştırmalar atlanır; görevler cihazın saat dilimini izler.';
+      'Daha güvenilir çalıştırma için Jelivo\'yu pil ayarlarında kısıtlamasız tutun. Uygulamayı zorla durdurmak, yeniden açana kadar alarmları iptal eder. Kaçırılan çalıştırmalar atlanır; görevler cihazın saat dilimini izler.';
 
   @override
   String get scheduledTasksExecutionDetail =>
@@ -14032,7 +14022,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scheduledTasksDesktopReliability =>
-      'Görevler yalnızca Kelivo çalışırken yürütülür; simge durumuna küçültüldüğünde veya sistem tepsisindeyken de devam eder. Uygulamadan çıkıldıktan veya bilgisayar uykuya geçtikten sonra kaçırılan zamanlar atlanır. Kelivo otomatik olarak başlamaz.';
+      'Görevler yalnızca Jelivo çalışırken yürütülür; simge durumuna küçültüldüğünde veya sistem tepsisindeyken de devam eder. Uygulamadan çıkıldıktan veya bilgisayar uykuya geçtikten sonra kaçırılan zamanlar atlanır. Jelivo otomatik olarak başlamaz.';
 
   @override
   String get scheduledTasksDesktopExecutionDetail =>
@@ -14431,7 +14421,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scheduledTasksIOSDetail =>
-      'iOS arka plan kısıtlamaları, Kelivo\'nun belirlenen saatte uyanıp model çalıştırmasını engeller. Bunun yerine, uygulama çalışabildiğinde içerik hazırlanır ve sistem planlanan saatte bir bildirim gösterir. Yalnızca bir sonraki tekrar hazırlanır. Uygulamadan ayrıldıktan sonra hazırlık tamamlanmayabilir; sonraki tekrarları hazırlamak için Kelivo\'yu yeniden açın.';
+      'iOS arka plan kısıtlamaları, Jelivo\'nun belirlenen saatte uyanıp model çalıştırmasını engeller. Bunun yerine, uygulama çalışabildiğinde içerik hazırlanır ve sistem planlanan saatte bir bildirim gösterir. Yalnızca bir sonraki tekrar hazırlanır. Uygulamadan ayrıldıktan sonra hazırlık tamamlanmayabilir; sonraki tekrarları hazırlamak için Jelivo\'yu yeniden açın.';
 
   @override
   String get scheduledTasksContextPolicy => 'Sohbet bağlamı';
@@ -14498,7 +14488,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scheduledTasksReminderBody =>
-      'Planlanmış görevinizin zamanı geldi. Devam etmek için Kelivo\'yu açın.';
+      'Planlanmış görevinizin zamanı geldi. Devam etmek için Jelivo\'yu açın.';
 
   @override
   String get scheduledTasksResultBody => 'Planlanmış görevinizin sonucu hazır.';
@@ -14513,7 +14503,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scheduledTasksAllowPreparationTip =>
-      'Kelivo çalışabildiğinde bir sonraki sonucu planlanan saatinden önce oluşturun. Sonuç, zamanı gelene kadar sohbette görünmez. Hazırlık yalnızca metin kullanır; araç, ek veya özel istek gövdesi kullanmaz. Model ücretlerine yol açabilir.';
+      'Jelivo çalışabildiğinde bir sonraki sonucu planlanan saatinden önce oluşturun. Sonuç, zamanı gelene kadar sohbette görünmez. Hazırlık yalnızca metin kullanır; araç, ek veya özel istek gövdesi kullanmaz. Model ücretlerine yol açabilir.';
 
   @override
   String get scheduledTasksContextPolicyTip =>
@@ -14521,7 +14511,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scheduledTasksPreparationWindowTip =>
-      'Hazırlığın planlanan saatten en fazla ne kadar önce başlayabileceği, en fazla 24 saat. Örneğin öğlen Kelivo\'yu açmak ertesi sabahki hatırlatmayı hazırlayabilir. Daha geniş bir aralık daha fazla hazırlama şansı verir, ancak sonuç daha eski olabilir. Planlanan saati değiştirmez ve arka planda çalışmayı garanti etmez. Şimdi hazırla bu otomatik bekleme süresini ve tüm deneme sınırlarını atlar.';
+      'Hazırlığın planlanan saatten en fazla ne kadar önce başlayabileceği, en fazla 24 saat. Örneğin öğlen Jelivo\'yu açmak ertesi sabahki hatırlatmayı hazırlayabilir. Daha geniş bir aralık daha fazla hazırlama şansı verir, ancak sonuç daha eski olabilir. Planlanan saati değiştirmez ve arka planda çalışmayı garanti etmez. Şimdi hazırla bu otomatik bekleme süresini ve tüm deneme sınırlarını atlar.';
 
   @override
   String get scheduledTasksPreparationAttemptsTip =>
@@ -14533,7 +14523,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scheduledTasksUnavailableTip =>
-      'Hazır bir sonuç yoksa ve görev zamanı geldiğinde çalıştırılamıyorsa, bir hatırlatma gönder veya bu tekrarı atla. Hatırlatma oluşturulmuş bir yanıt içermez ve bildirimlerin etkin olmasını gerektirir. Görev zamanı geldiğinde Kelivo açıksa görevi o anda çalıştırabilir.';
+      'Hazır bir sonuç yoksa ve görev zamanı geldiğinde çalıştırılamıyorsa, bir hatırlatma gönder veya bu tekrarı atla. Hatırlatma oluşturulmuş bir yanıt içermez ve bildirimlerin etkin olmasını gerektirir. Görev zamanı geldiğinde Jelivo açıksa görevi o anda çalıştırabilir.';
 
   @override
   String get scheduledTasksNotifyTip =>
@@ -14739,7 +14729,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get phoneControlAssistantHint =>
-      'Her iki izin de gereklidir: sistem Erişilebilirlik ayarlarında Kelivo telefon kontrolünü etkinleştirin, ardından asistanınızın Yerel Araçlar bölümünde Telefon Kontrolü\'nü açın (sohbet araçları menüsünden de erişilebilir). Her asistan ayrı ayrı yapılandırılır. Görev çalışırken telefonun kilidini açık tutun.';
+      'Her iki izin de gereklidir: sistem Erişilebilirlik ayarlarında Jelivo telefon kontrolünü etkinleştirin, ardından asistanınızın Yerel Araçlar bölümünde Telefon Kontrolü\'nü açın (sohbet araçları menüsünden de erişilebilir). Her asistan ayrı ayrı yapılandırılır. Görev çalışırken telefonun kilidini açık tutun.';
 
   @override
   String get phoneControlRestrictedTitle =>
@@ -14747,7 +14737,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get phoneControlRestrictedHint =>
-      'Bazı indirilen APK\'ler için Android önce uygulama bilgisi menüsünde \"Kısıtlı ayarlara izin ver\" seçeneğini gerektirir. Kelivo\'nun uygulama bilgilerini açmak için dokunun, ardından Erişilebilirlik ayarlarına dönün.';
+      'Bazı indirilen APK\'ler için Android önce uygulama bilgisi menüsünde \"Kısıtlı ayarlara izin ver\" seçeneğini gerektirir. Jelivo\'nun uygulama bilgilerini açmak için dokunun, ardından Erişilebilirlik ayarlarına dönün.';
 
   @override
   String get phoneControlEnableAssistant =>
@@ -14965,7 +14955,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recoveryMissingDataBody =>
-      'Kelivo mevcut sohbet veritabanını bulamadı. Yüklemeyi duraklattı ve boş bir veritabanı oluşturmadı. Aşağıda önceki kopyaları arayacağız; mevcut dosyalar korunacak.';
+      'Jelivo mevcut sohbet veritabanını bulamadı. Yüklemeyi duraklattı ve boş bir veritabanı oluşturmadı. Aşağıda önceki kopyaları arayacağız; mevcut dosyalar korunacak.';
 
   @override
   String get recoveryEmptyDataTitle => 'Mevcut sohbet geçmişi boş';
@@ -15009,7 +14999,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recoveryStorageFailureBody =>
-      'Veri güncellemesi tamamlanamadı. Orijinal veriler korundu. Kelivo\'yu yeniden açmayı deneyin veya kurtarmak için aşağıdan yerel bir kopya seçin.';
+      'Veri güncellemesi tamamlanamadı. Orijinal veriler korundu. Jelivo\'yu yeniden açmayı deneyin veya kurtarmak için aşağıdan yerel bir kopya seçin.';
 
   @override
   String get recoveryProtectingTitle => 'Sohbet veritabanı korunuyor';
@@ -15035,7 +15025,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recoveryStorageInsufficientSpaceBody =>
-      'Verilerinizi güvenli şekilde hazırlamak için yeterli depolama alanı yok. Sistem ayarlarından alan boşaltın, ardından Kelivo\'yu yeniden açın veya aşağıdaki kopyaları yeniden kontrol edin. Kelivo\'yu yüklü tutun ve verilerini ve yerel kopyalarını yerinde bırakın.';
+      'Verilerinizi güvenli şekilde hazırlamak için yeterli depolama alanı yok. Sistem ayarlarından alan boşaltın, ardından Jelivo\'yu yeniden açın veya aşağıdaki kopyaları yeniden kontrol edin. Jelivo\'yu yüklü tutun ve verilerini ve yerel kopyalarını yerinde bırakın.';
 
   @override
   String get migrationFreshStartTitle => 'Yeni başlangıç hazır';
@@ -15120,7 +15110,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupEncryptionUnsupported =>
-      'Bu şifreli yedek, Kelivo\'nun daha yeni bir sürümünü gerektiriyor.';
+      'Bu şifreli yedek, Jelivo\'nun daha yeni bir sürümünü gerektiriyor.';
 
   @override
   String get backupProgressEncrypting => 'Yedek şifreleniyor';
@@ -15289,7 +15279,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get browserRestoreTabsDescription =>
-      'Kelivo başladığında sekmelerinizi yeniden aç.';
+      'Jelivo başladığında sekmelerinizi yeniden aç.';
 
   @override
   String get browserSaveHistory => 'Geçmişi kaydet';
@@ -17039,7 +17029,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get toolPermissionRequestApprovalDesc =>
-      'Kelivo, çalışma alanı dışındaki dosyalara erişmeden, masaüstü komutlarını çalıştırmadan veya onay gerektiren diğer araçları kullanmadan önce soracaktır.';
+      'Jelivo, çalışma alanı dışındaki dosyalara erişmeden, masaüstü komutlarını çalıştırmadan veya onay gerektiren diğer araçları kullanmadan önce soracaktır.';
 
   @override
   String get contextLimitedInputHint =>
@@ -17100,7 +17090,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dataDirectoryMoving =>
-      'Veriler taşınıyor ve doğrulanıyor… Lütfen Kelivo\'yu açık tutun.';
+      'Veriler taşınıyor ve doğrulanıyor… Lütfen Jelivo\'yu açık tutun.';
 
   @override
   String get dataDirectoryStartupFailed => 'Veri dizini açılamıyor';
@@ -17146,7 +17136,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dataDirectoryGenericError =>
-      'İşlem tamamlanamadı. Kullanılabilir disk alanını, klasör izinlerini ve başka bir Kelivo sürecinin çalışıp çalışmadığını kontrol edip yeniden deneyin. Mevcut veriler korundu.';
+      'İşlem tamamlanamadı. Kullanılabilir disk alanını, klasör izinlerini ve başka bir Jelivo sürecinin çalışıp çalışmadığını kontrol edip yeniden deneyin. Mevcut veriler korundu.';
 
   @override
   String get dataDirectoryCancelHint =>
@@ -17392,7 +17382,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recoveryGuideBody =>
-      'Kelivo verilerinizi yüklemeyi duraklattı. Kurtarmak istediklerinizi seçebilmeniz için yerel kopyaları arayacağız. Mevcut dosyalar korunacak.';
+      'Jelivo verilerinizi yüklemeyi duraklattı. Kurtarmak istediklerinizi seçebilmeniz için yerel kopyaları arayacağız. Mevcut dosyalar korunacak.';
 
   @override
   String get recoverySpaceTitle => 'Biraz boş alana ihtiyaç var';
@@ -17413,7 +17403,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recoveryRestoreRetryBody =>
-      'Geri yükleme tamamlanamadı. Seçilen kopya korundu. Devam etmek için yerel kopyaları yeniden denetleyin veya Kelivo\'yu yeniden açın.';
+      'Geri yükleme tamamlanamadı. Seçilen kopya korundu. Devam etmek için yerel kopyaları yeniden denetleyin veya Jelivo\'yu yeniden açın.';
 
   @override
   String recoverySpaceAmount(String required, String available) {
@@ -17422,7 +17412,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recoveryCopiesNeedUpdate =>
-      'Bazı kopyalar Kelivo\'nun daha yeni bir sürümüyle oluşturulmuş. Bunları geri yüklemeden önce Kelivo\'yu güncelleyin. Bu kopyalar korundu.';
+      'Bazı kopyalar Jelivo\'nun daha yeni bir sürümüyle oluşturulmuş. Bunları geri yüklemeden önce Jelivo\'yu güncelleyin. Bu kopyalar korundu.';
 
   @override
   String get imageContextAllowRecall =>
@@ -18131,22 +18121,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String requestBudgetSingleError(int index, String actual, String limit) {
-    return 'Kelivo yerel ön kontrolü: $index. görselin kodlanmış boyutu $actual, tek görsel sınırı olan $limit değerini aşıyor.';
+    return 'Jelivo yerel ön kontrolü: $index. görselin kodlanmış boyutu $actual, tek görsel sınırı olan $limit değerini aşıyor.';
   }
 
   @override
   String requestBudgetTotalError(String actual, String limit) {
-    return 'Kelivo yerel ön kontrolü: kodlanmış görseller toplam $actual, görsel bütçesi olan $limit değerini aşıyor.';
+    return 'Jelivo yerel ön kontrolü: kodlanmış görseller toplam $actual, görsel bütçesi olan $limit değerini aşıyor.';
   }
 
   @override
   String requestBudgetCountError(String actual, int limit) {
-    return 'Kelivo yerel ön kontrolü: istek $actual görsel içeriyor, $limit sınırını aşıyor.';
+    return 'Jelivo yerel ön kontrolü: istek $actual görsel içeriyor, $limit sınırını aşıyor.';
   }
 
   @override
   String requestBudgetBodyError(String actual, String limit) {
-    return 'Kelivo yerel ön kontrolü: tam istek gövdesi $actual, istek gövdesi bütçesi olan $limit değerini aşıyor.';
+    return 'Jelivo yerel ön kontrolü: tam istek gövdesi $actual, istek gövdesi bütçesi olan $limit değerini aşıyor.';
   }
 
   @override
@@ -18742,14 +18732,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get desktopAutostartDescription =>
-      'Bu bilgisayarda oturum açtığınızda Kelivo\'yu başlat.';
+      'Bu bilgisayarda oturum açtığınızda Jelivo\'yu başlat.';
 
   @override
   String get desktopAutostartHiddenTitle => 'Otomatik başlatmada tepsiye gizle';
 
   @override
   String get desktopAutostartHiddenDescription =>
-      'Başlangıçta başlatma ve tepsi simgesi gerektirir. Kelivo\'yu elle açtığınızda pencere yine görünür.';
+      'Başlangıçta başlatma ve tepsi simgesi gerektirir. Jelivo\'yu elle açtığınızda pencere yine görünür.';
 
   @override
   String get desktopAutostartUnsupported =>
@@ -18921,7 +18911,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get storageAttachmentCopiesPending =>
-      'Ekler silindi. Kelivo sohbet kopyalarını temizlemeyi yeniden deneyecek.';
+      'Ekler silindi. Jelivo sohbet kopyalarını temizlemeyi yeniden deneyecek.';
 
   @override
   String get storageAttachmentImageFrozen =>
@@ -19229,7 +19219,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupAutoEnableHint =>
-      'Planlanan saat geldiğinde Kelivo, uygulama ön plandayken yedekleme yapar. Uygulama kapatılır veya sonlandırılırsa yedekleme devam etmez ve kaldığı yerden sürdürülmez; uygulamayı bir sonraki açışınızda süre hâlâ dolmuşsa tek bir tam yedekleme çalışır.';
+      'Planlanan saat geldiğinde Jelivo, uygulama ön plandayken yedekleme yapar. Uygulama kapatılır veya sonlandırılırsa yedekleme devam etmez ve kaldığı yerden sürdürülmez; uygulamayı bir sonraki açışınızda süre hâlâ dolmuşsa tek bir tam yedekleme çalışır.';
 
   @override
   String get backupAutoDestinationTitle => 'Otomatik yedekleme hedefi';
@@ -19279,11 +19269,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupAutoLocalDirUnavailable =>
-      'Seçilen klasöre yazılamıyor. Hâlâ kullanılabilir olduğunu kontrol edin veya başka bir klasör seçin. Kelivo kayıtlı konumu kendi başına değiştirmez.';
+      'Seçilen klasöre yazılamıyor. Hâlâ kullanılabilir olduğunu kontrol edin veya başka bir klasör seçin. Jelivo kayıtlı konumu kendi başına değiştirmez.';
 
   @override
   String get backupAutoLocalDirPermission =>
-      'Seçilen klasöre yazma izniniz yok. Lütfen klasörü yeniden seçin. Kelivo kayıtlı konumu kendi başına değiştirmez.';
+      'Seçilen klasöre yazma izniniz yok. Lütfen klasörü yeniden seçin. Jelivo kayıtlı konumu kendi başına değiştirmez.';
 
   @override
   String get backupAutoLocalDirFull =>
@@ -19291,7 +19281,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupAutoLocalBookmarkLost =>
-      'Kelivo seçilen klasöre erişemiyor. Lütfen yeniden seçin. Kayıtlı konum otomatik olarak değiştirilmez.';
+      'Jelivo seçilen klasöre erişemiyor. Lütfen yeniden seçin. Kayıtlı konum otomatik olarak değiştirilmez.';
 
   @override
   String get backupAutoNextTitle => 'Sonraki otomatik yedekleme';
@@ -19316,7 +19306,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupAutoKeychainUnavailable =>
-      'Kelivo, yedekleme parolası için sistem anahtarlığına erişemiyor. Yine de manuel olarak yedekleme yapabilirsiniz.';
+      'Jelivo, yedekleme parolası için sistem anahtarlığına erişemiyor. Yine de manuel olarak yedekleme yapabilirsiniz.';
 
   @override
   String get backupAutoSucceeded => 'Otomatik yedekleme tamamlandı';
@@ -19358,21 +19348,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupEncryptionAlgorithmHint =>
-      'Varsayılan olarak AES-256-GCM kullanılır. ChaCha20-Poly1305 büyük yedeklemeleri hızlandırabilir. Bu yedekleri geri yüklemek için ChaCha20-Poly1305 destekleyen bir Kelivo sürümü kullanın.';
+      'Varsayılan olarak AES-256-GCM kullanılır. ChaCha20-Poly1305 büyük yedeklemeleri hızlandırabilir. Bu yedekleri geri yüklemek için ChaCha20-Poly1305 destekleyen bir Jelivo sürümü kullanın.';
 
   @override
   String get backupEncryptionChangePassword => 'Yedek parolasını değiştir';
 
   @override
   String get backupMacKeychainNeedsUnlock =>
-      'macOS oturum açma anahtarlığının kilidini açamadı. Anahtar Zinciri Erişimi\'ni açın, “oturum açma” anahtarlığının kilidini açın ve ardından Kelivo\'da tekrar deneyin.';
+      'macOS oturum açma anahtarlığının kilidini açamadı. Anahtar Zinciri Erişimi\'ni açın, “oturum açma” anahtarlığının kilidini açın ve ardından Jelivo\'da tekrar deneyin.';
 
   @override
   String get backupMacOpenKeychainAccess => 'Anahtar Zinciri Erişimi\'ni aç';
 
   @override
   String get backupMacKeychainAccessDenied =>
-      'macOS yedek parolasına erişimi reddetti. Bir sistem istemi görünürse Kelivo\'nun erişmesine izin verin. Ayrıca Anahtar Zinciri Erişimi\'nde varsayılan anahtar zincirini ve parola öğesinin izinlerini kontrol edebilirsiniz.';
+      'macOS yedek parolasına erişimi reddetti. Bir sistem istemi görünürse Jelivo\'nun erişmesine izin verin. Ayrıca Anahtar Zinciri Erişimi\'nde varsayılan anahtar zincirini ve parola öğesinin izinlerini kontrol edebilirsiniz.';
 
   @override
   String get worldBookGroupActions => 'Grup işlemleri';
@@ -20075,11 +20065,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get creationModelKnown =>
-      'Varsayılanlar Kelivo’nun yerleşik model verilerinden gelir. Değişiklikler yalnızca bu modeli etkiler.';
+      'Varsayılanlar Jelivo’nun yerleşik model verilerinden gelir. Değişiklikler yalnızca bu modeli etkiler.';
 
   @override
   String get creationModelUnknown =>
-      'Kelivo yaygın parametreleri doldurdu. Sağlayıcınızın belgelerine göre bunları düzenleyebilirsiniz.';
+      'Jelivo yaygın parametreleri doldurdu. Sağlayıcınızın belgelerine göre bunları düzenleyebilirsiniz.';
 
   @override
   String get creationMaxPerRequest => 'İstek başına en fazla';
@@ -20104,7 +20094,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get creationGeminiCountHelp =>
-      'Gemini bir seferde birden fazla görsel döndürebilir. Kelivo hepsini saklar ve seçilen toplam sayıya ulaştığında istek göndermeyi durdurur.';
+      'Gemini bir seferde birden fazla görsel döndürebilir. Jelivo hepsini saklar ve seçilen toplam sayıya ulaştığında istek göndermeyi durdurur.';
 
   @override
   String get creationReferenceLimit => 'Referans görseller';
@@ -21014,7 +21004,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appUpdateStoreHint => 'App Store\'dan güncelle';
 
   @override
-  String get appUpdateReleaseHint => 'Kelivo web sitesinden güncelleyin';
+  String get appUpdateReleaseHint => 'GitHub Releases üzerinden güncelle';
 
   @override
   String appUpdateDownloading(String version) {
@@ -21103,14 +21093,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appUpdateResumeDownload => 'İndirmeye devam et';
 
   @override
-  String get appUpdateReleaseLink => 'Kelivo web sitesinden indirin';
+  String get appUpdateReleaseLink => 'GitHub Releases üzerinden indir';
 
   @override
   String get appUpdateManual => 'Otomatik kurulum kullanılamıyor';
 
   @override
   String get appUpdateManualMac =>
-      'İndirilen disk imajını açın ve Kelivo\'yu Applications klasörüne sürükleyin.';
+      'İndirilen disk imajını açın ve Jelivo\'yu Applications klasörüne sürükleyin.';
 
   @override
   String get appUpdateManualDesktop =>
@@ -21125,19 +21115,19 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get appUpdateReopen => 'Kelivo otomatik olarak yeniden açılacak';
+  String get appUpdateReopen => 'Jelivo otomatik olarak yeniden açılacak';
 
   @override
   String get appUpdateAndroidHint =>
-      'Sorulursa Paket yükleyiciyi seçin. Kelivo kurulum sırasında kapanacaktır. Kurulum tamamlandıktan sonra sohbetinize dönmek için Aç\'a dokunun.';
+      'Sorulursa Paket yükleyiciyi seçin. Jelivo kurulum sırasında kapanacaktır. Kurulum tamamlandıktan sonra sohbetinize dönmek için Aç\'a dokunun.';
 
   @override
   String get appUpdatePermission =>
-      'Kelivo\'nun güncellemeleri yüklemesine izin verin';
+      'Jelivo\'nun güncellemeleri yüklemesine izin verin';
 
   @override
   String get appUpdatePermissionHint =>
-      'Android, Kelivo\'nun kendi güncellemelerini yüklemesi için “Bilinmeyen uygulamaları yükle” iznini gerektirir.';
+      'Android, Jelivo\'nun kendi güncellemelerini yüklemesi için “Bilinmeyen uygulamaları yükle” iznini gerektirir.';
 
   @override
   String get appUpdatePermissionOpen => 'Ayarları aç';
@@ -21158,7 +21148,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appUpdateBusyHint =>
-      'Şimdi yeniden başlatmak yanıtları kesintiye uğratır. Kelivo, yanıtlar bitene kadar bekleyip ardından yeniden başlatıp güncelleyebilir.';
+      'Şimdi yeniden başlatmak yanıtları kesintiye uğratır. Jelivo, yanıtlar bitene kadar bekleyip ardından yeniden başlatıp güncelleyebilir.';
 
   @override
   String get appUpdateRestartNow => 'Yine de yeniden başlat';
@@ -21182,7 +21172,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String appUpdateNotes(String version) {
-    return 'Kelivo $version sürümündeki yenilikler';
+    return 'Jelivo $version sürümündeki yenilikler';
   }
 
   @override
@@ -21212,7 +21202,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appUpdateManualLinux =>
-      'Klasörü açın ve yeni AppImage dosyasını Kelivo\'yu sakladığınız yazılabilir bir konuma taşıyın. Oradan başlatın.';
+      'Klasörü açın ve yeni AppImage dosyasını Jelivo\'yu sakladığınız yazılabilir bir konuma taşıyın. Oradan başlatın.';
 
   @override
   String get appUpdateOpenFolder => 'Klasörü aç';
@@ -21663,7 +21653,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appControlSubtitle =>
-      'Bu asistanın Kelivo ayarlarını yönetmesine ve uygulama yeteneklerini sorgulamasına izin ver.';
+      'Bu asistanın Jelivo ayarlarını yönetmesine ve uygulama yeteneklerini sorgulamasına izin ver.';
 
   @override
   String get appControlEnableAction => 'Etkinleştir';
@@ -21673,7 +21663,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String appControlEnableIntro(String name) {
-    return '$name Kelivo ayarlarını görüntüleyip değiştirebilecek.';
+    return '$name Jelivo ayarlarını görüntüleyip değiştirebilecek.';
   }
 
   @override
@@ -22543,4 +22533,33 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get lanSettingsReceiptFailed =>
       'Ayarlar kaydedildi ancak onay tamamlanmadı. İki kopyayı da doğrulamak için tekrar eşitleyin.';
+
+  @override
+  String get providerNaapiNewName => '钠API (yeni site)';
+
+  @override
+  String get providerSponsorNaapiDescription =>
+      'Jelivo sponsoru 钠API, naapi.cc üzerinden tek anahtarla OpenAI, Anthropic ve Google modellerine erişim sağlar. OpenAI uyumlu ağ geçidinde kullandığınız kadar ödersiniz. Sorun olursa bağlantı otomatik olarak başka bir hatta geçer.';
+
+  @override
+  String get providerSponsorNaapiNewDescription =>
+      'Jelivo sponsoru 钠API’nin yeni sitesi a17.top, OpenAI Chat ve Responses, Anthropic Messages ve Gemini’yi destekler. Ücret token başına alınır. Bakiye eski site naapi.cc ile paylaşılmaz. Yeni sitenin anahtarını kullanın.';
+
+  @override
+  String jelivoAboutIntro(String version) {
+    return 'Kelivo $version tabanlı Jelivo, yerel ağda eşitleme, sohbet klasörleri ve arşiv durumuna göre filtrelenebilen mesaj araması sunar.';
+  }
+
+  @override
+  String get jelivoProjectLinks => 'Jelivo projesi';
+
+  @override
+  String get jelivoFeedback => 'Sorun bildir veya özellik öner';
+
+  @override
+  String get jelivoUpstreamNotice =>
+      'Aşağıdaki bağlantılar Kelivo’ya aittir. Jelivo’nun kendi sitesi, QQ grubu veya Discord sunucusu yoktur. Jelivo geri bildirimlerinizi GitHub üzerinden iletin.';
+
+  @override
+  String get jelivoUpstreamCode => 'Kelivo kaynak kodu';
 }

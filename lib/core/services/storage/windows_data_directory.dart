@@ -107,8 +107,8 @@ final class WindowsDataDirectory {
     }
   }
 
-  static const controlName = '.kelivo_storage';
-  static const identityName = '.kelivo_data_root.json';
+  static const controlName = '.jelivo_storage';
+  static const identityName = '.jelivo_data_root.json';
   static const _preferencesName = 'shared_preferences.json';
 
   final Directory supportDirectory;
@@ -216,7 +216,7 @@ final class WindowsDataDirectory {
       p.join(target.path, '.kelivo-write-${const Uuid().v4()}'),
     );
     try {
-      await probe.writeAsString('Kelivo', flush: true);
+      await probe.writeAsString('Jelivo', flush: true);
     } finally {
       if (await probe.exists()) await probe.delete();
     }

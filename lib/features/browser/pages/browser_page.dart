@@ -2603,7 +2603,7 @@ class BrowserStartPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(28, 60, 28, 130),
             children: [
               Text(
-                'Kelivo',
+                'Jelivo',
                 style: TextStyle(
                   fontSize: 38,
                   fontWeight: AppFontWeights.semibold,

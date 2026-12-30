@@ -1,6 +1,7 @@
 import 'dart:ffi';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart' as crypto;
 import 'package:path/path.dart' as p;
 
 enum UpdateTarget {
@@ -36,10 +37,7 @@ class UpdatePlatform {
 
   static Future<UpdatePlatform> detect() async {
     const skia = bool.fromEnvironment('KELIVO_NO_IMPELLER');
-    if (Platform.isIOS) return const UpdatePlatform(UpdateTarget.appStore);
-    if (Platform.isMacOS) {
-      return const UpdatePlatform(UpdateTarget.macos, noImpeller: skia);
-    }
+    // Jelivo currently publishes native installers only for Android and Windows.
     if (Platform.isWindows) {
       final dir = p.dirname(Platform.resolvedExecutable);
       final installed = await File(p.join(dir, 'unins000.exe')).exists();
@@ -56,14 +54,6 @@ class UpdatePlatform {
         Abi.androidX64: 'x86_64',
       }[abi];
       if (arch != null) return UpdatePlatform(UpdateTarget.android, arch: arch);
-    }
-    if (Platform.isLinux) {
-      return detectLinux(
-        Platform.environment,
-        Platform.resolvedExecutable,
-        abi,
-        noImpeller: skia,
-      );
     }
     return const UpdatePlatform(UpdateTarget.releasePage);
   }
@@ -93,7 +83,7 @@ class UpdatePlatform {
                   await mountedDir.resolveSymbolicLinks(),
                   'usr',
                   'bin',
-                  'kelivo',
+                  'jelivo',
                 )) {
           final path = await File(image).resolveSymbolicLinks();
           if (await FileSystemEntity.type(path) != FileSystemEntityType.file) {
@@ -109,7 +99,7 @@ class UpdatePlatform {
       }
       // DEB and RPM share an install path. CI records the package format
       // beside the runner, including in portable tarballs.
-      final marker = File(p.join(p.dirname(runner), 'kelivo-package-format'));
+      final marker = File(p.join(p.dirname(runner), 'jelivo-package-format'));
       if (!await marker.exists()) return external;
       final format = (await marker.readAsString()).trim();
       final target = switch (format) {
@@ -151,12 +141,29 @@ class UpdateManifest {
     required this.build,
     required this.date,
     required this.notes,
+    this.checksums = const {},
   });
 
   final String version;
   final int build;
   final DateTime date;
   final Map<String, List<UpdateNoteSection>> notes;
+  final Map<String, String> checksums;
+
+  bool canVerify(UpdatePlatform platform) => switch (platform.target) {
+    UpdateTarget.android ||
+    UpdateTarget.windowsSetup ||
+    UpdateTarget.windowsPortable => checksums.containsKey(filename(platform)),
+    _ => true,
+  };
+
+  Future<bool> matchesPackage(UpdatePlatform platform, File file) async {
+    if (!canVerify(platform)) return false;
+    final expected = checksums[filename(platform)];
+    if (expected == null) return true;
+    final actual = await crypto.sha256.bind(file.openRead()).first;
+    return actual.toString() == expected;
+  }
 
   List<UpdateNoteSection> notesFor(String languageCode) =>
       notes[languageCode == 'zh' ? 'zh' : 'en']!;
@@ -188,10 +195,26 @@ class UpdateManifest {
       throw const FormatException('Invalid release identity');
     }
     final notes = json['notes'] as Map<String, dynamic>;
+    final checksums = <String, String>{};
+    final entries = json['sha256'];
+    if (entries != null) {
+      if (entries is! Map<String, dynamic>) {
+        throw const FormatException('Invalid package checksums');
+      }
+      for (final entry in entries.entries) {
+        final digest = entry.value;
+        if (digest is! String ||
+            !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(digest)) {
+          throw const FormatException('Invalid package checksum');
+        }
+        checksums[entry.key] = digest.toLowerCase();
+      }
+    }
     return UpdateManifest(
       version: version,
       build: build,
       date: DateTime.parse(json['date'] as String),
+      checksums: Map.unmodifiable(checksums),
       notes: {
         for (final lang in ['zh', 'en'])
           lang: (notes[lang] as List)
@@ -204,6 +227,7 @@ class UpdateManifest {
     'version': version,
     'build': build,
     'date': date.toIso8601String(),
+    if (checksums.isNotEmpty) 'sha256': checksums,
     'notes': {
       for (final entry in notes.entries)
         entry.key: entry.value.map((s) => s.toJson()).toList(),
@@ -214,33 +238,35 @@ class UpdateManifest {
     final id = '$version+$build';
     final suffix = platform.noImpeller ? '-NoImpeller' : '';
     return switch (platform.target) {
-      UpdateTarget.macos => 'Kelivo_macos_$id$suffix.dmg',
-      UpdateTarget.windowsSetup => 'Kelivo_windows_$id${suffix}_setup.exe',
-      UpdateTarget.windowsPortable => 'Kelivo_windows_$id$suffix.zip',
+      UpdateTarget.macos => 'Jelivo_macos_$id$suffix.dmg',
+      UpdateTarget.windowsSetup => 'Jelivo_windows_$id${suffix}_setup.exe',
+      UpdateTarget.windowsPortable => 'Jelivo_windows_$id$suffix.zip',
       UpdateTarget.linuxAppImage =>
-        'Kelivo-$id$suffix-${platform.arch}.AppImage',
-      UpdateTarget.linuxDeb => 'Kelivo_linux_$id${suffix}_${platform.arch}.deb',
-      UpdateTarget.linuxRpm => 'Kelivo_linux_$id$suffix.rpm',
-      UpdateTarget.linuxTarGz => 'Kelivo_linux_$id$suffix.tar.gz',
-      UpdateTarget.android => 'Kelivo_android_${id}_${platform.arch}.apk',
+        'Jelivo-$id$suffix-${platform.arch}.AppImage',
+      UpdateTarget.linuxDeb => 'Jelivo_linux_$id${suffix}_${platform.arch}.deb',
+      UpdateTarget.linuxRpm => 'Jelivo_linux_$id$suffix.rpm',
+      UpdateTarget.linuxTarGz => 'Jelivo_linux_$id$suffix.tar.gz',
+      UpdateTarget.android => 'Jelivo_android_${id}_${platform.arch}.apk',
       UpdateTarget.appStore || UpdateTarget.releasePage => null,
     };
   }
 
+  static const repositoryPath = '/Thunder-Liu-bit/Jelivo/releases';
   static Uri releasePage(String version) =>
-      Uri.https('github.com', '/Chevey339/kelivo/releases/tag/v$version');
-  static final downloadPage = Uri.https('kelivo.psycheas.top', '/downloads');
-  static final appStore = Uri.https('apps.apple.com', '/app/id6752122930');
+      Uri.https('github.com', '$repositoryPath/tag/v$version');
+  static final downloadPage = Uri.https('github.com', '$repositoryPath/latest');
+  static final latestManifest = Uri.https(
+    'github.com',
+    '$repositoryPath/latest/download/release.json',
+  );
+
   List<Uri> packageUrls(UpdatePlatform platform) {
     final name = filename(platform);
     if (name == null) return const [];
     return [
-      Uri.https('kelivo.psycheas.top', '/dl/v$version/$name'),
-      if (!platform.target.isLinuxManualPackage)
-        Uri.https(
-          'github.com',
-          '/Chevey339/kelivo/releases/download/v$version/$name',
-        ),
+      Uri.parse(
+        'https://github.com$repositoryPath/download/v$version/${Uri.encodeComponent(name)}',
+      ),
     ];
   }
 }

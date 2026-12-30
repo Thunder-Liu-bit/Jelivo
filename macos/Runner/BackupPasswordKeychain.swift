@@ -5,7 +5,7 @@ import Security
 /// Existing credentials use the user's default keychain.
 struct BackupPasswordKeychain {
   // Keep the account and service of existing flutter_secure_storage items.
-  static let account = "kelivo.backup.encryption_password"
+  static let account = "jelivo.backup.encryption_password"
   private static let service = "flutter_secure_storage_service"
 
   struct Failure: Error {

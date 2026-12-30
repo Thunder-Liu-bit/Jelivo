@@ -19,7 +19,7 @@ class BackupSecurePasswordStore {
   const BackupSecurePasswordStore({this.namespace});
   final String? namespace;
   String get _key => namespace == null ? key : '$key.$namespace';
-  static const key = 'kelivo.backup.encryption_password';
+  static const key = 'jelivo.backup.encryption_password';
   static const _channel = MethodChannel('kelivo/backup_keychain');
   static const _store = FlutterSecureStorage(
     iOptions: IOSOptions(

@@ -2586,6 +2586,42 @@ class _Controller extends PlatformInAppWebViewController {
   _Controller(super.params, this.document) : super.implementation();
   final _Document document;
   bool disposed = false;
+
+  // A Windows host sets up WebView2's dialog listener before navigating.
+  // Mirror the native methods in this fake without opening a real profile.
+  final _events = <String, Function(dynamic)>{};
+
+  @override
+  Future<void> addDevToolsProtocolEventListener({
+    required String eventName,
+    required Function(dynamic data) callback,
+  }) async {
+    _events[eventName] = callback;
+  }
+
+  @override
+  Future<dynamic> callDevToolsProtocolMethod({
+    required String methodName,
+    Map<String, dynamic>? parameters,
+  }) async {
+    switch (methodName) {
+      case 'Page.enable':
+        expect(_events, contains('Page.javascriptDialogOpening'));
+        return <String, dynamic>{};
+      case 'Browser.getVersion':
+        final platform = InAppWebViewPlatform.instance as _BrowserPlatform;
+        // The refusal test uses a failed listener on other platforms and
+        // an old runtime with no connection allowlist on Windows.
+        return {
+          'product': platform.messageListenerError == null
+              ? 'Edg/152.0'
+              : 'Edg/151.0',
+        };
+      default:
+        throw UnsupportedError(methodName);
+    }
+  }
+
   @override
   Future<CallAsyncJavaScriptResult?> callAsyncJavaScript({
     required String functionBody,

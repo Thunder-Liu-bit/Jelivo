@@ -20,6 +20,16 @@ class ProviderSponsorCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final info = switch (providerKey.toLowerCase()) {
+      '钠api' => (
+        description: l10n.providerSponsorNaapiDescription,
+        website: 'https://naapi.cc',
+        purchaseUrl: null,
+      ),
+      '钠api 新站' => (
+        description: l10n.providerSponsorNaapiNewDescription,
+        website: 'https://a17.top',
+        purchaseUrl: null,
+      ),
       'sta1n api' => (
         description: '专注角色扮演（RP）与角色聊天的 API 服务。感谢 STA1N API 对 Kelivo 的赞助与支持！',
         website: 'https://sta1n.ai/',
@@ -173,10 +183,10 @@ class ProviderSponsorCard extends StatelessWidget {
             style: TextStyle(color: cs.onSurface.withValues(alpha: 0.8)),
           ),
           const SizedBox(height: 6),
-          _link(context, label: '官网：', url: info.website),
+          _link(context, label: l10n.providerDetailWebsite, url: info.website),
           if (info.purchaseUrl case final String purchaseUrl) ...[
             const SizedBox(height: 6),
-            _link(context, label: '购买：', url: purchaseUrl),
+            _link(context, label: l10n.providerDetailBuy, url: purchaseUrl),
           ],
         ],
       ),

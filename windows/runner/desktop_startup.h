@@ -10,7 +10,7 @@ namespace desktop_startup {
 constexpr wchar_t kRunKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 constexpr wchar_t kApprovalKey[] =
     L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run";
-constexpr wchar_t kValueName[] = L"Kelivo";
+constexpr wchar_t kValueName[] = L"Jelivo";
 
 inline std::wstring Command() {
   std::vector<wchar_t> path(32768);

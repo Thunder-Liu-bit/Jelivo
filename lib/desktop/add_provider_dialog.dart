@@ -109,7 +109,7 @@ class _AddProviderDialogBodyState extends State<_AddProviderDialogBody>
   }
 
   // OpenAI
-  bool _openaiEnabled = true;
+  bool _openaiEnabled = false;
   final TextEditingController _openaiName = TextEditingController(
     text: 'OpenAI',
   );
@@ -123,7 +123,7 @@ class _AddProviderDialogBodyState extends State<_AddProviderDialogBody>
   bool _openaiUseResponse = false;
 
   // Google
-  bool _googleEnabled = true;
+  bool _googleEnabled = false;
   final TextEditingController _googleName = TextEditingController(
     text: 'Google',
   );
@@ -139,7 +139,7 @@ class _AddProviderDialogBodyState extends State<_AddProviderDialogBody>
   final TextEditingController _googleSaJson = TextEditingController();
 
   // Claude
-  bool _claudeEnabled = true;
+  bool _claudeEnabled = false;
   final TextEditingController _claudeName = TextEditingController(
     text: 'Claude',
   );

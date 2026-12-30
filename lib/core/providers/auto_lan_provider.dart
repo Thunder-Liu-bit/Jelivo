@@ -36,7 +36,7 @@ enum AutoLanState {
 /// A single record, stored separately from app preferences and portable backups.
 class AutoLanVault {
   const AutoLanVault();
-  static const _key = 'kelivo.lan.foreground.v1';
+  static const _key = 'jelivo.lan.foreground.v1';
   static const _store = FlutterSecureStorage();
 
   Future<String?> read() => _store.read(key: _key);

@@ -1,5 +1,5 @@
 name: Kelivo
-description: "An LLM chat client."
+description: "Jelivo, a local-first AI chat client based on Kelivo."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.3.11+96
+version: 1.0.0+1
 
 environment:
   sdk: ^3.12.1
@@ -261,6 +261,7 @@ flutter:
     - path: assets/update/windows.ps1
       platforms: [windows]
     - assets/app_icon.png
+    - assets/jelivo-wechat.png
     - assets/app_icon.ico
     - assets/icon_mac.png
     - assets/mermaid.min.js
@@ -305,7 +306,7 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: assets/app_icon_foreground.png
+  image_path: assets/app_icon.png
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: assets/app_icon_foreground.png
   remove_alpha_ios: true
@@ -326,9 +327,9 @@ flutter_native_splash:
   # iOS content mode to keep logo centered
   ios_content_mode: center
 
-  # Android 12+ splash config (optional but keeps parity)
+  # Android 12+ clips the image to a 192 dp circle on a 288 dp canvas.
   android_12:
     color: "#FFFFFF"
     color_dark: "#000000"
-    image: assets/start.png
-    image_dark: assets/start.png
+    image: assets/start_android12.png
+    image_dark: assets/start_android12.png

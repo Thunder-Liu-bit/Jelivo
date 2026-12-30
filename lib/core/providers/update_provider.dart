@@ -47,11 +47,11 @@ class UpdateProvider extends ChangeNotifier {
     exit(0);
   }
 
-  static const _snapshotKey = 'kelivo_update_release';
-  static const _installedKey = 'kelivo_update_installed';
-  static const _skippedKey = 'kelivo_update_skipped';
-  static const _invalidKey = 'kelivo_update_invalid_asset';
-  static const _lastCheckKey = 'kelivo_update_last_check';
+  static const _snapshotKey = 'jelivo_update_release';
+  static const _installedKey = 'jelivo_update_installed';
+  static const _skippedKey = 'jelivo_update_skipped';
+  static const _invalidKey = 'jelivo_update_invalid_asset';
+  static const _lastCheckKey = 'jelivo_update_last_check';
   late SharedPreferences _prefs;
   UpdatePlatform platform = const UpdatePlatform(UpdateTarget.releasePage);
   String currentVersion = '';
@@ -129,6 +129,7 @@ class UpdateProvider extends ChangeNotifier {
         }
         await _prefs.remove(_snapshotKey);
       } else if (name != null &&
+          info.canVerify(platform) &&
           snapshot['name'] == name &&
           _prefs.getString(_skippedKey) != info.version) {
         final file = await downloader.package(name);
@@ -197,6 +198,13 @@ class UpdateProvider extends ChangeNotifier {
         return;
       }
       if (await file.exists() && await file.length() == total) {
+        if (!await release!.matchesPackage(platform, file)) {
+          received = 0;
+          phase = UpdatePhase.failed;
+          await _rememberRejected(release!.filename(platform)!);
+          await downloader.removePackage(file);
+          return;
+        }
         received = total;
         final failed = await File('${file.path}.failed').exists();
         phase = !failed && await installer.canInstall(platform)
@@ -258,9 +266,11 @@ class UpdateProvider extends ChangeNotifier {
         check = info == null ? UpdateCheck.current : UpdateCheck.idle;
       } else {
         final name = info.filename(platform);
-        var file = name == null ? null : await downloader.package(name);
+        var missing = !info.canVerify(platform);
+        var file = name == null || missing
+            ? null
+            : await downloader.package(name);
         var size = 0;
-        var missing = false;
         if (file != null && name != null) {
           try {
             size = await source.packageSize(info.packageUrls(platform));
@@ -437,9 +447,7 @@ class UpdateProvider extends ChangeNotifier {
       _openLink(UpdateManifest.releasePage(currentVersion));
 
   Future<void> openRelease({bool store = false}) async {
-    openFailed = !await _openLink(
-      store ? UpdateManifest.appStore : UpdateManifest.downloadPage,
-    );
+    openFailed = !await _openLink(UpdateManifest.downloadPage);
     _notify();
   }
 
@@ -492,6 +500,10 @@ class UpdateProvider extends ChangeNotifier {
         received = 0;
         phase = UpdatePhase.failed;
         return;
+      }
+      // Recheck a staged file even if its size has not changed since download.
+      if (!await info.matchesPackage(platform, file)) {
+        throw const InvalidUpdatePackage('Package SHA-256 mismatch');
       }
       if (manual || android) {
         final opened = platform.target.isLinuxManualPackage

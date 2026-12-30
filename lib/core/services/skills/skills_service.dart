@@ -835,7 +835,7 @@ class SkillsService extends ChangeNotifier {
   }
 
   static const Map<String, String> _githubHeaders = {
-    'User-Agent': 'Kelivo',
+    'User-Agent': 'Jelivo',
     'Accept': 'application/vnd.github+json',
   };
 }

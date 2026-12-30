@@ -33,7 +33,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Update Kelivo to continue'), findsOneWidget);
+      expect(find.text('Update Jelivo to continue'), findsOneWidget);
       expect(find.text('If you need an older version'), findsOneWidget);
       expect(
         find.textContaining('export a backup from Settings'),
@@ -47,13 +47,13 @@ void main() {
         find.textContaining('install the older version and import'),
         findsOneWidget,
       );
-      expect(find.text('Open conversion tool'), findsOneWidget);
+      expect(find.text('Open Kelivo’s conversion tool'), findsOneWidget);
       expect(
         find.textContaining('Diagnostic code: database_schema_too_new'),
         findsOneWidget,
       );
 
-      await tester.tap(find.text('Open conversion tool'));
+      await tester.tap(find.text('Open Kelivo’s conversion tool'));
       await tester.pump();
       expect(toolOpens, 1);
     },

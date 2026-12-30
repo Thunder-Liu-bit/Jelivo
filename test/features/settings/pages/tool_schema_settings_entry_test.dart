@@ -47,7 +47,7 @@ void main() {
         greaterThan(labels.indexOf('Logs')),
       );
       expect(
-        labels.indexOf('Sponsor'),
+        labels.indexOf('Support Jelivo'),
         greaterThan(labels.indexOf('Tool Descriptions')),
       );
       expect(

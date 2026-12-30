@@ -362,6 +362,74 @@ class _NotificationWidgetState extends State<NotificationWidget>
     }
   }
 
+  Widget _messageAndAction(BuildContext context, ColorScheme cs) {
+    final textTheme = Theme.of(context).textTheme;
+    final message = Text(
+      widget.notification.message,
+      style: (textTheme.bodyMedium ?? const TextStyle()).copyWith(
+        fontSize: 15,
+        fontWeight: AppFontWeights.medium,
+        color: cs.onSurface,
+        height: 1.3,
+        decoration: TextDecoration.none,
+      ),
+    );
+    final label = widget.notification.actionLabel;
+    if (label == null) return message;
+    final style = (textTheme.labelLarge ?? const TextStyle()).copyWith(
+      fontSize: 14,
+      fontWeight: AppFontWeights.semibold,
+      color: cs.primary,
+    );
+    final button = TextButton(
+      onPressed: () {
+        Haptics.light();
+        widget.notification.onAction?.call();
+        widget.onDismiss();
+      },
+      style: TextButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        minimumSize: const Size(0, 36),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      child: Text(label, style: style, textAlign: TextAlign.center),
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final painter = TextPainter(
+          text: TextSpan(text: label, style: style),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        final buttonWidth = painter.width + 24;
+        painter.dispose();
+        // A long translated action should never crowd the message off screen.
+        if (buttonWidth + 12 > constraints.maxWidth * .45) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: message,
+              ),
+              const SizedBox(height: 4),
+              button,
+            ],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(child: message),
+            const SizedBox(width: 12),
+            button,
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -419,50 +487,7 @@ class _NotificationWidgetState extends State<NotificationWidget>
                     color: _getIconColor(cs, context.appColors),
                   ),
                   const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      widget.notification.message,
-                      style:
-                          (Theme.of(context).textTheme.bodyMedium ??
-                                  TextStyle())
-                              .copyWith(
-                                fontSize: 15,
-                                fontWeight: AppFontWeights.medium,
-                                color: cs.onSurface,
-                                height: 1.3,
-                                decoration: TextDecoration.none,
-                              ),
-                    ),
-                  ),
-                  if (widget.notification.actionLabel != null) ...[
-                    const SizedBox(width: 12),
-                    TextButton(
-                      onPressed: () {
-                        Haptics.light();
-                        widget.notification.onAction?.call();
-                        widget.onDismiss();
-                      },
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 4,
-                        ),
-                        minimumSize: const Size(0, 0),
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      child: Text(
-                        widget.notification.actionLabel!,
-                        style:
-                            (Theme.of(context).textTheme.labelLarge ??
-                                    TextStyle())
-                                .copyWith(
-                                  fontSize: 14,
-                                  fontWeight: AppFontWeights.semibold,
-                                  color: cs.primary,
-                                ),
-                      ),
-                    ),
-                  ],
+                  Expanded(child: _messageAndAction(context, cs)),
                 ],
               ),
             ),

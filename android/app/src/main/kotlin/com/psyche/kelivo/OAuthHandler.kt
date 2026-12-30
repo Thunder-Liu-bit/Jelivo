@@ -20,7 +20,7 @@ import java.lang.ref.WeakReference
 
 internal object OAuthHandler {
     private const val CHANNEL_NAME = "app.oauth"
-    private const val CALLBACK_SCHEME = "psyche.kelivo"
+    private const val CALLBACK_SCHEME = "io.github.thunderliubit.jelivo"
     private const val CALLBACK_HOST = "mcp-oauth-callback"
     private const val BROWSER_BIND_TIMEOUT_MS = 1000L
 
@@ -42,7 +42,7 @@ internal object OAuthHandler {
             when (call.method) {
                 "authenticate" -> {
                     val current = host.get()
-                    if (current == null) result.error("foreground_required", "Open Kelivo to authorize this connection.", null)
+                    if (current == null) result.error("foreground_required", "Open Jelivo to authorize this connection.", null)
                     else authenticate(current, call, result)
                 }
                 "cancel" -> cancel(call, result)
@@ -106,7 +106,7 @@ internal object OAuthHandler {
         ) {
             result.error(
                 "invalid_arguments",
-                "A valid HTTPS authorization URL, state, and Kelivo callback URI are required.",
+                "A valid HTTPS authorization URL, state, and Jelivo callback URI are required.",
                 null,
             )
             return

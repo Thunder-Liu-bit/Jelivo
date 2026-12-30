@@ -144,6 +144,10 @@ class BrandAssets {
         MapEntry(RegExp(r'302'), '302ai-color.svg'),
         MapEntry(RegExp(r'kelivo'), 'kelivo.png'),
         MapEntry(RegExp(r'marucode|muteki'), 'marucode.png'),
+        MapEntry(
+          RegExp(r'^(?:钠api|naapi)(?:\s|$|\.cc)|^a17\.top$'),
+          'naapi.png',
+        ),
         MapEntry(RegExp(r'sta1n'), 'sta1n.png'),
         MapEntry(RegExp(r'10dian'), '10dian.png'),
         MapEntry(RegExp(r'^sean ai$'), 'sean-ai.png'),
@@ -369,6 +373,11 @@ class BrandAssets {
       id: 'marucode',
       label: 'MaruCode',
       asset: 'assets/icons/marucode.png',
+    ),
+    BrandIconOption(
+      id: 'naapi',
+      label: '钠API',
+      asset: 'assets/icons/naapi.png',
     ),
     BrandIconOption(
       id: 'sta1n',

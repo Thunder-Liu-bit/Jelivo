@@ -1,7 +1,7 @@
 param([int]$ParentProcessId, [string]$TargetExe, [string]$Package, [string]$Stage, [string]$Mode, [string]$FailureFile, [string]$ExpectedVersion)
 $ErrorActionPreference = 'Stop'
 $target = Split-Path -Parent $TargetExe
-# Stage portable files before Kelivo exits; a broken ZIP must leave it running.
+# Stage portable files before Jelivo exits; a broken ZIP must leave it running.
 if ($Mode -eq 'extract') {
   Add-Type -AssemblyName System.IO.Compression.FileSystem
   try {
@@ -9,14 +9,14 @@ if ($Mode -eq 'extract') {
   } catch [IO.InvalidDataException] {
     exit 2 # Invalid package; the app can discard it before attempting a restart.
   }
-  if (!(Test-Path -LiteralPath (Join-Path $Stage 'new\kelivo.exe') -PathType Leaf)) { exit 2 }
+  if (!(Test-Path -LiteralPath (Join-Path $Stage 'new\jelivo.exe') -PathType Leaf)) { exit 2 }
   exit 0
 }
 $committed = $false
 $written = [System.Collections.Generic.List[string]]::new()
 try {
   $parentProcess = Get-Process -Id $ParentProcessId -ErrorAction Stop
-  # Pin the handle before allowing Kelivo to exit (even if it exits immediately).
+  # Pin the handle before allowing Jelivo to exit (even if it exits immediately).
   $null = $parentProcess.Handle
   if ($Mode -eq 'setup') {
     $scope = $null
@@ -31,14 +31,14 @@ try {
         break
       }
     }
-    if (!$scope) { throw 'Cannot identify the registered Kelivo installation' }
+    if (!$scope) { throw 'Cannot identify the registered Jelivo installation' }
   }
-  [Console]::Out.WriteLine('KELIVO_READY')
+  [Console]::Out.WriteLine('JELIVO_READY')
   [Console]::Out.Flush()
   $parentProcess.WaitForExit()
   if (!(Test-Path -LiteralPath (Join-Path $Stage 'install.request') -PathType Leaf)) { exit 0 }
   $committed = $true
-  [IO.File]::WriteAllText($FailureFile, 'Kelivo exited; starting the update.')
+  [IO.File]::WriteAllText($FailureFile, 'Jelivo exited; starting the update.')
   if ($Mode -eq 'setup') {
     $argsLine = '/SILENT /SUPPRESSMSGBOXES /NORESTART ' + $scope + ' /DIR="' + $target + '"'
     $setup = Start-Process -FilePath $Package -ArgumentList $argsLine -PassThru
@@ -73,7 +73,7 @@ try {
   if ($Mode -eq 'setup') { Remove-Item -LiteralPath $Package -Force -ErrorAction SilentlyContinue }
 } catch {
   [IO.File]::WriteAllText($FailureFile, $_.Exception.Message)
-  if (!$committed) { exit 1 } # Kelivo is still running.
+  if (!$committed) { exit 1 } # Jelivo is still running.
   # Restore only package-owned files, preserving portable data and unrelated files.
   $restored = $true
   foreach ($relative in $written) {

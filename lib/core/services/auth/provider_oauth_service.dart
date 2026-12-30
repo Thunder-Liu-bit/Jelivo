@@ -142,7 +142,7 @@ class ProviderOAuthService extends ChangeNotifier {
         previous ??
         ProviderConfig(
           id: 'oauth_${provider.name}_${const Uuid().v4()}',
-          enabled: true,
+          enabled: false,
           name: provider.displayName,
           apiKey: '',
           baseUrl: provider.baseUrl,

@@ -143,6 +143,36 @@ void main() {
       );
     });
 
+    test('Jelivo and Kelivo backup paths share the portable file format', () {
+      for (final root in [
+        r'C:\Users\me\AppData\Roaming\Thunder-Liu-bit\Jelivo',
+        r'C:\Users\me\AppData\Roaming\com.psyche\kelivo',
+        '/data/user/0/io.github.thunderliubit.jelivo/app_flutter',
+        '/data/user/0/com.psyche.kelivo/app_flutter',
+      ]) {
+        expect(
+          KelivoFileUri.tryEncodeLegacyAbsolutePath(
+            '$root/upload/report.pdf',
+            allowGenericFallback: false,
+          ),
+          'kelivo-file:///upload/report.pdf',
+          reason: root,
+        );
+      }
+      for (final other in [
+        'C:/Users/me/AppData/Roaming/Other/Jelivo/images/a.png',
+        '/data/user/0/io.github.thunderliubit.jelivo.other/app_flutter/images/a.png',
+      ]) {
+        expect(
+          KelivoFileUri.tryEncodeLegacyAbsolutePath(
+            other,
+            allowGenericFallback: false,
+          ),
+          isNull,
+        );
+      }
+    });
+
     test('encodes Windows AppData kelivo style paths case-insensitively', () {
       for (final folder in ['kelivo', 'Kelivo', 'KELIVO']) {
         expect(

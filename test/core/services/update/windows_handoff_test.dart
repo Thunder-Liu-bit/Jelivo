@@ -24,7 +24,7 @@ void main() {
     'busy',
   ]) {
     test('Windows Setup handoff: $scenario', () async {
-      final dir = await Directory.systemTemp.createTemp('kelivo update ');
+      final dir = await Directory.systemTemp.createTemp('jelivo update ');
       addTearDown(() async {
         // Windows keeps the helper's working directory locked until it exits.
         final deadline = Stopwatch()..start();
@@ -59,7 +59,7 @@ function Get-ItemProperty {
   if ($Case -ne 'unregistered' -and $Path.StartsWith($hiveWithE)) {
     [pscustomobject]@{UninstallString = '"' + (Join-Path $installDir 'unins000.exe') + '"'}
   } else {
-    [pscustomobject]@{UninstallString = '"C:\Other Kelivo\unins000.exe"'}
+    [pscustomobject]@{UninstallString = '"C:\Other Jelivo\unins000.exe"'}
   }
 }
 function Get-Item {
@@ -108,7 +108,7 @@ function Start-Process {
           wrapper.path,
           script.path,
           '${parent.pid}',
-          r'E:\Applications\Kelivo Test\kelivo.exe',
+          r'E:\Applications\Jelivo Test\jelivo.exe',
           package.path,
           stage.path,
           failure.path,

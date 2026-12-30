@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<title>Jelivo</title>
+<defs>
+  <linearGradient id="j" x1="335" y1="188" x2="199" y2="424" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#248df2"/><stop offset=".57" stop-color="#3753da"/><stop offset="1" stop-color="#6545d7"/>
+  </linearGradient>
+  <linearGradient id="wave" x1="140" x2="397" y1="162" y2="328" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#16cba6"/><stop offset=".53" stop-color="#00b5ca"/><stop offset="1" stop-color="#2271e6"/>
+  </linearGradient>
+  <linearGradient id="dot" x1=".18" x2=".8" y1=".1" y2="1">
+    <stop stop-color="#ffc34c"/><stop offset="1" stop-color="#ff6b41"/>
+  </linearGradient>
+  <linearGradient id="fold" x1=".1" x2=".9" y1=".4" y2=".52">
+    <stop stop-color="#144caa"/><stop offset="1" stop-color="#18298b"/>
+  </linearGradient>
+</defs>
+<path fill="url(#fold)" d="M365 164C417 175 451 204 451 249L397 257C397 239 383 227 365 222Z"/>
+<path fill="url(#wave)" d="M63 271V255C63 169 132 106 218 106H228C247 106 261 120 261 138C261 156 247 170 228 170H218C173 170 143 195 143 218C143 250 176 271 206 271C259 271 304 259 350 259C412 259 429 227 423 193C441 207 451 226 451 249C451 301 412 323 361 323C304 323 263 336 201 336C143 336 89 305 63 271Z"/>
+<clipPath id="ribbon"><path d="M63 271V255C63 169 132 106 218 106H228C247 106 261 120 261 138C261 156 247 170 228 170H218C173 170 143 195 143 218C143 250 176 271 206 271C259 271 304 259 350 259C412 259 429 227 423 193C441 207 451 226 451 249C451 301 412 323 361 323C304 323 263 336 201 336C143 336 89 305 63 271Z"/></clipPath>
+<g clip-path="url(#ribbon)">
+<path fill="#0c389a" opacity=".26" d="M307 245H272V297Q272 322 259 340H305Z"/>
+<path fill="#114183" opacity=".2" d="M110 324L164 338Q151 311 151 287V197H110Z"/>
+</g>
+<path fill="url(#j)" d="M365 164V300C365 387 302 448 217 448C132 448 63 385 63 299V255C63 205 113 170 218 170C161 170 130 209 130 246V299C130 347 169 384 217 384C265 384 298 348 298 300V227C298 189 324 164 365 164Z"/>
+<circle cx="332" cy="97" r="40" fill="url(#dot)"/>
+</svg>

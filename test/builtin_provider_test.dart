@@ -54,25 +54,28 @@ void main() {
     );
   });
 
-  test('Sean AI enables its four trial models with 入梦 Flash capabilities', () {
-    final config = ProviderConfig.defaultsFor('Sean AI');
-    expect(config.enabled, isTrue);
-    expect(config.providerType, ProviderKind.openai);
-    expect(config.baseUrl, 'https://speed.toter.me/v1');
-    expect(config.chatPath, '/chat/completions');
-    expect(config.useResponseApi, isFalse);
-    expect(config.enabledModels, [
-      'deepseek-v4.1-flash',
-      'deepseek-v4-pro',
-      'gemini-3.1-pro',
-      '入梦 Flash',
-    ]);
-    final spec = ModelSpecResolver.instance.spec(config, '入梦 Flash');
-    expect(spec.type, ModelType.chat);
-    expect(spec.supportsImageInput, isTrue);
-    expect(spec.supportsTool, isTrue);
-    expect(spec.supportsReasoning, isTrue);
-  });
+  test(
+    'Disabled Sean AI keeps its four trial models with 入梦 Flash capabilities',
+    () {
+      final config = ProviderConfig.defaultsFor('Sean AI');
+      expect(config.enabled, isFalse);
+      expect(config.providerType, ProviderKind.openai);
+      expect(config.baseUrl, 'https://speed.toter.me/v1');
+      expect(config.chatPath, '/chat/completions');
+      expect(config.useResponseApi, isFalse);
+      expect(config.enabledModels, [
+        'deepseek-v4.1-flash',
+        'deepseek-v4-pro',
+        'gemini-3.1-pro',
+        '入梦 Flash',
+      ]);
+      final spec = ModelSpecResolver.instance.spec(config, '入梦 Flash');
+      expect(spec.type, ModelType.chat);
+      expect(spec.supportsImageInput, isTrue);
+      expect(spec.supportsTool, isTrue);
+      expect(spec.supportsReasoning, isTrue);
+    },
+  );
 
   test('Sean AI uses its trial key only for the built-in HTTPS provider', () {
     final defaults = ProviderConfig.defaultsFor('Sean AI');

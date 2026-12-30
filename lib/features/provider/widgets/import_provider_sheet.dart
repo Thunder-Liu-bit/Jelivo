@@ -62,7 +62,7 @@ List<_ImportResult> _decodeChatBoxJson(BuildContext context, String s) {
       final key = uniqueKey('OpenAI', name);
       final cfg = ProviderConfig(
         id: key,
-        enabled: true,
+        enabled: false,
         name: name,
         apiKey: apiKey,
         baseUrl: baseUrl.isNotEmpty ? baseUrl : 'https://api.openai.com/v1',
@@ -91,7 +91,7 @@ List<_ImportResult> _decodeChatBoxJson(BuildContext context, String s) {
       final key = uniqueKey('Claude', name);
       final cfg = ProviderConfig(
         id: key,
-        enabled: true,
+        enabled: false,
         name: name,
         apiKey: apiKey,
         baseUrl: baseUrl.isNotEmpty ? baseUrl : 'https://api.anthropic.com/v1',
@@ -117,7 +117,7 @@ List<_ImportResult> _decodeChatBoxJson(BuildContext context, String s) {
       final key = uniqueKey('Google', name);
       final cfg = ProviderConfig(
         id: key,
-        enabled: true,
+        enabled: false,
         name: name,
         apiKey: apiKey,
         baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
@@ -153,7 +153,7 @@ _ImportResult _decodeSingle(BuildContext context, String s) {
     );
     if (!config.isOAuth) throw const FormatException('Missing OAuth provider');
     final key = 'oauth_${config.oauthProvider!.name}_${const Uuid().v4()}';
-    return _ImportResult(key, config.copyWith(id: key));
+    return _ImportResult(key, config.copyWith(id: key, enabled: false));
   }
   final name = (obj['name'] ?? '').toString();
   final apiKey = (obj['apiKey'] ?? '').toString();
@@ -186,7 +186,7 @@ _ImportResult _decodeSingle(BuildContext context, String s) {
     final key = uniqueKey('OpenAI', name.isEmpty ? 'OpenAI' : name);
     final cfg = ProviderConfig(
       id: key,
-      enabled: true,
+      enabled: false,
       name: name.isEmpty ? 'OpenAI' : name,
       apiKey: apiKey,
       baseUrl: baseUrl.isNotEmpty ? baseUrl : 'https://api.openai.com/v1',
@@ -206,7 +206,7 @@ _ImportResult _decodeSingle(BuildContext context, String s) {
     final key = uniqueKey('Google', name.isEmpty ? 'Google' : name);
     final cfg = ProviderConfig(
       id: key,
-      enabled: true,
+      enabled: false,
       name: name.isEmpty ? 'Google' : name,
       apiKey: apiKey,
       baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
@@ -227,7 +227,7 @@ _ImportResult _decodeSingle(BuildContext context, String s) {
     final key = uniqueKey('Claude', name.isEmpty ? 'Claude' : name);
     final cfg = ProviderConfig(
       id: key,
-      enabled: true,
+      enabled: false,
       name: name.isEmpty ? 'Claude' : name,
       apiKey: apiKey,
       baseUrl: baseUrl.isNotEmpty ? baseUrl : 'https://api.anthropic.com/v1',

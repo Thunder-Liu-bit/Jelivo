@@ -131,7 +131,7 @@ class _AddProviderSheetState extends State<_AddProviderSheet>
   }
 
   // OpenAI
-  bool _openaiEnabled = true;
+  bool _openaiEnabled = false;
   late final TextEditingController _openaiName = TextEditingController(
     text: 'OpenAI',
   );
@@ -145,7 +145,7 @@ class _AddProviderSheetState extends State<_AddProviderSheet>
   bool _openaiUseResponse = false;
 
   // Google
-  bool _googleEnabled = true;
+  bool _googleEnabled = false;
   late final TextEditingController _googleName = TextEditingController(
     text: 'Google',
   );
@@ -161,7 +161,7 @@ class _AddProviderSheetState extends State<_AddProviderSheet>
   late final TextEditingController _googleSaJson = TextEditingController();
 
   // Claude
-  bool _claudeEnabled = true;
+  bool _claudeEnabled = false;
   late final TextEditingController _claudeName = TextEditingController(
     text: 'Claude',
   );

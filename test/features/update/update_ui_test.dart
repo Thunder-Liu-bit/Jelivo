@@ -21,6 +21,7 @@ import 'package:Kelivo/features/settings/pages/about_page.dart';
 import 'package:Kelivo/features/update/widgets/update_card.dart';
 import 'package:Kelivo/features/update/pages/update_details.dart';
 import 'package:Kelivo/features/update/widgets/update_settings_section.dart';
+import 'package:Kelivo/l10n/app_language.dart';
 import 'package:Kelivo/l10n/app_localizations.dart';
 
 class _Installer extends UpdateInstaller {
@@ -103,8 +104,8 @@ class _Update extends UpdateProvider {
 
 Widget _aboutPage(_Update update, {required bool desktop}) {
   PackageInfo.setMockInitialValues(
-    appName: 'Kelivo',
-    packageName: 'Kelivo',
+    appName: 'Jelivo',
+    packageName: 'Jelivo',
     version: update.currentVersion,
     buildNumber: '89',
     buildSignature: '',
@@ -165,7 +166,7 @@ void main() {
       await _pumpUpdate(t, u);
       await t.tap(find.text('New version 1.3.7'));
       await t.pumpAndSettle();
-      expect(find.text('Kelivo 1.3.7'), findsOneWidget);
+      expect(find.text('Jelivo 1.3.7'), findsOneWidget);
       expect(find.text('New'), findsOneWidget);
       await t.drag(find.byType(ListView), const Offset(0, -1500));
       await t.pumpAndSettle();
@@ -196,7 +197,7 @@ void main() {
     await t.pump();
     await t.sendKeyEvent(LogicalKeyboardKey.enter);
     await t.pumpAndSettle();
-    expect(find.text('Kelivo 1.3.7'), findsOneWidget);
+    expect(find.text('Jelivo 1.3.7'), findsOneWidget);
     expect(u.downloads, 0);
     Focus.of(t.element(find.text('Download update'))).requestFocus();
     await t.pump();
@@ -217,7 +218,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 75));
     await t.tapAt(const Offset(16, 16));
     await t.pumpAndSettle();
-    expect(find.text('Kelivo 1.3.7'), findsNothing);
+    expect(find.text('Jelivo 1.3.7'), findsNothing);
     await t.tap(card);
     await t.pumpAndSettle();
     await t.tap(find.text('Download update'));
@@ -310,7 +311,7 @@ void main() {
       await t.pumpAndSettle();
       final store = find.text(
         AppLocalizations.of(
-          t.element(find.text('Kelivo 1.3.7')),
+          t.element(find.text('Jelivo 1.3.7')),
         )!.appUpdateStore,
       );
       expect(store.hitTestable(), findsOneWidget);
@@ -391,7 +392,7 @@ void main() {
       expect(u.installs, 1);
       u.setPhase(UpdatePhase.failed);
       await t.pumpAndSettle();
-      expect(find.text('Download from the Kelivo website'), findsOneWidget);
+      expect(find.text('Download from GitHub Releases'), findsOneWidget);
       await t.tap(find.text('Resume download'));
       await t.pumpAndSettle();
       expect(u.downloads, 1);
@@ -423,7 +424,7 @@ void main() {
       await _pumpUpdate(t, u, desktop: false);
       await t.tap(find.text('Install'));
       await t.pumpAndSettle();
-      expect(find.text('Allow Kelivo to install updates'), findsOneWidget);
+      expect(find.text('Allow Jelivo to install updates'), findsOneWidget);
       await t.tap(find.text('Not now'));
       await t.pumpAndSettle();
       expect(u.installs, 0);
@@ -465,6 +466,60 @@ void main() {
     },
   );
   for (final desktop in [false, true]) {
+    for (final language in AppLanguage.values) {
+      testWidgets(
+        'Jelivo About and WeChat support in ${language.tag} on ${desktop ? "desktop" : "mobile"}',
+        (t) async {
+          SharedPreferences.setMockInitialValues({});
+          final settings = SettingsProvider(createBusinessTestPreferences());
+          await settings.loaded;
+          addTearDown(settings.dispose);
+          final u =
+              _Update(
+                  desktop ? UpdateTarget.windowsSetup : UpdateTarget.android,
+                )
+                ..phase = UpdatePhase.idle
+                ..check = UpdateCheck.current;
+          addTearDown(u.dispose);
+          await _pumpUpdate(
+            t,
+            u,
+            desktop: desktop,
+            contentWidth: desktop ? 560 : 320,
+            locale: language.locale,
+            settings: settings,
+            child: _aboutPage(u, desktop: desktop),
+          );
+          final l = AppLocalizations.of(
+            t.element(find.byType(UpdateSettingsSection)),
+          )!;
+          expect(l.aboutPageAppName, 'Jelivo');
+          expect(find.text(l.jelivoFeedback), findsOneWidget);
+          await t.ensureVisible(find.text(l.settingsPageSponsor));
+          await t.pumpAndSettle();
+          expect(find.text(l.jelivoUpstreamNotice), findsOneWidget);
+          for (final label in [
+            l.aboutPageJoinQQGroup,
+            l.aboutPageJoinDiscord,
+            l.aboutPageWebsite,
+          ]) {
+            expect(label, contains('Kelivo'));
+            expect(find.text(label), findsOneWidget);
+          }
+          final support = find.text(l.settingsPageSponsor);
+          await t.ensureVisible(support);
+          await t.pumpAndSettle();
+          await t.tap(support);
+          await t.pumpAndSettle();
+          expect(find.text(l.sponsorPageWeChatTitle), findsOneWidget);
+          expect(
+            find.image(const AssetImage('assets/jelivo-wechat.png')),
+            findsOneWidget,
+          );
+          expect(t.takeException(), isNull);
+        },
+      );
+    }
     testWidgets(
       'About header reopens the installed notes on ${desktop ? 'desktop' : 'mobile'} without checking again',
       (t) async {
@@ -546,7 +601,7 @@ void main() {
         final actionY = t.getCenter(find.text(l.appUpdateView)).dy;
         await t.tapAt(Offset(right - 24, actionY));
         await t.pumpAndSettle();
-        expect(find.text('Kelivo 1.3.7'), findsOneWidget);
+        expect(find.text('Jelivo 1.3.7'), findsOneWidget);
         expect(u.check, UpdateCheck.found);
       },
     );
@@ -576,13 +631,13 @@ void main() {
       );
       await t.tap(find.text('See what changed'));
       await t.pumpAndSettle();
-      expect(find.text('What’s new in Kelivo 1.3.7'), findsOneWidget);
+      expect(find.text('What’s new in Jelivo 1.3.7'), findsOneWidget);
       expect(find.text('1.3.6 → 1.3.7'), findsOneWidget);
       expect(find.text('Download update'), findsNothing);
       u.release = null;
       u.setPhase(UpdatePhase.idle);
       await t.pumpAndSettle();
-      expect(find.text('What’s new in Kelivo 1.3.7'), findsOneWidget);
+      expect(find.text('What’s new in Jelivo 1.3.7'), findsOneWidget);
       await t.tap(find.text('See full release on GitHub'));
       await t.pumpAndSettle();
       expect(u.openedVersion, '1.3.7');
@@ -623,7 +678,7 @@ void main() {
       expect(find.text('1.3.7 available'), findsOneWidget);
       await t.tap(find.text('View'));
       await t.pumpAndSettle();
-      expect(find.text('Kelivo 1.3.7'), findsOneWidget);
+      expect(find.text('Jelivo 1.3.7'), findsOneWidget);
     },
   );
   testWidgets(
@@ -634,11 +689,11 @@ void main() {
       final barriers = find.byType(ModalBarrier).evaluate().length;
       await t.tap(find.text('New version 1.3.7'));
       await t.pumpAndSettle();
-      expect(find.text('Kelivo 1.3.7'), findsOneWidget);
+      expect(find.text('Jelivo 1.3.7'), findsOneWidget);
       u.release = null;
       u.setPhase(UpdatePhase.idle);
       await t.pumpAndSettle();
-      expect(find.text('Kelivo 1.3.7'), findsNothing);
+      expect(find.text('Jelivo 1.3.7'), findsNothing);
       expect(find.byType(ModalBarrier).evaluate().length, barriers);
     },
   );

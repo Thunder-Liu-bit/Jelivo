@@ -1,3 +1,4 @@
+import 'package:crypto/crypto.dart' as crypto;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -135,8 +136,8 @@ UpdateProvider _macUpdate(
 );
 
 void version(String value) => PackageInfo.setMockInitialValues(
-  appName: 'Kelivo',
-  packageName: 'kelivo',
+  appName: 'Jelivo',
+  packageName: 'jelivo',
   version: value,
   buildNumber: '88',
   buildSignature: '',
@@ -177,22 +178,22 @@ void main() {
         release.filename(
           const UpdatePlatform(UpdateTarget.macos, noImpeller: true),
         ),
-        'Kelivo_macos_1.3.7+89-NoImpeller.dmg',
+        'Jelivo_macos_1.3.7+89-NoImpeller.dmg',
       );
       expect(
         release.filename(const UpdatePlatform(UpdateTarget.windowsSetup)),
-        'Kelivo_windows_1.3.7+89_setup.exe',
+        'Jelivo_windows_1.3.7+89_setup.exe',
       );
       expect(
         release.filename(
           const UpdatePlatform(UpdateTarget.windowsPortable, noImpeller: true),
         ),
-        'Kelivo_windows_1.3.7+89-NoImpeller.zip',
+        'Jelivo_windows_1.3.7+89-NoImpeller.zip',
       );
       for (final abi in ['arm64-v8a', 'armeabi-v7a', 'x86_64']) {
         expect(
           release.filename(UpdatePlatform(UpdateTarget.android, arch: abi)),
-          'Kelivo_android_1.3.7+89_$abi.apk',
+          'Jelivo_android_1.3.7+89_$abi.apk',
         );
       }
       for (final arch in ['x86_64', 'aarch64']) {
@@ -204,87 +205,76 @@ void main() {
               noImpeller: true,
             ),
           ),
-          'Kelivo-1.3.7+89-NoImpeller-$arch.AppImage',
+          'Jelivo-1.3.7+89-NoImpeller-$arch.AppImage',
         );
       }
       for (final t in [UpdateTarget.appStore, UpdateTarget.releasePage]) {
         expect(release.filename(UpdatePlatform(t)), isNull);
       }
-      expect(urls.map((u) => u.scheme), ['https', 'https']);
+      expect(urls.map((u) => u.scheme), ['https']);
       expect(urls.last.host, 'github.com');
-      expect(urls.first.pathSegments.last, 'Kelivo_macos_1.3.7+89.dmg');
+      expect(urls.first.pathSegments.last, 'Jelivo_macos_1.3.7+89.dmg');
     },
   );
   test(
-    'store approval and manual release must agree; equal versions never install',
+    'only Jelivo release metadata is used, even on unsupported platforms',
     () async {
-      var store = '1.3.6';
-      final adapter = _Adapter(
-        (o) => body(
-          jsonEncode(
-            o.uri.host == 'itunes.apple.com'
-                ? {
-                    'results': [
-                      {'version': store},
-                    ],
-                  }
-                : manifestJson,
-          ),
-        ),
-      );
+      final adapter = _Adapter((o) {
+        expect(o.uri, UpdateManifest.latestManifest);
+        return body(jsonEncode(manifestJson));
+      });
       final source = UpdateSource(_network(adapter));
-      const platform = UpdatePlatform(UpdateTarget.appStore);
-      final pending = await source.check(platform, '1.3.5');
-      expect(pending.available, isNull);
-      expect(pending.current, isNull);
-      store = '1.3.7';
-      expect((await source.check(platform, '1.3.5')).available!.version, store);
-      final count = adapter.requests.length;
+      const platform = UpdatePlatform(UpdateTarget.releasePage);
+      expect(
+        (await source.check(platform, '1.3.5')).available!.version,
+        '1.3.7',
+      );
       final same = await source.check(platform, '1.3.7');
       expect(same.available, isNull);
-      expect(same.current!.version, store);
-      expect(adapter.requests.length, count + 1);
+      expect(same.current!.version, '1.3.7');
+      expect((await source.check(platform, '1.3.8')).available, isNull);
+      expect(adapter.requests, hasLength(3));
+      expect(
+        urls.single.toString(),
+        'https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.3.7/Jelivo_macos_1.3.7%2B89.dmg',
+      );
     },
   );
-  test(
-    'HEAD follows secure redirects, falls back for missing mirrored assets, rejects missing size',
-    () async {
-      final adapter = _Adapter(
-        (o) => switch (o.uri.host) {
-          'kelivo.psycheas.top' => body('', 404),
-          'github.com' => body('', 302, {
-            'location': ['https://cdn.example/file'],
-          }),
-          _ => body('', 200, {
-            'content-length': ['12'],
-          }),
-        },
-      );
-      expect(await UpdateSource(_network(adapter)).packageSize(urls), 12);
-      expect(adapter.requests.map((o) => o.method), ['HEAD', 'HEAD', 'HEAD']);
-      expect(
-        UpdateSource(_network(_Adapter((_) => body('')))).packageSize(urls),
-        throwsA(isA<HttpException>()),
-      );
-      expect(
-        UpdateSource(
-          _network(
-            _Adapter(
-              (_) => body('', 302, {
-                'location': ['http://cdn.example/file'],
-              }),
-            ),
+  test('HEAD follows secure redirects, rejects missing size', () async {
+    final adapter = _Adapter(
+      (o) => switch (o.uri.host) {
+        'github.com' => body('', 302, {
+          'location': ['https://cdn.example/file'],
+        }),
+        _ => body('', 200, {
+          'content-length': ['12'],
+        }),
+      },
+    );
+    expect(await UpdateSource(_network(adapter)).packageSize(urls), 12);
+    expect(adapter.requests.map((o) => o.method), ['HEAD', 'HEAD']);
+    expect(
+      UpdateSource(_network(_Adapter((_) => body('')))).packageSize(urls),
+      throwsA(isA<HttpException>()),
+    );
+    expect(
+      UpdateSource(
+        _network(
+          _Adapter(
+            (_) => body('', 302, {
+              'location': ['http://cdn.example/file'],
+            }),
           ),
-        ).packageSize(urls),
-        throwsFormatException,
-      );
-    },
-  );
+        ),
+      ).packageSize(urls),
+      throwsFormatException,
+    );
+  });
 
   late Directory temp;
   late File file, part;
   setUp(() async {
-    temp = await Directory.systemTemp.createTemp('kelivo-update-test-');
+    temp = await Directory.systemTemp.createTemp('jelivo-update-test-');
     file = File('${temp.path}/update.apk');
     part = File('${file.path}.part');
   });
@@ -300,6 +290,85 @@ void main() {
     cancel: cancel ?? CancelToken(),
     onProgress: progress ?? (_) {},
   );
+  test(
+    'Jelivo requires per-package SHA-256 and rejects same-size changes',
+    () async {
+      for (final platform in [
+        const UpdatePlatform(UpdateTarget.android, arch: 'arm64-v8a'),
+        const UpdatePlatform(UpdateTarget.windowsPortable),
+        const UpdatePlatform(UpdateTarget.windowsSetup, noImpeller: true),
+      ]) {
+        final name = release.filename(platform)!;
+        final manifest = UpdateManifest.fromJson({
+          ...manifestJson,
+          'sha256': {
+            name: crypto.sha256.convert(utf8.encode('abcdef')).toString(),
+          },
+        });
+        final cached = UpdateManifest.fromJson(manifest.toJson());
+        await file.writeAsString('abcdef');
+        expect(await release.matchesPackage(platform, file), isFalse);
+        expect(await cached.matchesPackage(platform, file), isTrue);
+        await file.writeAsString('abcdeg');
+        expect(await cached.matchesPackage(platform, file), isFalse);
+        expect(
+          () => UpdateManifest.fromJson({
+            ...manifestJson,
+            'sha256': {name: 'abc'},
+          }),
+          throwsFormatException,
+        );
+      }
+    },
+  );
+
+  test(
+    'a modified staged Windows installer is rejected before handoff',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      version('1.3.6');
+      const platform = UpdatePlatform(UpdateTarget.windowsSetup);
+      final name = release.filename(platform)!;
+      final adapter = _Adapter((o) {
+        if (o.uri == UpdateManifest.latestManifest) {
+          return body(
+            jsonEncode({
+              ...manifestJson,
+              'sha256': {
+                name: crypto.sha256.convert(utf8.encode('abcdef')).toString(),
+              },
+            }),
+          );
+        }
+        if (o.method == 'HEAD') {
+          return body('', 200, {
+            'content-length': ['6'],
+          });
+        }
+        return body('abcdef');
+      });
+      final http = _network(adapter);
+      final installer = _Installer();
+      final updater = UpdateProvider(
+        source: UpdateSource(http),
+        downloader: UpdateDownloader(http, cacheRoot: () async => temp),
+        installer: installer,
+        detectPlatform: () async => platform,
+        quit: () async => fail('No handoff for altered package'),
+      );
+      addTearDown(updater.dispose);
+      await updater.checkForUpdates();
+      await updater.download();
+      expect(updater.phase, UpdatePhase.ready);
+      final package = await updater.downloader.package(name);
+      await package.writeAsString('abcdef'.toUpperCase());
+      await updater.install();
+      expect(installer.handedOff, isFalse);
+      expect(updater.phase, UpdatePhase.failed);
+      expect(await package.exists(), isFalse);
+    },
+  );
+
   test(
     'interruption retains bytes and valid range resumes without duplication',
     () async {
@@ -369,7 +438,14 @@ void main() {
               'content-range': ['bytes 3-5/6'],
             }),
     );
-    expect(await (await fetch(a)).readAsString(), 'abcdef');
+    final downloaded = await UpdateDownloader(_network(a)).download(
+      urls: [...urls, Uri.https('cdn.example', '/alternate')],
+      file: file,
+      total: 6,
+      cancel: CancelToken(),
+      onProgress: (_) {},
+    );
+    expect(await downloaded.readAsString(), 'abcdef');
     expect(a.requests.last.headers['range'], 'bytes=3-');
   });
   test(
@@ -378,7 +454,9 @@ void main() {
       final business = await createBusinessTestHarness();
       version('1.3.6');
       final a = _Adapter(
-        (o) => o.uri.path == '/release.json'
+        (o) =>
+            o.uri.path ==
+                '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json'
             ? body(jsonEncode(manifestJson))
             : o.method == 'HEAD'
             ? body('', 200, {
@@ -474,7 +552,7 @@ void main() {
       expect(first.openFailed, isFalse);
       expect(
         installer.link.toString(),
-        'https://github.com/Chevey339/kelivo/releases/tag/v1.3.7',
+        'https://github.com/Thunder-Liu-bit/Jelivo/releases/tag/v1.3.7',
       );
       expect(adapter.requests, isEmpty);
       await first.checkForUpdates(manual: true);
@@ -489,7 +567,10 @@ void main() {
       await offline.initialize();
       expect(offline.installed!.toJson(), release.toJson());
       expect(offline.previousVersion, isNull);
-      expect(adapter.requests.single.uri.path, '/release.json');
+      expect(
+        adapter.requests.single.uri.path,
+        '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json',
+      );
       offline.dispose();
 
       version('1.3.8');
@@ -504,7 +585,7 @@ void main() {
     },
   );
   test('corrupt cached notes do not hide a new release', () async {
-    SharedPreferences.setMockInitialValues({'kelivo_update_installed': '{'});
+    SharedPreferences.setMockInitialValues({'jelivo_update_installed': '{'});
     version('1.3.6');
     final http = _network(_Adapter((_) => body(jsonEncode(manifestJson))));
     final update = UpdateProvider(
@@ -527,7 +608,8 @@ void main() {
       final started = Completer<void>(), finish = Completer<void>();
       var first = true;
       final a = _Adapter((o) async {
-        if (o.uri.path == '/release.json') {
+        if (o.uri.path ==
+            '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json') {
           return body(jsonEncode(manifestJson));
         }
         if (o.method == 'HEAD') {
@@ -563,17 +645,18 @@ void main() {
     },
   );
   test(
-    'ARM64 DEB checks, downloads and hands off without GitHub or quitting',
+    'ARM64 DEB checks, downloads and hands off through GitHub without quitting',
     () async {
       SharedPreferences.setMockInitialValues({});
       version('1.3.6');
       var mirrored = false;
       final adapter = _Adapter((o) {
-        expect(o.uri.host, 'kelivo.psycheas.top');
-        if (o.uri.path == '/release.json') {
+        expect(o.uri.host, 'github.com');
+        if (o.uri.path ==
+            '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json') {
           return body(jsonEncode(manifestJson));
         }
-        expect(o.uri.pathSegments.last, 'Kelivo_linux_1.3.7+89_arm64.deb');
+        expect(o.uri.pathSegments.last, 'Jelivo_linux_1.3.7+89_arm64.deb');
         if (!mirrored) return body('', 404);
         return o.method == 'HEAD'
             ? body('', 200, {
@@ -598,7 +681,7 @@ void main() {
       await u.openRelease();
       expect(
         installer.link.toString(),
-        'https://kelivo.psycheas.top/downloads',
+        'https://github.com/Thunder-Liu-bit/Jelivo/releases/latest',
       );
       mirrored = true;
       await u.checkForUpdates(manual: true);
@@ -628,7 +711,9 @@ void main() {
       var available = false;
       final http = _network(
         _Adapter(
-          (o) => o.uri.path == '/release.json'
+          (o) =>
+              o.uri.path ==
+                  '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json'
               ? body(jsonEncode(manifestJson))
               : available
               ? body('', 200, {
@@ -659,7 +744,9 @@ void main() {
       version('1.3.6');
       final http = _network(
         _Adapter(
-          (o) => o.uri.path == '/release.json'
+          (o) =>
+              o.uri.path ==
+                  '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json'
               ? body(jsonEncode(manifestJson))
               : o.method == 'HEAD'
               ? body('', 200, {
@@ -709,7 +796,8 @@ void main() {
       final ranges = <String?>[];
       final http = _network(
         _Adapter((o) {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path ==
+              '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -750,7 +838,8 @@ void main() {
       var calls = 0, bytes = 0;
       final http = _network(
         _Adapter((o) async {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path ==
+              '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json') {
             calls++;
             if (calls == 2) {
               entered.complete();
@@ -809,7 +898,8 @@ void main() {
       final http = _network(
         _Adapter((o) {
           if (offline) throw const SocketException('Offline');
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path ==
+              '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -846,7 +936,8 @@ void main() {
       var gets = 0;
       final http = _network(
         _Adapter((o) {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path ==
+              '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -888,7 +979,8 @@ void main() {
       final entered = Completer<void>(), wait = Completer<void>();
       final http = _network(
         _Adapter((o) async {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path ==
+              '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -927,7 +1019,8 @@ void main() {
       var size = 6;
       final http = _network(
         _Adapter((o) {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path ==
+              '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -987,7 +1080,8 @@ void main() {
       var gets = 0;
       final http = _network(
         _Adapter((o) {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path ==
+              '/Thunder-Liu-bit/Jelivo/releases/latest/download/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {

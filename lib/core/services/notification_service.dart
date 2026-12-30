@@ -104,11 +104,11 @@ class NotificationService {
       ),
       iOS: darwin,
       macOS: darwin,
-      linux: LinuxInitializationSettings(defaultActionName: 'Kelivo'),
+      linux: LinuxInitializationSettings(defaultActionName: 'Jelivo'),
       windows: WindowsInitializationSettings(
-        appName: 'Kelivo',
-        appUserModelId: 'com.psyche.kelivo',
-        guid: '12bca841-3421-4e09-8e47-1ed7f2c23911',
+        appName: 'Jelivo',
+        appUserModelId: 'io.github.thunderliubit.jelivo',
+        guid: 'ba037ca5-1685-42e4-86da-40522cf04dbd',
       ),
     );
     final result = await _plugin.initialize(
@@ -211,7 +211,7 @@ class NotificationService {
           enableVibration: true,
           category: AndroidNotificationCategory.message,
           visibility: NotificationVisibility.public,
-          ticker: 'Kelivo',
+          ticker: 'Jelivo',
           styleInformation: BigTextStyleInformation(
             body ?? 'Assistant reply has been generated',
           ),

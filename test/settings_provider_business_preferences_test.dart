@@ -45,6 +45,104 @@ void main() {
   });
 
   test(
+    'official providers precede the two disabled Jelivo sponsor sites',
+    () async {
+      final settings = SettingsProvider(BusinessPreferences(repository));
+      addTearDown(settings.dispose);
+      await settings.loaded;
+      final presetKeys = SettingsProvider.builtInProviderKeysInOrder;
+      expect(settings.providersOrder, presetKeys);
+      expect(presetKeys.toSet(), hasLength(presetKeys.length));
+      expect(presetKeys.take(10), [
+        'OpenAI',
+        'Gemini',
+        'Claude',
+        'DeepSeek',
+        'Grok',
+        'Aliyun',
+        'Zhipu AI',
+        'ByteDance',
+        '钠API',
+        '钠API 新站',
+      ]);
+      for (final key in presetKeys) {
+        expect(settings.getProviderConfig(key).enabled, isFalse, reason: key);
+      }
+      final original = settings.getProviderConfig('钠API');
+      final next = settings.getProviderConfig('钠API 新站');
+      expect(original.baseUrl, 'https://naapi.cc/v1');
+      expect(next.baseUrl, 'https://a17.top/v1');
+      for (final config in [original, next]) {
+        expect(config.apiKey, isEmpty);
+        expect(config.providerType, ProviderKind.openai);
+        expect(config.chatPath, '/chat/completions');
+      }
+      await settings.setProviderConfig(
+        '钠API',
+        original.copyWith(enabled: true),
+      );
+      final reloaded = SettingsProvider(BusinessPreferences(repository));
+      addTearDown(reloaded.dispose);
+      await reloaded.loaded;
+      expect(reloaded.getProviderConfig('钠API').enabled, isTrue);
+      expect(reloaded.getProviderConfig('钠API 新站').enabled, isFalse);
+      expect(reloaded.providersOrder, presetKeys);
+    },
+  );
+
+  test(
+    'Kelivo default order migrates once without resetting an explicit choice',
+    () async {
+      final enabled = ProviderConfig.defaultsFor(
+        'OpenAI',
+      ).copyWith(enabled: true);
+      await repository.replaceSnapshot(
+        BusinessSettingsRouter.normalizeAndRoute({
+          'provider_configs_v1': jsonEncode({'OpenAI': enabled.toJson()}),
+          'providers_order_v1': [
+            'OpenAI',
+            'Gemini',
+            'STA1N API',
+            'OpenRouter',
+            'KelivoIN',
+            '10dian-API',
+            'Sean AI',
+            'DeepSeek',
+            'SiliconFlow',
+            'AIhubmix',
+            'LAYSO AI',
+            'x6.ai',
+            '随想AI中转站',
+            'Mumu API',
+            '芯云',
+            'MaruCode',
+            '砂糖酒馆',
+            'Vercel',
+            'Aliyun',
+            'Zhipu AI',
+            'Claude',
+            'Grok',
+            'ByteDance',
+            'fal',
+          ],
+        }),
+      );
+      final settings = SettingsProvider(BusinessPreferences(repository));
+      addTearDown(settings.dispose);
+      await settings.loaded;
+      expect(
+        settings.providersOrder,
+        SettingsProvider.builtInProviderKeysInOrder,
+      );
+      expect(settings.getProviderConfig('OpenAI').enabled, isTrue);
+      expect(
+        ProviderConfig.fromJson(enabled.toJson()..remove('enabled')).enabled,
+        isFalse,
+      );
+    },
+  );
+
+  test(
     'loads business values from SQLite and local-only values from prefs',
     () async {
       final preferences = BusinessPreferences(repository);
@@ -233,7 +331,7 @@ void main() {
     await settings.loaded;
 
     expect(settings.currentModelKey, isNull);
-    expect(settings.providerConfigs['Sean AI']?.enabled, isTrue);
+    expect(settings.providerConfigs['Sean AI']?.enabled, isFalse);
     expect(settings.providerConfigs['Sean AI']?.enabledModels, hasLength(4));
     expect(SettingsProvider.isBuiltInProvider('Tensdaq'), isFalse);
     expect(settings.providerConfigs, isNot(contains('Tensdaq')));
@@ -527,6 +625,8 @@ void main() {
             key,
             if (key == 'AIhubmix') ...['LAYSO AI', 'x6.ai'],
           ],
+        '钠API',
+        '钠API 新站',
         'STA1N API',
         '10dian-API',
         'Sean AI',

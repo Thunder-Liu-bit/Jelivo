@@ -66,6 +66,9 @@ jobs:
       - name: Validate translation coverage and source freshness
         run: python3 tool/l10n/translate.py check
 
+      - name: Check Jelivo and Kelivo release versions
+        run: python3 tool/release/prepare.py
+
       - name: Localization tool tests
         run: python3 -m unittest discover -s tool/l10n -p 'test_*.py'
 

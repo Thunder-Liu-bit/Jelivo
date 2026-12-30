@@ -84,3 +84,11 @@ internationalization.md
 /test/goldens/baselines/mcp_*.png
 /test/goldens/baselines/tools_*.png
 /.artideck/
+
+# Local release credentials
+*.p12
+*.pfx
+*.dpapi
+*.keystore
+*.jks
+/android/key.properties

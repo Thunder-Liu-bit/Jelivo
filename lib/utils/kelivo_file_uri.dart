@@ -167,13 +167,10 @@ final class KelivoFileUri {
   /// Substring matches (e.g. `com.other.kelivo.notes`) are intentionally
   /// rejected — only exact whitelist entries count.
   static const Set<String> _knownBundleIds = {
+    'io.github.thunderliubit.jelivo',
     'com.psyche.kelivo',
     'psyche.kelivo',
   };
-
-  /// Windows AppData folder name (Flutter BINARY_NAME). Compared
-  /// case-insensitively as a whole segment — not a substring.
-  static const String _windowsAppFolder = 'kelivo';
 
   static final RegExp _iosUuid = RegExp(
     r'^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$',
@@ -256,15 +253,14 @@ final class KelivoFileUri {
       }
     }
 
-    // Windows: C:/Users/<user>/AppData/Local|Roaming/[com.psyche/]<Kelivo>/...
-    // Folder name must equal "kelivo" case-insensitively (not KelivoNotes).
+    // Recognize only whole app directory names in both old and new backups.
     if (tail == null) {
       final win = RegExp(
         r'^[A-Za-z]:/Users/[^/]+/AppData/(?:Local|Roaming)/'
-        r'(?:com\.psyche/)?([^/]+)/',
+        r'(?:(?:com\.psyche/)?kelivo|(?:Thunder-Liu-bit/)?jelivo)/',
         caseSensitive: false,
       ).firstMatch(raw);
-      if (win != null && win.group(1)!.toLowerCase() == _windowsAppFolder) {
+      if (win != null) {
         tail = _normalizeManagedTail('/${raw.substring(win.end)}', subdirs);
       }
     }

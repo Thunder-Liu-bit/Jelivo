@@ -22,6 +22,14 @@ add_executable(${BINARY_NAME} WIN32
 # that need different build settings.
 apply_standard_settings(${BINARY_NAME})
 
+# Flutter base64-encodes --dart-define=KELIVO_NO_IMPELLER=true. Use the
+# same build option for native startup and the in-app updater.
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/../flutter/ephemeral/generated_config.cmake"
+  JELIVO_SKIA REGEX "DART_DEFINES=.*S0VMSVZPX05PX0lNUEVMTEVSPXRydWU=")
+if(JELIVO_SKIA)
+  target_compile_definitions(${BINARY_NAME} PRIVATE JELIVO_NO_IMPELLER)
+endif()
+
 # Add preprocessor definitions for the build version.
 target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION=\"${FLUTTER_VERSION}\"")
 target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_MAJOR=${FLUTTER_VERSION_MAJOR}")

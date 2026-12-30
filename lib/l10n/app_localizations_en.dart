@@ -205,7 +205,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storageSpaceClearDisplacedDatabasesConfirmMessage =>
-      'Delete these set-aside databases? Kelivo kept them when it rebuilt its database, and they may be the only surviving copy of those chats and settings. This cannot be undone.';
+      'Delete these set-aside databases? Jelivo kept them when it rebuilt its database, and they may be the only surviving copy of those chats and settings. This cannot be undone.';
 
   @override
   String get storageSpaceRestoreTracesHint =>
@@ -405,13 +405,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPageStatistics => 'Statistics';
 
   @override
-  String get settingsPageDocs => 'Docs';
+  String get settingsPageDocs => 'Jelivo guide';
 
   @override
   String get settingsPageLogs => 'Logs';
 
   @override
-  String get settingsPageSponsor => 'Sponsor';
+  String get settingsPageSponsor => 'Support Jelivo';
 
   @override
   String get settingsPageShare => 'Share';
@@ -474,28 +474,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsPageCustomRangeApply => 'Apply';
 
   @override
-  String get sponsorPageMethodsSectionTitle => 'Sponsorship Methods';
+  String get sponsorPageSponsorsSectionTitle => 'Jelivo sponsor';
 
   @override
-  String get sponsorPageSponsorsSectionTitle => 'Sponsors';
+  String get sponsorPageWeChatTitle => 'Support Jelivo via WeChat';
 
   @override
-  String get sponsorPageEmpty => 'No sponsors yet';
+  String get sponsorPageWeChatSubtitle => 'WeChat donation code for Jelivo';
 
   @override
-  String get sponsorPageAfdianTitle => 'Afdian';
-
-  @override
-  String get sponsorPageAfdianSubtitle => 'afdian.com/a/kelivo';
-
-  @override
-  String get sponsorPageWeChatTitle => 'WeChat Sponsor';
-
-  @override
-  String get sponsorPageWeChatSubtitle => 'WeChat sponsor code';
-
-  @override
-  String get sponsorPageScanQrHint => 'Scan the QR code to sponsor';
+  String get sponsorPageScanQrHint =>
+      'Scan with WeChat or open a screenshot in WeChat’s scanner. Thank you for supporting Jelivo!';
 
   @override
   String get languageDisplaySimplifiedChinese => 'Simplified Chinese';
@@ -1673,7 +1662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupPageChooseExternalFolder =>
-      'Choose iCloud Drive or a folder outside On My iPhone > Kelivo. Files in the Kelivo folder are deleted with the app. The backup was not saved.';
+      'Choose iCloud Drive or a folder outside On My iPhone > Jelivo. Files in the Jelivo folder are deleted with the app. The backup was not saved.';
 
   @override
   String get backupPageChooseNewFile =>
@@ -1758,23 +1747,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupPageRestartContent =>
-      'Import successful. Restart Kelivo to apply it safely.';
+      'Import successful. Restart Jelivo to apply it safely.';
 
   @override
   String backupPageRestartContentWithSkipped(int count) {
-    return 'Import completed, but $count conversations with invalid message ordering were skipped. Restart Kelivo to apply the imported data safely.';
+    return 'Import completed, but $count conversations with invalid message ordering were skipped. Restart Jelivo to apply the imported data safely.';
   }
 
   @override
   String get restartAppFailedMessage =>
-      'Kelivo could not restart automatically. Fully close it, then open it again.';
+      'Jelivo could not restart automatically. Fully close it, then open it again.';
 
   @override
   String get backupRestoreRolledBackTitle => 'Restore was rolled back';
 
   @override
   String get backupRestoreRolledBackContent =>
-      'The restore could not be completed. Kelivo verified and kept your previous data.';
+      'The restore could not be completed. Jelivo verified and kept your previous data.';
 
   @override
   String get backupRestoreDirectoryBlockedTitle =>
@@ -1792,15 +1781,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupRestoreFailureContent =>
-      'Kelivo could not verify a complete old or new data set, so chat data was not opened. Close Kelivo and try again. If this repeats, keep the diagnostic code for support.';
+      'Jelivo could not verify a complete old or new data set, so chat data was not opened. Close Jelivo and try again. If this repeats, keep the diagnostic code for support.';
 
   @override
   String get backupRestoreBusinessLeaseUnavailableTitle =>
-      'Kelivo is already running';
+      'Jelivo is already running';
 
   @override
   String get backupRestoreBusinessLeaseUnavailableContent =>
-      'Kelivo\'s data is still in use by another app process. Close any other Kelivo window, then restart. Your chat data has not been opened by this process.';
+      'Jelivo\'s data is still in use by another app process. Close any other Jelivo window, then restart. Your chat data has not been opened by this process.';
 
   @override
   String get databaseUpgradeTitle => 'Updating your chat database';
@@ -1819,18 +1808,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get databaseUpgradeStageRestore => 'Restoring the pre-upgrade backup';
 
   @override
-  String get databaseUpgradeStageOpen => 'Opening Kelivo';
+  String get databaseUpgradeStageOpen => 'Opening Jelivo';
 
   @override
   String get databaseUpgradeKeepOpen =>
-      'Large chat histories can take a while. Please keep Kelivo open.';
+      'Large chat histories can take a while. Please keep Jelivo open.';
 
   @override
   String get restoreProgressTitle => 'Restoring your backup';
 
   @override
   String get restoreProgressWarning =>
-      'Keep Kelivo open until this finishes. If you close it now, the next launch starts this over.';
+      'Keep Jelivo open until this finishes. If you close it now, the next launch starts this over.';
 
   @override
   String get restoreProgressStageCheckingBackup => 'Checking the backup';
@@ -1852,7 +1841,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreProgressStageFinishing => 'Finishing up';
 
   @override
-  String get backupRestoreFailureRestartButton => 'Restart Kelivo';
+  String get backupRestoreFailureRestartButton => 'Restart Jelivo';
 
   @override
   String get backupRestoreFailureCopyButton => 'Copy diagnostic code';
@@ -1919,7 +1908,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startupRecoveryResetFailed =>
-      'Reset failed. Fully close Kelivo, then open it again.';
+      'Reset failed. Fully close Jelivo, then open it again.';
 
   @override
   String get startupRecoveryResetDialogTitle =>
@@ -1927,7 +1916,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startupRecoveryResetDialogContent =>
-      'This will not recover your previous chats. Kelivo will keep the current database and existing copies, and start a new empty chat list. To get your chats back, cancel and choose a local copy.';
+      'This will not recover your previous chats. Jelivo will keep the current database and existing copies, and start a new empty chat list. To get your chats back, cancel and choose a local copy.';
 
   @override
   String get startupRecoveryResetDialogConfirm => 'Keep copies and start fresh';
@@ -2042,18 +2031,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startupRecoveryDangerBody =>
-      'A fresh start removes the current data from view. Kelivo will preserve the old database and existing copies for recovery. Export a data copy first if possible.';
+      'A fresh start removes the current data from view. Jelivo will preserve the old database and existing copies for recovery. Export a data copy first if possible.';
 
   @override
   String get startupRecoveryResetAcknowledge =>
       'I choose to continue with an empty chat list without recovering my chats now.';
 
   @override
-  String get startupDatabaseUpdateRequiredTitle => 'Update Kelivo to continue';
+  String get startupDatabaseUpdateRequiredTitle => 'Update Jelivo to continue';
 
   @override
   String get startupDatabaseUpdateRequiredContent =>
-      'The chat database on this device was created by a newer version of Kelivo and cannot be opened by this version. Your data has not been changed. Install the latest version of Kelivo, then open it again.';
+      'The chat database on this device was created by a newer version of Jelivo and cannot be opened by this version. Your data has not been changed. Install the latest version of Jelivo, then open it again.';
 
   @override
   String get startupDatabaseUpdateRequiredDowngradeTitle =>
@@ -2065,11 +2054,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      'Install and open the latest Kelivo, then export a backup from Settings → Backup.';
+      'Install and open the latest Jelivo, then export a backup from Settings → Backup.';
 
   @override
   String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
-    return 'Open $url and convert that backup to the older version you want to use.';
+    return 'Open Kelivo’s official tool at $url. Check whether it supports the target backup format before converting. Keep the original backup.';
   }
 
   @override
@@ -2077,7 +2066,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'After you have confirmed the data on this device is backed up, install the older version and import the converted backup.';
 
   @override
-  String get startupDatabaseUpdateRequiredOpenTool => 'Open conversion tool';
+  String get startupDatabaseUpdateRequiredOpenTool =>
+      'Open Kelivo’s conversion tool';
 
   @override
   String backupPageRestoreFailedMessage(String error) {
@@ -2124,7 +2114,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String backupPageForwardCompatBody(int backupVersion, int currentVersion) {
-    return 'This backup was created by a newer version of Kelivo (data format $backupVersion; this version supports $currentVersion), and it does not say whether older versions can read it.\n\nYou can continue: anything this version does not recognise will be skipped, and the backup file itself is not modified. But if the newer version changed how existing data is stored, some content may be imported incorrectly.\n\nUpdating Kelivo first is the safer choice.';
+    return 'This backup was created by a newer version of Jelivo (data format $backupVersion; this version supports $currentVersion), and it does not say whether older versions can read it.\n\nYou can continue: anything this version does not recognise will be skipped, and the backup file itself is not modified. But if the newer version changed how existing data is stored, some content may be imported incorrectly.\n\nUpdating Jelivo first is the safer choice.';
   }
 
   @override
@@ -2135,7 +2125,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupPageSchemaTooNewMessage =>
-      'This backup was created by a newer version of Kelivo and cannot be read by this version. Please update Kelivo and try again.';
+      'This backup was created by a newer version of Jelivo and cannot be read by this version. Please update Jelivo and try again.';
 
   @override
   String get backupPageBackupUploaded => 'Backup uploaded';
@@ -2282,16 +2272,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Newer Chatbox and Cherry Studio 2.x backups, plus ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat, and LobeChat. Converts locally in your browser into a Kelivo backup; the file is not uploaded.';
 
   @override
-  String get backupPageOpenImportToolbox => 'Open Toolbox';
+  String get backupPageOpenImportToolbox => 'Open Kelivo’s official toolbox';
 
   @override
   String backupPageImportToolboxOpenFailed(String url) {
-    return 'Couldn’t open the browser. Open this URL yourself: $url';
+    return 'Couldn’t open Kelivo’s toolbox. Open $url in your browser.';
   }
 
   @override
   String get backupPageToolboxImportMergeOnlyHint =>
-      'This file was converted by the official toolbox. It will be merged into your existing data and will not replace chats or assistants already on this device.';
+      'This file was converted by the official Kelivo toolbox. It will be merged into your existing data and will not replace chats or assistants already on this device.';
 
   @override
   String get backupPageNotSupportedYet => 'Not supported yet';
@@ -2535,7 +2525,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lanStayOpen =>
-      'Keep Kelivo in the foreground during the transfer.';
+      'Keep Jelivo in the foreground during the transfer.';
 
   @override
   String get lanWaiting =>
@@ -2585,26 +2575,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lanLocalMerged =>
-      'Merged on this device. The other device has not confirmed completion. Restart Kelivo and check both devices before syncing again.';
+      'Merged on this device. The other device has not confirmed completion. Restart Jelivo and check both devices before syncing again.';
 
   @override
   String get backupPageLocalBackup => 'Local Backup';
 
   @override
   String get backupPageIosSystemBackupNote =>
-      'Kelivo\'s local data is excluded from iCloud device backups. Before changing devices or deleting the app, back up to iCloud Drive or another folder outside Kelivo. Files in On My iPhone > Kelivo are deleted with the app.';
+      'Jelivo\'s local data is excluded from iCloud device backups. Before changing devices or deleting the app, back up to iCloud Drive or another folder outside Jelivo. Files in On My iPhone > Jelivo are deleted with the app.';
 
   @override
   String get backupPageImportFromCherryStudio => 'Import from Cherry Studio';
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return 'This is a Cherry Studio 2.x backup (format version $version) and can’t be imported in the app directly. Convert it with the official toolbox into a Kelivo backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.';
+    return 'This is a Cherry Studio 2.x backup (format version $version) and can’t be imported in the app directly. Convert it with the official Kelivo toolbox into a Kelivo backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return 'This is a newer Chatbox backup (format version $version) and can’t be imported in the app directly. Convert it with the official toolbox into a Kelivo backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.';
+    return 'This is a newer Chatbox backup (format version $version) and can’t be imported in the app directly. Convert it with the official Kelivo toolbox into a Kelivo backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.';
   }
 
   @override
@@ -5269,7 +5259,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerSponsorLaysoAiDescription =>
-      'Use one API key for Claude, GPT, Gemini, DeepSeek, Grok, Codex, and more. LAYSO AI is fully compatible with the OpenAI API and uses smart routing to connect to Kelivo and other AI clients. Pay as you go without a subscription. Select models cost less than 10% of the official price. Sign up to get 1🍪. When a friend signs up through your invite, you each get 1🍪, and you earn a commission every time they top up.';
+      'Use one API key for Claude, GPT, Gemini, DeepSeek, Grok, Codex, and more. LAYSO AI is fully compatible with the OpenAI API and uses smart routing to connect to Jelivo and other AI clients. Pay as you go without a subscription. Select models cost less than 10% of the official price. Sign up to get 1🍪. When a friend signs up through your invite, you each get 1🍪, and you earn a commission every time they top up.';
 
   @override
   String get providerSponsorX6AiDescription =>
@@ -6312,7 +6302,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You\'ve already been through this door.';
 
   @override
-  String get aboutPageAppName => 'Kelivo';
+  String get aboutPageAppName => 'Jelivo';
 
   @override
   String get aboutPageAppDescription => 'Open-source AI Assistant';
@@ -6358,16 +6348,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aboutPageWebsite => 'Website';
+  String get aboutPageWebsite => 'Kelivo official website';
 
   @override
-  String get aboutPageGithub => 'GitHub';
+  String get aboutPageGithub => 'Jelivo on GitHub';
 
   @override
-  String get aboutPageLicense => 'License';
+  String get aboutPageLicense => 'License · AGPL-3.0';
 
   @override
-  String get aboutPageJoinQQGroup => 'Join our QQ Group';
+  String get aboutPageJoinQQGroup => 'Kelivo official QQ groups';
 
   @override
   String get aboutPageQQGroupOne => 'Kelivo Group 1';
@@ -6379,7 +6369,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutPageQQGroupThree => 'Kelivo Group 3';
 
   @override
-  String get aboutPageJoinDiscord => 'Join us on Discord';
+  String get aboutPageJoinDiscord => 'Kelivo official Discord';
 
   @override
   String get displaySettingsPageShowUserAvatarTitle => 'Show User Avatar';
@@ -6764,14 +6754,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get macosDockIconFollowsAppearanceDescription =>
-      'While Kelivo is running, its Dock icon switches between light and dark with macOS.';
+      'While Jelivo is running, its Dock icon switches between light and dark with macOS.';
 
   @override
   String get desktopShowWindowPinButton => 'Show window pin button';
 
   @override
   String get desktopShowWindowPinButtonDescription =>
-      'Pinning lasts until you unpin or quit Kelivo, even if you hide the button.';
+      'Pinning lasts until you unpin or quit Jelivo, even if you hide the button.';
 
   @override
   String get desktopPinWindow => 'Keep window on top';
@@ -7587,7 +7577,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsShare => 'Kelivo - Open Source AI Assistant';
+  String get settingsShare => 'Jelivo - Open Source AI Assistant';
 
   @override
   String get searchProviderBingLocalDescription =>
@@ -8144,7 +8134,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthDataSettingsDescription =>
-      'HealthKit signals available to the current assistant in daily conversation. Switches control what Kelivo may try to read; iOS still manages actual Health access.';
+      'HealthKit signals available to the current assistant in daily conversation. Switches control what Jelivo may try to read; iOS still manages actual Health access.';
 
   @override
   String healthDataSettingsBadge(int selected, int total) {
@@ -9515,7 +9505,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legacyMemoryExport => 'Export';
 
   @override
-  String get legacyMemoryExportTitle => 'Kelivo legacy memory export';
+  String get legacyMemoryExportTitle => 'Jelivo legacy memory export';
 
   @override
   String legacyMemoryAssistantHeader(String name) {
@@ -10151,11 +10141,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationIntroSubtitle =>
-      'Kelivo is moving chat history to a faster SQLite database. The upgrade runs before the app opens so your data stays consistent.';
+      'Jelivo is moving chat history to a faster SQLite database. The upgrade runs before the app opens so your data stays consistent.';
 
   @override
   String get migrationBackupNote =>
-      'Before migration starts, Kelivo exports a ZIP backup with settings, chat history, and local files.';
+      'Before migration starts, Jelivo exports a ZIP backup with settings, chat history, and local files.';
 
   @override
   String get migrationPerformanceNote =>
@@ -10195,14 +10185,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationBackingUpSubtitle =>
-      'Exporting settings, chat history, uploaded files, images, and fonts. Keep Kelivo open until this finishes.';
+      'Exporting settings, chat history, uploaded files, images, and fonts. Keep Jelivo open until this finishes.';
 
   @override
   String get migrationMigratingTitle => 'Migrating to SQLite';
 
   @override
   String get migrationMigratingSubtitle =>
-      'Writing conversations and messages in batches so large histories do not overload memory. Keep Kelivo in the foreground until migration finishes.';
+      'Writing conversations and messages in batches so large histories do not overload memory. Keep Jelivo in the foreground until migration finishes.';
 
   @override
   String migrationBackingUpDetail(String fileName) {
@@ -10262,7 +10252,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationCompleteSubtitle =>
-      'Your chat history is now stored in SQLite. Restart Kelivo to enter the upgraded app.';
+      'Your chat history is now stored in SQLite. Restart Jelivo to enter the upgraded app.';
 
   @override
   String get migrationConversationCount => 'Conversations';
@@ -10280,7 +10270,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get migrationMissingFilesCount => 'Missing files';
 
   @override
-  String get migrationRestartButton => 'Restart Kelivo';
+  String get migrationRestartButton => 'Restart Jelivo';
 
   @override
   String get migrationFailedTitle => 'Migration Failed';
@@ -10306,7 +10296,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationSkipDialogMessage =>
-      'Kelivo will start with an empty chat database. Your old chat history stays on disk (renamed with a .retired suffix) but will NOT be migrated and will not appear in the app. Use your backup ZIP if you need to recover it later.';
+      'Jelivo will start with an empty chat database. Your old chat history stays on disk (renamed with a .retired suffix) but will NOT be migrated and will not appear in the app. Use your backup ZIP if you need to recover it later.';
 
   @override
   String get migrationSkipDialogCancel => 'Cancel';
@@ -10753,7 +10743,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localSnapshotEnabledSubtitle =>
-      'Kelivo periodically saves a copy of its database on this device, so it is never the only one.';
+      'Jelivo periodically saves a copy of its database on this device, so it is never the only one.';
 
   @override
   String get localSnapshotIntervalTitle => 'How often';
@@ -10868,7 +10858,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localSnapshotCopiesScopeNote =>
-      'Local copies live on this device only. They protect against damage to your data inside the app, not against losing the device or uninstalling Kelivo — use WebDAV or S3 backup for that.';
+      'Local copies live on this device only. They protect against damage to your data inside the app, not against losing the device or uninstalling Jelivo — use WebDAV or S3 backup for that.';
 
   @override
   String get localSnapshotOriginAutomatic => 'Automatic';
@@ -10915,7 +10905,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localSnapshotNoText => 'No text to preview';
 
   @override
-  String get localSnapshotPreviewTooNew => 'Update Kelivo to view this copy.';
+  String get localSnapshotPreviewTooNew => 'Update Jelivo to view this copy.';
 
   @override
   String get localSnapshotPreviewInvalid => 'This copy could not be verified.';
@@ -11721,7 +11711,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workspaceEnvUpToDate => 'You\'re up to date';
 
   @override
-  String get workspaceEnvRestartBanner => 'Restart Kelivo to finish';
+  String get workspaceEnvRestartBanner => 'Restart Jelivo to finish';
 
   @override
   String get workspaceEnvDetectingMirrors => 'Detecting fastest mirrors…';
@@ -11822,7 +11812,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceEnvRepairRestartBanner =>
-      'Could not confirm that sandbox repair stopped within the time limit. Fully close and reopen Kelivo before retrying. The existing sandbox has been kept.';
+      'Could not confirm that sandbox repair stopped within the time limit. Fully close and reopen Jelivo before retrying. The existing sandbox has been kept.';
 
   @override
   String get workspaceEnvErrorCancelled => 'Installation was cancelled.';
@@ -11850,7 +11840,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceEnvNativeExplanation =>
-      'On desktop, Kelivo uses your system shell instead of a Linux sandbox.';
+      'On desktop, Jelivo uses your system shell instead of a Linux sandbox.';
 
   @override
   String workspaceEnvNativeShellPath(String path) {
@@ -12784,7 +12774,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceDesktopManagedHint =>
-      'Kelivo creates and manages a folder for this project.';
+      'Jelivo creates and manages a folder for this project.';
 
   @override
   String get workspaceDesktopHostHint =>
@@ -13073,7 +13063,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceExternalStorageMessage =>
-      'To read and write external folders in the workspace and Shell, allow Kelivo to manage files in Android settings. On Android 11 or later, enable All files access. Then select an on-device folder to mount.';
+      'To read and write external folders in the workspace and Shell, allow Jelivo to manage files in Android settings. On Android 11 or later, enable All files access. Then select an on-device folder to mount.';
 
   @override
   String get workspaceExternalGrantAccess => 'Grant access';
@@ -13297,7 +13287,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backgroundSettingsTitle => 'Background tasks';
 
   @override
-  String get backgroundTaskTitle => 'Kelivo task';
+  String get backgroundTaskTitle => 'Jelivo task';
 
   @override
   String get backgroundCompleted => 'Generation complete';
@@ -13440,7 +13430,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backgroundOverlayIcon => 'Floating icon';
 
   @override
-  String get backgroundIconDefault => 'Kelivo icon';
+  String get backgroundIconDefault => 'Jelivo icon';
 
   @override
   String get backgroundIconImage => 'Choose image';
@@ -13661,7 +13651,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startupRecoverySnapshotBody =>
-      'Choose a snapshot on this device to recover your chats and settings, even when the database cannot open. Do not uninstall Kelivo: uninstalling also removes these snapshots.';
+      'Choose a snapshot on this device to recover your chats and settings, even when the database cannot open. Do not uninstall Jelivo: uninstalling also removes these snapshots.';
 
   @override
   String get startupRecoverySnapshotEmpty =>
@@ -13672,7 +13662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String startupRecoverySnapshotConfirm(String when) {
-    return 'Restore chats and settings from $when? Changes made after this snapshot will not be included. Existing attachment files and the snapshot will be kept. Kelivo will restart to complete the restore.';
+    return 'Restore chats and settings from $when? Changes made after this snapshot will not be included. Existing attachment files and the snapshot will be kept. Jelivo will restart to complete the restore.';
   }
 
   @override
@@ -13682,7 +13672,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startupRecoverySnapshotReady =>
-      'The snapshot is ready. Restart Kelivo to complete the restore.';
+      'The snapshot is ready. Restart Jelivo to complete the restore.';
 
   @override
   String get scheduledTasksTitle => 'Scheduled tasks';
@@ -13756,7 +13746,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduledTasksReliability =>
-      'Keep Kelivo unrestricted in battery settings for more reliable execution. Force stopping the app cancels alarms until you reopen it. Missed runs are skipped; tasks follow the device time zone.';
+      'Keep Jelivo unrestricted in battery settings for more reliable execution. Force stopping the app cancels alarms until you reopen it. Missed runs are skipped; tasks follow the device time zone.';
 
   @override
   String get scheduledTasksExecutionDetail =>
@@ -13944,7 +13934,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduledTasksDesktopReliability =>
-      'Tasks run only while Kelivo is running, including when minimized or in the system tray. Missed times are skipped after quitting or computer sleep. Kelivo will not start automatically.';
+      'Tasks run only while Jelivo is running, including when minimized or in the system tray. Missed times are skipped after quitting or computer sleep. Jelivo will not start automatically.';
 
   @override
   String get scheduledTasksDesktopExecutionDetail =>
@@ -14342,7 +14332,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduledTasksIOSDetail =>
-      'iOS background limits prevent Kelivo from waking at a set time to run a model. Instead, content is prepared while the app can run, and the system shows a notification at the scheduled time. Only the next occurrence is prepared. Preparation may not finish after leaving the app; reopen Kelivo to prepare subsequent occurrences.';
+      'iOS background limits prevent Jelivo from waking at a set time to run a model. Instead, content is prepared while the app can run, and the system shows a notification at the scheduled time. Only the next occurrence is prepared. Preparation may not finish after leaving the app; reopen Jelivo to prepare subsequent occurrences.';
 
   @override
   String get scheduledTasksContextPolicy => 'Conversation context';
@@ -14408,7 +14398,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduledTasksReminderBody =>
-      'Your scheduled task is due. Open Kelivo to continue.';
+      'Your scheduled task is due. Open Jelivo to continue.';
 
   @override
   String get scheduledTasksResultBody => 'Your scheduled task result is ready.';
@@ -14422,7 +14412,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduledTasksAllowPreparationTip =>
-      'Generate the next result before its scheduled time, while Kelivo can run. The result stays out of the chat until it is due. Preparation uses text only, without tools, attachments or custom request bodies. It may incur model charges.';
+      'Generate the next result before its scheduled time, while Jelivo can run. The result stays out of the chat until it is due. Preparation uses text only, without tools, attachments or custom request bodies. It may incur model charges.';
 
   @override
   String get scheduledTasksContextPolicyTip =>
@@ -14430,7 +14420,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduledTasksPreparationWindowTip =>
-      'How far ahead of the scheduled time preparation may begin, up to 24 hours. For example, opening Kelivo at noon can prepare the next morning’s reminder. A larger window gives more chances to prepare, but the result may be less current. It does not change the scheduled time or guarantee background execution. Prepare now bypasses this automatic waiting period and all attempt limits.';
+      'How far ahead of the scheduled time preparation may begin, up to 24 hours. For example, opening Jelivo at noon can prepare the next morning’s reminder. A larger window gives more chances to prepare, but the result may be less current. It does not change the scheduled time or guarantee background execution. Prepare now bypasses this automatic waiting period and all attempt limits.';
 
   @override
   String get scheduledTasksPreparationAttemptsTip =>
@@ -14442,7 +14432,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduledTasksUnavailableTip =>
-      'If no prepared result is available and the task cannot run when due, send a reminder or skip the occurrence. A reminder contains no generated answer and requires notifications to be enabled. If Kelivo is open when the task is due, it can run the task then.';
+      'If no prepared result is available and the task cannot run when due, send a reminder or skip the occurrence. A reminder contains no generated answer and requires notifications to be enabled. If Jelivo is open when the task is due, it can run the task then.';
 
   @override
   String get scheduledTasksNotifyTip =>
@@ -14645,14 +14635,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneControlAssistantHint =>
-      'Both permissions are required: enable Kelivo phone control in system Accessibility settings, then enable Phone Control under your assistant’s Local Tools (also available in the chat tools menu). Each assistant is configured separately. Keep the phone unlocked while running a task.';
+      'Both permissions are required: enable Jelivo phone control in system Accessibility settings, then enable Phone Control under your assistant’s Local Tools (also available in the chat tools menu). Each assistant is configured separately. Keep the phone unlocked while running a task.';
 
   @override
   String get phoneControlRestrictedTitle => 'Accessibility switch unavailable?';
 
   @override
   String get phoneControlRestrictedHint =>
-      'For some downloaded APKs, Android requires “Allow restricted settings” in the app info menu first. Tap to open Kelivo’s app info, then return to Accessibility settings.';
+      'For some downloaded APKs, Android requires “Allow restricted settings” in the app info menu first. Tap to open Jelivo’s app info, then return to Accessibility settings.';
 
   @override
   String get phoneControlEnableAssistant =>
@@ -14871,7 +14861,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveryMissingDataBody =>
-      'Kelivo could not find the current chat database. It has paused loading and has not created an empty database. We’ll look for previous copies below; existing files will be kept.';
+      'Jelivo could not find the current chat database. It has paused loading and has not created an empty database. We’ll look for previous copies below; existing files will be kept.';
 
   @override
   String get recoveryEmptyDataTitle => 'Current chat history is empty';
@@ -14914,7 +14904,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveryStorageFailureBody =>
-      'The data update could not finish. The original data has been kept. Try reopening Kelivo, or choose a local copy below to recover.';
+      'The data update could not finish. The original data has been kept. Try reopening Jelivo, or choose a local copy below to recover.';
 
   @override
   String get recoveryProtectingTitle => 'Protecting the chat database';
@@ -14940,7 +14930,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveryStorageInsufficientSpaceBody =>
-      'There is not enough storage to safely prepare your data. Free space in system settings, then reopen Kelivo or recheck the copies below. Keep Kelivo installed and leave its data and local copies in place.';
+      'There is not enough storage to safely prepare your data. Free space in system settings, then reopen Jelivo or recheck the copies below. Keep Jelivo installed and leave its data and local copies in place.';
 
   @override
   String get migrationFreshStartTitle => 'Fresh start is ready';
@@ -15026,7 +15016,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupEncryptionUnsupported =>
-      'This encrypted backup requires a newer version of Kelivo.';
+      'This encrypted backup requires a newer version of Jelivo.';
 
   @override
   String get backupProgressEncrypting => 'Encrypting backup';
@@ -15194,7 +15184,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get browserRestoreTabsDescription =>
-      'Reopen your tabs when Kelivo starts.';
+      'Reopen your tabs when Jelivo starts.';
 
   @override
   String get browserSaveHistory => 'Save history';
@@ -16931,7 +16921,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolPermissionRequestApprovalDesc =>
-      'Kelivo will ask before accessing files outside the workspace, running desktop commands, or using other tools that need approval.';
+      'Jelivo will ask before accessing files outside the workspace, running desktop commands, or using other tools that need approval.';
 
   @override
   String get contextLimitedInputHint =>
@@ -16992,7 +16982,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataDirectoryMoving =>
-      'Moving and verifying data… Please keep Kelivo open.';
+      'Moving and verifying data… Please keep Jelivo open.';
 
   @override
   String get dataDirectoryStartupFailed => 'Unable to open the data directory';
@@ -17038,7 +17028,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataDirectoryGenericError =>
-      'The operation could not finish. Check available disk space, folder permissions and whether another Kelivo process is running, then retry. Existing data has been kept.';
+      'The operation could not finish. Check available disk space, folder permissions and whether another Jelivo process is running, then retry. Existing data has been kept.';
 
   @override
   String get dataDirectoryCancelHint =>
@@ -17283,7 +17273,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveryGuideBody =>
-      'Kelivo paused loading your data. We’ll look for local copies so you can choose what to recover. Existing files will be kept.';
+      'Jelivo paused loading your data. We’ll look for local copies so you can choose what to recover. Existing files will be kept.';
 
   @override
   String get recoverySpaceTitle => 'Some free space is needed';
@@ -17304,7 +17294,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveryRestoreRetryBody =>
-      'The restore could not be completed. The selected copy has been kept. Check local copies again or reopen Kelivo to continue.';
+      'The restore could not be completed. The selected copy has been kept. Check local copies again or reopen Jelivo to continue.';
 
   @override
   String recoverySpaceAmount(String required, String available) {
@@ -17313,7 +17303,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoveryCopiesNeedUpdate =>
-      'Some copies were made by a newer version of Kelivo. Update Kelivo before restoring them. These copies have been kept.';
+      'Some copies were made by a newer version of Jelivo. Update Jelivo before restoring them. These copies have been kept.';
 
   @override
   String get imageContextAllowRecall => 'Allow the model to recall images';
@@ -18019,22 +18009,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String requestBudgetSingleError(int index, String actual, String limit) {
-    return 'Kelivo local preflight: image $index has an encoded size of $actual, exceeding the single-image limit of $limit.';
+    return 'Jelivo local preflight: image $index has an encoded size of $actual, exceeding the single-image limit of $limit.';
   }
 
   @override
   String requestBudgetTotalError(String actual, String limit) {
-    return 'Kelivo local preflight: encoded images total $actual, exceeding the image budget of $limit.';
+    return 'Jelivo local preflight: encoded images total $actual, exceeding the image budget of $limit.';
   }
 
   @override
   String requestBudgetCountError(String actual, int limit) {
-    return 'Kelivo local preflight: the request contains $actual images, exceeding the limit of $limit.';
+    return 'Jelivo local preflight: the request contains $actual images, exceeding the limit of $limit.';
   }
 
   @override
   String requestBudgetBodyError(String actual, String limit) {
-    return 'Kelivo local preflight: the complete request body is $actual, exceeding the request budget of $limit.';
+    return 'Jelivo local preflight: the complete request body is $actual, exceeding the request budget of $limit.';
   }
 
   @override
@@ -18629,14 +18619,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get desktopAutostartDescription =>
-      'Start Kelivo when you sign in to this computer.';
+      'Start Jelivo when you sign in to this computer.';
 
   @override
   String get desktopAutostartHiddenTitle => 'Hide to tray on automatic startup';
 
   @override
   String get desktopAutostartHiddenDescription =>
-      'Requires launch at startup and the tray icon. Opening Kelivo manually still shows the window.';
+      'Requires launch at startup and the tray icon. Opening Jelivo manually still shows the window.';
 
   @override
   String get desktopAutostartUnsupported =>
@@ -18807,7 +18797,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storageAttachmentCopiesPending =>
-      'Attachments deleted. Kelivo will retry cleaning up their chat copies.';
+      'Attachments deleted. Jelivo will retry cleaning up their chat copies.';
 
   @override
   String get storageAttachmentImageFrozen =>
@@ -19116,7 +19106,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupAutoEnableHint =>
-      'When the scheduled time arrives, Kelivo backs up while the app is in the foreground. If the app is closed or killed, the backup does not keep running and is not resumed; the next time you open the app, a single full backup runs if it is still due.';
+      'When the scheduled time arrives, Jelivo backs up while the app is in the foreground. If the app is closed or killed, the backup does not keep running and is not resumed; the next time you open the app, a single full backup runs if it is still due.';
 
   @override
   String get backupAutoDestinationTitle => 'Automatic backup destination';
@@ -19166,11 +19156,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupAutoLocalDirUnavailable =>
-      'Can\'t write to the chosen folder. Check that it is still available, or choose another one. Kelivo won\'t change the saved location on its own.';
+      'Can\'t write to the chosen folder. Check that it is still available, or choose another one. Jelivo won\'t change the saved location on its own.';
 
   @override
   String get backupAutoLocalDirPermission =>
-      'You don\'t have permission to write to the chosen folder. Please choose the folder again. Kelivo won\'t change the saved location on its own.';
+      'You don\'t have permission to write to the chosen folder. Please choose the folder again. Jelivo won\'t change the saved location on its own.';
 
   @override
   String get backupAutoLocalDirFull =>
@@ -19178,7 +19168,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupAutoLocalBookmarkLost =>
-      'Kelivo can\'t access the chosen folder. Please choose it again. The saved location won\'t be changed automatically.';
+      'Jelivo can\'t access the chosen folder. Please choose it again. The saved location won\'t be changed automatically.';
 
   @override
   String get backupAutoNextTitle => 'Next automatic backup';
@@ -19203,7 +19193,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupAutoKeychainUnavailable =>
-      'Kelivo can’t access the system keychain for the backup password. You can still back up manually.';
+      'Jelivo can’t access the system keychain for the backup password. You can still back up manually.';
 
   @override
   String get backupAutoSucceeded => 'Automatic backup finished';
@@ -19246,21 +19236,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupEncryptionAlgorithmHint =>
-      'AES-256-GCM is the default. ChaCha20-Poly1305 can speed up large backups. To restore them, use a version of Kelivo that supports ChaCha20-Poly1305.';
+      'AES-256-GCM is the default. ChaCha20-Poly1305 can speed up large backups. To restore them, use a version of Jelivo that supports ChaCha20-Poly1305.';
 
   @override
   String get backupEncryptionChangePassword => 'Change backup password';
 
   @override
   String get backupMacKeychainNeedsUnlock =>
-      'macOS couldn’t unlock the login keychain. Open Keychain Access, unlock “login”, then try again in Kelivo.';
+      'macOS couldn’t unlock the login keychain. Open Keychain Access, unlock “login”, then try again in Jelivo.';
 
   @override
   String get backupMacOpenKeychainAccess => 'Open Keychain Access';
 
   @override
   String get backupMacKeychainAccessDenied =>
-      'macOS denied access to the backup password. If a system prompt appears, allow Kelivo to access it. You can also check the default keychain and the password item’s permissions in Keychain Access.';
+      'macOS denied access to the backup password. If a system prompt appears, allow Jelivo to access it. You can also check the default keychain and the password item’s permissions in Keychain Access.';
 
   @override
   String get worldBookGroupActions => 'Group actions';
@@ -19960,11 +19950,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationModelKnown =>
-      'Defaults come from Kelivo’s built-in model data. Changes apply to this model only.';
+      'Defaults come from Jelivo’s built-in model data. Changes apply to this model only.';
 
   @override
   String get creationModelUnknown =>
-      'Kelivo filled in common parameters. You can adjust them using your provider’s documentation.';
+      'Jelivo filled in common parameters. You can adjust them using your provider’s documentation.';
 
   @override
   String get creationMaxPerRequest => 'Maximum per request';
@@ -19989,7 +19979,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationGeminiCountHelp =>
-      'Gemini may return several images at once. Kelivo keeps them all and stops sending requests once it reaches the selected total.';
+      'Gemini may return several images at once. Jelivo keeps them all and stops sending requests once it reaches the selected total.';
 
   @override
   String get creationReferenceLimit => 'Reference images';
@@ -20895,7 +20885,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateStoreHint => 'Update in the App Store';
 
   @override
-  String get appUpdateReleaseHint => 'Update from the Kelivo website';
+  String get appUpdateReleaseHint => 'Update via GitHub Releases';
 
   @override
   String appUpdateDownloading(String version) {
@@ -20984,14 +20974,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateResumeDownload => 'Resume download';
 
   @override
-  String get appUpdateReleaseLink => 'Download from the Kelivo website';
+  String get appUpdateReleaseLink => 'Download from GitHub Releases';
 
   @override
   String get appUpdateManual => 'Automatic installation unavailable';
 
   @override
   String get appUpdateManualMac =>
-      'Open the downloaded disk image and drag Kelivo into Applications.';
+      'Open the downloaded disk image and drag Jelivo into Applications.';
 
   @override
   String get appUpdateManualDesktop =>
@@ -21006,18 +20996,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get appUpdateReopen => 'Kelivo will reopen automatically';
+  String get appUpdateReopen => 'Jelivo will reopen automatically';
 
   @override
   String get appUpdateAndroidHint =>
-      'If asked, choose Package installer. Kelivo will close during installation. Once installed, tap Open to return to your chat.';
+      'If asked, choose Package installer. Jelivo will close during installation. Once installed, tap Open to return to your chat.';
 
   @override
-  String get appUpdatePermission => 'Allow Kelivo to install updates';
+  String get appUpdatePermission => 'Allow Jelivo to install updates';
 
   @override
   String get appUpdatePermissionHint =>
-      'Android requires the “Install unknown apps” permission for Kelivo to install its own updates.';
+      'Android requires the “Install unknown apps” permission for Jelivo to install its own updates.';
 
   @override
   String get appUpdatePermissionOpen => 'Open settings';
@@ -21038,7 +21028,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appUpdateBusyHint =>
-      'Restarting now will interrupt the replies. Kelivo can wait until they finish, then restart and update.';
+      'Restarting now will interrupt the replies. Jelivo can wait until they finish, then restart and update.';
 
   @override
   String get appUpdateRestartNow => 'Restart anyway';
@@ -21062,7 +21052,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String appUpdateNotes(String version) {
-    return 'What’s new in Kelivo $version';
+    return 'What’s new in Jelivo $version';
   }
 
   @override
@@ -21092,7 +21082,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appUpdateManualLinux =>
-      'Open the folder and move the new AppImage to a writable location where you keep Kelivo. Launch it from there.';
+      'Open the folder and move the new AppImage to a writable location where you keep Jelivo. Launch it from there.';
 
   @override
   String get appUpdateOpenFolder => 'Open folder';
@@ -21542,7 +21532,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appControlSubtitle =>
-      'Let this assistant manage Kelivo settings and look up app capabilities.';
+      'Let this assistant manage Jelivo settings and look up app capabilities.';
 
   @override
   String get appControlEnableAction => 'Enable';
@@ -21552,7 +21542,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String appControlEnableIntro(String name) {
-    return '$name will be able to view and change Kelivo settings.';
+    return '$name will be able to view and change Jelivo settings.';
   }
 
   @override
@@ -22422,4 +22412,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lanSettingsReceiptFailed =>
       'Settings were saved, but confirmation is incomplete. Sync again to verify both copies.';
+
+  @override
+  String get providerNaapiNewName => '钠API (new site)';
+
+  @override
+  String get providerSponsorNaapiDescription =>
+      'Jelivo is sponsored by 钠API. Use a single API key at naapi.cc to access OpenAI, Anthropic and Google models through an OpenAI-compatible endpoint. Pay by usage, with automatic failover between routes.';
+
+  @override
+  String get providerSponsorNaapiNewDescription =>
+      'Jelivo sponsor 钠API runs the new site a17.top. It supports OpenAI Chat and Responses, Anthropic Messages and Gemini, with token-based billing. Credits are separate from naapi.cc. Use an API key from the new site.';
+
+  @override
+  String jelivoAboutIntro(String version) {
+    return 'Based on Kelivo $version. Jelivo adds LAN sync, conversation folders and search across messages and archives.';
+  }
+
+  @override
+  String get jelivoProjectLinks => 'Jelivo project';
+
+  @override
+  String get jelivoFeedback => 'Report an issue or suggest a feature';
+
+  @override
+  String get jelivoUpstreamNotice =>
+      'Kelivo official links. Jelivo has no website, QQ group or Discord server of its own. Please report Jelivo issues on GitHub.';
+
+  @override
+  String get jelivoUpstreamCode => 'Kelivo source code';
 }

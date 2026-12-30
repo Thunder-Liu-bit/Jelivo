@@ -1,3 +1,5 @@
+import '../../../core/jelivo_project.dart';
+import 'sponsor_page.dart';
 import '../../update/widgets/update_settings_section.dart';
 import 'dart:io';
 import 'package:Kelivo/theme/app_font_weights.dart';
@@ -451,7 +453,7 @@ class _AboutPageState extends State<AboutPage> {
                             behavior: HitTestBehavior.opaque,
                             onTap: _onAppNameTap,
                             child: Text(
-                              'Kelivo',
+                              l10n.aboutPageAppName,
                               key: const ValueKey('about-page-app-name'),
                               style: TextStyle(
                                 fontSize: 16,
@@ -493,12 +495,19 @@ class _AboutPageState extends State<AboutPage> {
 
           const SizedBox(height: 12),
 
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 16),
+            child: Text(
+              l10n.jelivoAboutIntro(JelivoProject.upstreamVersion),
+              style: TextStyle(color: cs.onSurfaceVariant, height: 1.45),
+            ),
+          ),
           const UpdateSettingsSection(),
           const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
             child: Text(
-              l10n.appUpdateOther,
+              l10n.jelivoProjectLinks,
               style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
             ),
           ),
@@ -518,32 +527,62 @@ class _AboutPageState extends State<AboutPage> {
                 ),
                 _iosDivider(context),
               ],
-              _iosNavRow(
-                context,
-                icon: Lucide.Earth,
-                label: l10n.aboutPageWebsite,
-                onTap: () async {
-                  final uri = Uri.parse('https://kelivo.psycheas.top/');
-                  if (!await launchUrl(uri, mode: LaunchMode.platformDefault)) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
-                  }
-                },
-              ),
-              _iosDivider(context),
               _iosNavRowSvgLeading(
                 context,
                 svgAsset: 'assets/icons/github.svg',
                 label: l10n.aboutPageGithub,
-                onTap: () => _openUrl('https://github.com/Chevey339/kelivo'),
+                onTap: () => _openUrl(JelivoProject.repository),
+              ),
+              _iosDivider(context),
+              _iosNavRow(
+                context,
+                icon: Lucide.MessageCircle,
+                label: l10n.jelivoFeedback,
+                onTap: () => _openUrl(JelivoProject.issues),
               ),
               _iosDivider(context),
               _iosNavRow(
                 context,
                 icon: Lucide.FileText,
                 label: l10n.aboutPageLicense,
-                onTap: () => _openUrl(
-                  'https://github.com/Chevey339/kelivo/blob/master/LICENSE',
+                onTap: () => _openUrl(JelivoProject.license),
+              ),
+              _iosDivider(context),
+              _iosNavRow(
+                context,
+                icon: Lucide.Heart,
+                label: l10n.settingsPageSponsor,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const SponsorPage()),
                 ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
+            child: Text(
+              l10n.jelivoUpstreamNotice,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.45,
+                color: cs.onSurfaceVariant,
+              ),
+            ),
+          ),
+          SectionCard(
+            children: [
+              _iosNavRow(
+                context,
+                icon: Lucide.GitFork,
+                label: l10n.jelivoUpstreamCode,
+                onTap: () => _openUrl(JelivoProject.upstream),
+              ),
+              _iosDivider(context),
+              _iosNavRow(
+                context,
+                icon: Lucide.Earth,
+                label: l10n.aboutPageWebsite,
+                onTap: () => _openUrl(JelivoProject.upstreamWebsite),
               ),
               _iosDivider(context),
               _iosNavRowSvgLeading(
@@ -557,7 +596,7 @@ class _AboutPageState extends State<AboutPage> {
                 context,
                 svgAsset: 'assets/icons/discord.svg',
                 label: l10n.aboutPageJoinDiscord,
-                onTap: () => _openUrl('https://discord.gg/Tb8DyvvV5T'),
+                onTap: () => _openUrl(JelivoProject.upstreamDiscord),
               ),
             ],
           ),

@@ -1,43 +1,114 @@
 <div align="center">
 
-<img src="assets/app_icon.png" alt="Kelivo" width="112" />
+<img src="assets/app_icon.png" width="112" alt="Jelivo" />
 
-# Kelivo
+# Jelivo
 
-**An open-source LLM client for mobile and desktop.**
+**局域网同步聊天与设置 · 按助手整理文件夹 · 从摘要继续分支**
 
-Use every major model in one app, give it a workspace to get real work done, and keep your data on your own device.
+[![Jelivo](https://img.shields.io/github/v/release/Thunder-Liu-bit/Jelivo?label=Jelivo&color=4755d8)](https://github.com/Thunder-Liu-bit/Jelivo/releases/latest)
+[![Kelivo 1.3.11](https://img.shields.io/badge/Kelivo-1.3.11-178576)](https://github.com/Chevey339/kelivo/releases/tag/v1.3.11)
+[![Android & Windows](https://img.shields.io/badge/Android_%C2%B7_Windows-1c3156)](https://github.com/Thunder-Liu-bit/Jelivo/releases)
+[![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-6c48b7)](LICENSE)
 
-<p>
-  <a href="https://github.com/Chevey339/kelivo/releases/latest"><img src="https://img.shields.io/github/v/release/Chevey339/kelivo?style=flat-square&amp;label=release" alt="Latest release" /></a>
-  <a href="https://github.com/Chevey339/kelivo/releases"><img src="https://img.shields.io/github/downloads/Chevey339/kelivo/total?style=flat-square" alt="Downloads" /></a>
-  <a href="https://github.com/Chevey339/kelivo/stargazers"><img src="https://img.shields.io/github/stars/Chevey339/kelivo?style=flat-square" alt="Stars" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Chevey339/kelivo?style=flat-square" alt="License" /></a>
-  <a href="https://flutter.dev"><img src="https://img.shields.io/badge/built%20with-Flutter-02569B?style=flat-square&amp;logo=flutter&amp;logoColor=white" alt="Built with Flutter" /></a>
-</p>
-
-<p>
-  <a href="https://discord.gg/Tb8DyvvV5T"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Discord" /></a>
-  <a href="https://qm.qq.com/q/OQaXetKssC"><img src="https://img.shields.io/badge/QQ%20Group-0366CC?style=for-the-badge&amp;logo=qq&amp;logoColor=white" alt="QQ Group" /></a>
-</p>
-
-<a href="https://trendshift.io/repositories/15452?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15452" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/15452" alt="Chevey339%2Fkelivo | Trendshift" width="250" height="55"/></a>
-
-[Website](https://kelivo.psycheas.top) · [User Guide](https://kelivo.psycheas.top/guide) · [Download](#-download) · [Report an Issue](https://github.com/Chevey339/kelivo/issues)
-
-**English** · [简体中文](README_ZH_CN.md)
+简体中文 · [English](README_EN.md) · [下载](https://github.com/Thunder-Liu-bit/Jelivo/releases/latest) · [迁移指南](JELIVO_COMPATIBILITY.md) · [反馈问题](https://github.com/Thunder-Liu-bit/Jelivo/issues)
 
 </div>
 
-## 💡 Overview
+Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独立开源 AI 客户端。我们把名字的首字母换成了 J，也希望用尽量小的改动持续跟进 Kelivo 的功能与修复。**Jelivo 1.0.0 基于 Kelivo 1.3.11**，两个项目独立发布。
 
-Kelivo is a cross-platform LLM client built with Flutter for Android, iOS, macOS, Windows and Linux. Connect your own API keys or sign in with a supported subscription, and switch between OpenAI, Gemini, Claude, DeepSeek, OpenRouter and any OpenAI-compatible service without switching apps.
+在电脑上聊到一半，拿起手机接着问。回到电脑后，新的问答、编辑版本、压缩摘要和模型设置能通过局域网传回来。对话多了，可以按文件夹整理，归档暂时不用的记录，再按消息正文搜回来。聊天记录保存在本机，设备间同步无需注册 Jelivo 账号或自建中转服务器。
 
-Kelivo goes beyond chat. Models can search the web, call MCP servers, follow skills and remember what matters to you. Bind a conversation to a **workspace** and the model can read and edit files and run commands: inside a Linux sandbox on your phone, or in a native shell on your computer.
+![Jelivo 安卓版界面，按助手整理文件夹、切换同一条消息的三个版本，并搜索“散步”](docs/branding/organize.png)
 
-Conversations, settings and files are stored locally. Kelivo has no account system of its own; back up to WebDAV or S3-compatible storage whenever you choose.
+<sub>Android 版截图使用演示会话。从左至右依次是可折叠文件夹、消息版本切换和按范围搜索。</sub>
 
-## 💖 Sponsors
+## 下载与迁移
+
+从 [GitHub Releases 下载最新版](https://github.com/Thunder-Liu-bit/Jelivo/releases/latest)。**多数安卓手机选 arm64-v8a，Windows 电脑选默认的 setup.exe。**
+
+| 设备 | 下载文件 | 如何使用 |
+| --- | --- | --- |
+| Android 64 位 ARM | [arm64-v8a.apk](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/Jelivo_android_1.0.0%2B1_arm64-v8a.apk) | 适合大多数手机和平板 |
+| Android 32 位 ARM | [armeabi-v7a.apk](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/Jelivo_android_1.0.0%2B1_armeabi-v7a.apk) | 适合仅支持 32 位的 ARM 系统 |
+| Android x86-64 | [x86_64.apk](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/Jelivo_android_1.0.0%2B1_x86_64.apk) | 适合对应架构的安卓设备和模拟器 |
+| Windows x64 | [安装版](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/Jelivo_windows_1.0.0%2B1_setup.exe) · [免安装 ZIP](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/Jelivo_windows_1.0.0%2B1.zip) | ZIP 要完整解压，运行 `jelivo.exe` |
+| Windows x64 兼容渲染 | [NoImpeller 安装版](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/Jelivo_windows_1.0.0%2B1-NoImpeller_setup.exe) · [ZIP](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/Jelivo_windows_1.0.0%2B1-NoImpeller.zip) | 默认版黑屏、闪烁或渲染异常时选用 |
+
+表内直链对应 **1.0.0**。三份 APK 最低系统版本均为 Android 7.0（API 24），请按处理器架构选择。Windows 版尚无 Authenticode 签名，系统可能提示未知发布者。可对照 [SHA-256 清单](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/SHA256SUMS.txt) 核验文件。应用在「设置 → 关于」从本仓库的最新正式 Release 检查更新，保留当前架构、安装方式和渲染版本。
+
+> **已在用 Kelivo 或早期测试版？** 保留旧应用，另存未发草稿，在「设置 → 数据备份」中勾选聊天、附件和设置，打开「加密备份」，点「立即备份」并保管好密码。在新安装的 Jelivo 中选「备份文件导入」，恢复并重启，核对会话、摘要、助手和文件后重新配对。两款应用可以并存，请分开使用数据目录。详见[迁移与同步规则](JELIVO_COMPATIBILITY.md)。
+
+## 第一次使用
+
+1. 打开「设置 → 供应商」。全新安装时所有供应商默认关闭。先选一个服务，填写密钥，获取或添加模型，再启用供应商并选择模型。
+2. 在助手下创建文件夹。可以直接在文件夹内新建对话，也可以把已有对话移进去。暂时不用的对话归档后会从普通列表隐藏。
+3. 两台设备连到同一可信局域网，打开「设置 → 数据备份」。在「备份与恢复」页，手动传输点「局域网同步」，持续连接点「前台自动同步」。两端选择相同模式。
+4. 在电脑上点「创建配对码」，在安卓端点「扫码导入」，再点「加入并同步」。也可以在任一端手动输入配对码。配对码两分钟内有效。增量或自动同步如需传附件，配对前两端都要勾选。传输期间请勿切换到其他应用。
+
+## Jelivo 增加了什么
+
+### 双端加密同步
+
+| 使用场景 | 做法 |
+| --- | --- |
+| 希望交换完整备份 | 在「局域网同步」中关闭增量开关，两端按各自选定范围交换加密备份并合并，完成后按提示重启。 |
+| 偶尔让两端对齐 | 在两端的「局域网同步」中打开「增量同步聊天和设置（预览）」，核对消息版本、摘要、文件夹和可迁移设置。 |
+| 经常在手机和电脑之间切换 | 开启前台自动同步。一次连接一对设备，保持两端在前台，恢复前台后会尝试重连。 |
+| 想知道某个聊天为什么没过来 | 打开「同步明细」，查看发送、接收、已合并和暂缓的项目。双方都修改过时，核对共同历史，合并独立新增的消息和版本。 |
+
+**设置也会同步。** 增量和前台自动同步都会传输供应商、模型列表、参数、助手等可迁移设置。首次连接会合并模型列表，已有设置不同则先各自保留，此后单端修改可继续同步。只新增摘要或调整模型参数，也能触发前台自动同步。
+
+**两边都发过消息也能继续。** 会话按记录标识和可核对的历史匹配。两端都离线编辑过时，可合并的新增消息和不同修订都会留下，各自选择的显示版本不变。已有会话的助手归属保持本地独立。无法判定改名来源时，两端保留各自标题。删除会话不会同步删除另一端的副本。
+
+> 配置可能包含 API 密钥、OAuth 凭证、自定义请求头和请求体。请只配对自己的可信设备，保管好配对码。增量同步不复制本机工具授权、工作区目录、备份密码或配对凭证。含附件的会话需要双端同意。同步无法代替完整备份。
+
+<details>
+<summary>查看同步明细、同一条消息的三个版本和重连后的模型列表</summary>
+
+![Jelivo 安卓版同步明细、消息修订记录和模型列表](docs/branding/sync.png)
+
+演示中有 7 个会话、3 个文件夹。首次同步时，两台设备保留了 3 项不同的设置。测试供应商的模型列表在设备重连后更新为 4 个。
+
+</details>
+
+### 整理和查找长对话
+
+- **文件夹与归档**　在 Kelivo 已有的归档功能上，每个助手增加了独立的单层文件夹，可纵向折叠。复制、分支和压缩续聊会继承同助手下的有效文件夹。文件夹和归属参与增量同步，折叠与归档保留在本机。任一端归档会暂停该会话的增量同步。删除文件夹不会删除聊天。在「设置 → 已归档对话」可以恢复会话。若开启该页的「自动删除」，超过保留期限的归档会话会在本机永久删除。
+- **消息搜索增强**　沿用 Kelivo 的全局和助手内全文搜索，增加文件夹筛选，以及已归档、未归档和全部状态。可以只查某个助手的一个文件夹，再跳转到命中消息。
+- **从摘要建立分支**　在目标消息选择从最近适用的摘要开始，保留到该消息为止的内容和版本。也能从头分支，原会话继续保留。
+- **定位链接**　复制会话或消息的定位链接，粘贴到应用的搜索框。另一台设备已有同一记录时也能跳转。链接本身没有聊天正文，无法把私聊发布到网上。
+
+### 界面语言与消息翻译
+
+- 「设置 → 偏好设置 → 应用语言」支持跟随系统，也可手动选择**简体中文、繁體中文、English、Русский、한국어、Türkçe**。Android 与 Windows 使用同一份[语言列表](lib/l10n/app_language.dart)。
+- 这六种界面语言沿用 Kelivo 1.3.11。Jelivo 给每种语言都补上了局域网同步、文件夹、摘要分支、消息定位等新功能的文案。
+- [消息翻译](lib/core/models/translation_language.dart)另有 13 个预设目标，包括上述六项以及日语、法语、德语、意大利语、西班牙语、孟加拉语和阿拉伯语。可自定义目标语言、调整显示顺序。翻译效果取决于所选模型。
+
+### 延续 Kelivo 的能力
+
+多供应商与多模型对话、助手与记忆、提示词和世界书、深度思考、Markdown 与公式、语音、联网搜索、内置浏览器、MCP 工具、工作区、定时任务、本机快照、WebDAV 与 S3 备份。模型和第三方服务会按你的配置接收请求。Windows 工作区命令以当前用户权限执行，请核对工具授权。
+
+## 赞助与支持
+
+<a href="https://naapi.cc"><img align="right" width="86" src="assets/icons/naapi.png" alt="钠API" /></a>
+
+### 感谢钠API 赞助 Jelivo
+
+[钠API · naapi.cc](https://naapi.cc) 提供兼容 OpenAI 的模型网关。用一把密钥即可接入 OpenAI、Anthropic、Google 等厂商的模型，按量计费，支持多线路自动切换。
+
+[钠API 新站 · a17.top](https://a17.top) 支持 OpenAI Chat 与 Responses、Anthropic Messages 和 Gemini 协议，提供[开发文档](https://a17.top/docs)及模型广场。**新站与老站额度不通用**，请在对应站点创建密钥。
+
+| 内置供应商 | API 基础地址 |
+| --- | --- |
+| 钠API | `https://naapi.cc/v1` |
+| 钠API 新站 | `https://a17.top/v1` |
+
+两项紧跟在官方 API 之后，排在第三方服务的前两位。赞助不会自动开启服务。可用模型和价格以各站公布的信息为准。
+
+### 感谢支持上游 Kelivo 的供应商
+
+以下为 Kelivo 1.3.11 原版鸣谢，原文中的“本项目”指 **Kelivo**。
 
 <table>
 <tr>
@@ -45,21 +116,21 @@ Conversations, settings and files are stored locally. Kelivo has no account syst
   <a href="https://sta1n.ai/"><img src="docs/sponsors/sta1n.png" alt="STA1N API" width="150"></a><br />
   <b><a href="https://sta1n.ai/">STA1N API🍪</a></b>
 </td>
-<td valign="middle">Thanks to <a href="https://sta1n.ai/">STA1N API🍪</a> for sponsoring Kelivo! An API service focused on roleplay (RP) and character chat.</td>
+<td valign="middle">感谢<a href="https://sta1n.ai/">STA1N API🍪</a>对 Kelivo 的赞助与支持！专注角色扮演（RP）的 API 服务，为角色聊天提供更多选择。</td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
   <a href="https://api.10dianai.com"><img src="docs/sponsors/10dian.png" alt="10dian-API" width="150"></a><br />
   <b><a href="https://api.10dianai.com">10dian-API</a></b>
 </td>
-<td valign="middle">Thanks to <a href="https://api.10dianai.com">10dian-API</a> for sponsoring Kelivo! 10dian-API provides secure, fast and stable API services for developers and AI enthusiasts, with transparent, affordable pricing and a focus on user experience. It promises 100% genuine models with no substitution. One key to unlock a world of AI!</td>
+<td valign="middle">感谢<a href="https://api.10dianai.com">10dian-API</a>对本项目的赞助！10dian-API 为广大开发者和玩家提供安全·快速·稳定的 API 服务，资费透明·价格低廉·体验至上，承诺 100% 不掺水。用一把钥匙，召唤全世界的 AI～</td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
   <a href="https://go.toter.me/?from=kelivo"><img src="docs/sponsors/sean-ai.png" alt="Sean AI" width="150"></a><br />
   <b><a href="https://go.toter.me/?from=kelivo">Sean AI</a></b>
 </td>
-<td valign="middle">Thanks to <a href="https://go.toter.me/?from=kelivo">Sean AI</a> for sponsoring Kelivo! Start chatting with 20 free requests in Kelivo without signing up or entering an API key. Sean AI offers Rumeng (入梦), DeepSeek, Gemini, Claude, and other popular models for companionship, creative writing, and everyday chat. Sign up and check in daily for free credits, or <a href="https://go.toter.me/buy?from=kelivo">get a monthly plan</a> for unlimited chats.</td>
+<td valign="middle">感谢 <a href="https://go.toter.me/?from=kelivo">Sean AI</a> 对 Kelivo 的赞助！无需注册或填写密钥，打开 Kelivo 即可免费试聊 20 次。提供入梦、DeepSeek、Gemini、Claude 等热门模型，陪伴创作、日常畅聊都拿手。注册、每日签到可领免费额度，<a href="https://go.toter.me/buy?from=kelivo">官网包月</a>不限次数畅聊。</td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
@@ -71,14 +142,14 @@ Conversations, settings and files are stored locally. Kelivo has no account syst
   </a><br />
   <b><a href="https://layso.ai">LAYSO AI</a></b>
 </td>
-<td valign="middle">Thanks to <a href="https://layso.ai">LAYSO AI</a> for sponsoring Kelivo! Use one API key for Claude, GPT, Gemini, DeepSeek, Grok, Codex, and more. LAYSO AI is fully compatible with the OpenAI API and uses smart routing to connect to Kelivo and other AI clients. Pay as you go without a subscription. Select models cost less than 10% of the official price. <a href="https://layso.ai">Sign up</a> to get 1🍪. When a friend signs up through your invite, you each get 1🍪, and you earn a commission every time they top up.</td>
+<td valign="middle">感谢 <a href="https://layso.ai">LAYSO AI</a> 对 Kelivo 的赞助！一个 API Key 畅享 Claude、GPT、Gemini、DeepSeek、Grok、Codex 等主流 AI 模型，完全兼容 OpenAI 接口。精选模型低至官方价格 1 折以下，按量计费，无需订阅，智能路由，轻松接入 Kelivo 等主流 AI 客户端。<a href="https://layso.ai">点击注册</a>即送 1🍪，邀请好友注册，双方各得 1🍪，好友每次充值均可享受推广返佣，让 AI 使用更省钱，邀请好友持续赚收益！</td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
   <a href="https://console.x6.ai/register?code=gEu7fmAi"><img src="docs/sponsors/x6-ai.png" alt="x6.ai" width="150"></a><br />
   <b><a href="https://console.x6.ai/register?code=gEu7fmAi">x6.ai</a></b>
 </td>
-<td valign="middle">Thanks to <a href="https://console.x6.ai/register?code=gEu7fmAi">x6.ai</a> for sponsoring Kelivo! One API key for Claude, GPT, Gemini, DeepSeek, Grok and more, fully OpenAI-compatible. Plans start at just $5 a month, about 1 RMB a day. Clients for Windows, Mac, Android, iPhone, and HarmonyOS — zero setup, works out of the box, beginner-friendly. <a href="https://console.x6.ai/register?code=gEu7fmAi">Sign up</a> and get 20% off your first top-up.</td>
+<td valign="middle">感谢 <a href="https://console.x6.ai/register?code=gEu7fmAi">x6.ai</a> 对 Kelivo 的赞助！一个 Key 畅用 Claude、GPT、Gemini、DeepSeek、Grok 等主流模型，完全兼容 OpenAI 接口。订阅套餐超划算，低至每月 5 美元，折合人民币每天 1 块钱。提供 Windows、Mac、安卓、iPhone、鸿蒙全平台客户端，免配置、开箱即用，新手也能轻松上手。<a href="https://console.x6.ai/register?code=gEu7fmAi">点击注册</a>，首充立减 20%。</td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
@@ -92,7 +163,7 @@ Conversations, settings and files are stored locally. Kelivo has no account syst
   <a href="https://api.mutoken.top"><img src="docs/sponsors/mumu-api.png" alt="Mumu API" width="150"></a><br />
   <b><a href="https://api.mutoken.top">Mumu API</a></b>
 </td>
-<td valign="middle">Thanks to <a href="https://api.mutoken.top">Mumu API</a> for sponsoring Kelivo! Mumu API offers direct, stable access to genuine GPT, Claude, Gemini, and other leading models, with transparent 1:1 credit conversion and no conversation storage.<br />Enter <code>kelivo</code> to claim exclusive limited-time credits!</td>
+<td valign="middle">感谢 <a href="https://api.mutoken.top">Mumu API</a> 对 Kelivo 的赞助！Mumu API ——稳定直连、不掺水、不存对话的 1:1 透明汇率中转站，覆盖 GPT、Claude、Gemini 等主流模型。<br />输入 <code>kelivo</code> 即可领取专属限时额度！</td>
 </tr>
 <tr>
 <td width="180" align="center" valign="middle">
@@ -102,177 +173,39 @@ Conversations, settings and files are stored locally. Kelivo has no account syst
 </tr>
 </table>
 
-If Kelivo is useful to you, you can also [support the project on WeChat](docx/sponsor.jpg).
+### 微信支持 Jelivo
 
-## 📸 Screenshots
+如果 Jelivo 帮你整理了对话或节省了来回搬运的时间，欢迎通过微信赞赏支持开发。也可以在应用「关于 → 支持 Jelivo」中查看同一张赞赏码。
 
-<p align="center">
-  <img src="docx/screenshot_1.png" alt="Chat with Markdown, tables and math" width="200" />
-  <img src="docx/screenshot_2.png" alt="Agent working in a workspace" width="200" />
-  <img src="docx/screenshot_3.png" alt="Terminal in the Linux sandbox" width="200" />
-  <img src="docx/screenshot_4.png" alt="Web search with citations" width="200" />
-</p>
+<img src="assets/jelivo-wechat.png" width="216" alt="Jelivo 开发者的微信赞赏码" />
 
-## 🚀 Download
+## 反馈与上游资源
 
-| Platform | Get Kelivo | Package | Requirements |
-| --- | --- | --- | --- |
-| iOS / iPadOS | [App Store](https://apps.apple.com/us/app/kelivo/id6752122930) · [TestFlight](https://testflight.apple.com/join/erbGGykR) (beta) | App Store, or unsigned IPA in [Releases](https://github.com/Chevey339/kelivo/releases/latest) | iOS 15.0 or later |
-| Android | [GitHub Releases](https://github.com/Chevey339/kelivo/releases/latest) | APK (`arm64-v8a`, `armeabi-v7a`, `x86_64`) | Android 7.0 or later |
-| macOS | [GitHub Releases](https://github.com/Chevey339/kelivo/releases/latest) | DMG | macOS 12.0 or later, Apple silicon or Intel |
-| Windows | [GitHub Releases](https://github.com/Chevey339/kelivo/releases/latest) | Installer (`setup.exe`) or portable ZIP | Windows 10 or 11 |
-| Linux | [GitHub Releases](https://github.com/Chevey339/kelivo/releases/latest) | AppImage, DEB, RPM, tar.gz | x86_64 |
-| HarmonyOS | [kelivo-ohos](https://github.com/Chevey339/kelivo-ohos) | Maintained in a separate repository | — |
+**Jelivo 暂无独立官网、QQ群或 Discord 频道。** 版本下载、问题反馈和功能建议请使用 [Jelivo GitHub](https://github.com/Thunder-Liu-bit/Jelivo) 与 [Issues](https://github.com/Thunder-Liu-bit/Jelivo/issues/new/choose)。报告同步问题时请写明两端版本、系统和同步模式，并遮盖密钥、配对码及私人聊天。
 
-Linux uses the system player for video playback. Install `ffmpeg` for video covers with AppImage or tar.gz builds.
+以下链接均由 **Kelivo 官方**维护，适合查阅上游通用功能。Jelivo 的分支问题请在本仓库反馈。
 
-The [download page](https://kelivo.psycheas.top/downloads) on the website lists the same builds.
+[Kelivo 官网](https://kelivo.psycheas.top/) · [Kelivo 官方 QQ 一群](https://qm.qq.com/q/OQaXetKssC) · [Kelivo 官方 QQ 二群](https://qm.qq.com/q/7t6VEqSXhm) · [Kelivo 官方 QQ 三群](https://qm.qq.com/q/ebEJBgvDMs) · [Kelivo 官方 Discord](https://discord.gg/Tb8DyvvV5T)
 
-## 🧭 Getting Started
+## 从源码构建
 
-1. **Add a model provider.** Open **Settings → Providers**, enter an API key for a preset provider or add your own endpoint, then fetch its model list. To use a ChatGPT, Grok or Kimi Code account instead, sign in from the **Accounts** tab under **Add Provider**.
-2. **Start a conversation.** Select a model from the input bar. Turn on web search, MCP servers, tools or reasoning for the current chat from the same bar.
-3. **Let the model work with files (optional).** Open **Settings → Workspace & environment** and create a workspace, then bind it to a conversation from the chat. On Android and iOS, install the Linux environment on the same page first; the iOS environment is bundled with the app, so nothing is downloaded.
-
-The [User Guide](https://kelivo.psycheas.top/guide) (Chinese) covers providers, memory, world books and more.
-
-## ✨ Features
-
-### 🧠 Models and Providers
-
-- **Native protocols**: OpenAI Chat Completions and Responses API, Google Gemini and Vertex AI, and Anthropic Claude, plus any OpenAI-compatible endpoint, including self-hosted models.
-- **Built-in presets** for OpenAI, Gemini, Claude, DeepSeek, OpenRouter, SiliconFlow, Alibaba Cloud, Zhipu AI, xAI, ByteDance and more.
-- **Account sign-in**: use a ChatGPT (Codex), Grok or Kimi Code account directly. Kelivo syncs the available models and shows your usage limits.
-- **Model capabilities**: set input and output modalities, tool use and reasoning per model. Choose a reasoning level from off to maximum, or set a custom token budget.
-- **Provider-side tools**, where supported: native web search, URL context, code execution, code interpreter and image generation.
-- **Multiple API keys** per provider, with round-robin, priority, least-used or random load balancing and automatic error tracking.
-- **Request control**: custom headers and request body at the provider, model or assistant level; HTTP, HTTPS or SOCKS5 proxy per provider; Claude prompt caching; balance lookup; automatic retry with exponential backoff.
-- **Organization and sharing**: group providers, and share or import provider configurations as a QR code or text.
-
-### 🤖 Agent and Workspaces
-
-- **Workspaces**: bind a conversation to a workspace to give the model eight tools: `shell`, `read_file`, `view_image`, `write_file`, `edit_file`, `list_dir`, `glob` and `grep`. Command output streams live, file edits appear as diffs, and file access outside authorized folders and desktop commands ask for approval. A conversation can explicitly enable Full access to skip ordinary tool approvals, including MCP and supported local actions.
-- **A Linux sandbox on your phone**: Android runs Ubuntu, Debian or Alpine Linux through PRoot, or a rootfs image you import. iOS includes Alpine Linux based on iSH, so nothing needs to be downloaded. Install Python, Node.js, Git, SSH and other common tools from the app, and choose the fastest apt/apk, pip and npm mirrors after a speed test.
-- **Native on desktop**: on macOS, Windows and Linux, tools run in your system shell, in an app-managed folder or a folder you link from your computer.
-- **Files and terminal**: browse workspace files with previews for Markdown, HTML, CSV, images and text. Mobile has an in-app terminal; on desktop, open the workspace in your system terminal. On mobile, you can also mount up to 10 external folders into the sandbox, read-only or read-write.
-- **Environment variables** shared by all workspaces, with controls that keep their values out of command output.
-- **Skills**: import skills (a folder with a `SKILL.md`) from pasted Markdown, a `.md` or `.zip` file, or a GitHub URL. Enable them per assistant or per conversation. The bundled *skill-creator* skill helps the model write new ones.
-- **MCP**: connect Model Context Protocol servers over Streamable HTTP, SSE or STDIO, with OAuth sign-in, JSON import, per-tool approval and a built-in fetch server. STDIO servers run natively on desktop and inside the Linux sandbox on mobile.
-- **Ask user**: the model can pause to ask you multiple-choice or open questions, then continue with your answers.
-- **Device tools**: time, clipboard, calculator and text-to-speech on every platform; calendar and location on Android and iOS; screen time on Android; weather, reminders and Apple Health data on iOS.
-- **Scheduled tasks**: run a prompt with a chosen assistant on a schedule, such as a morning briefing. Results are saved as conversations. Available on Android and desktop.
-
-### 🧩 Assistants, Memory and Context
-
-- **Assistants**: each assistant has its own model, system prompt with template variables, preset messages, sampling parameters, context limit, custom request, tools, MCP servers, skills, default workspace, quick phrases, regex replacement rules, avatar and chat background. Organize assistants with tags.
-- **Long-term memory**: with auto-organize turned on, a background pipeline decides after each conversation what is worth remembering, then extracts, deduplicates and merges it into four types: identity, workflow, voice and instructions. Memories can be global or limited to one assistant. You can browse, edit and archive every memory, maintain a structured user profile, and inspect each background run step by step. Injected memories stay stable so prompt caching keeps working.
-- **World books**: entries triggered by keywords or regular expressions, injected at a configurable position, role and depth.
-- **Instruction injection**: reusable prompt cards, such as the built-in Learning Mode, applied before you send a message.
-- **Conversation tools**: context compression into a new chat, branches, response versions, temporary chats that are never saved, follow-up suggestions, and a per-chat model and system prompt. The descriptions of built-in tools can also be edited.
-
-### 🔍 Search, Voice and Vision
-
-- **Web search** with 24 services: Bing, DuckDuckGo, SearXNG, Brave, Exa, Tavily, Jina, Perplexity, Serper, Firecrawl, You.com, LinkUp, Parallel, Querit, TinyFish, AnySearch, Grok, Ollama, Bocha, Metaso, Zhipu, Doubao, StepFun and Kelivo. Multiple API keys are rotated automatically, and answers show their cited sources.
-- **Text-to-speech**: the system voice, or OpenAI, Gemini, Azure, ElevenLabs, MiniMax, Qwen, Groq, xAI, MiMo, StepFun and Fish Audio.
-- **Speech recognition**: the system recognizer, offline on-device models, or cloud services from OpenAI (Realtime), DashScope, Volcengine, MiMo and StepFun.
-- **Multimodal input**: images, PDF and Word documents, text and code files, and audio for models that accept it. OCR with a dedicated vision model, and configurable image compression.
-- **Image generation** with image-output models and provider tools, and an image mode in the input bar.
-- **Translation**: translate a message in place, or use the dedicated translation page.
-
-### 📝 Reading and Organizing
-
-- **Rendering**: Markdown, syntax-highlighted code, LaTeX math, tables, Mermaid diagrams with PNG export, and HTML preview.
-- **Export**: save a message or a selection as Markdown, plain text or a rendered image.
-- **Navigation**: a minimap for long conversations, search across all conversations, pinning, and moving conversations between assistants.
-- **Statistics**: an activity heatmap, token usage (input, output and cached), and rankings by model and assistant.
-
-### 🎨 Appearance
-
-- Light and dark mode, Android 12+ dynamic color, built-in palettes, and custom themes that can be shared as JSON.
-- Chat wallpapers and gradient backgrounds. Message bubbles can use the theme default, frosted glass or a solid fill, with adjustable colors, borders, corner radius and blur.
-- System fonts, imported font files, or Google Fonts downloaded on demand, set separately for the interface and for code.
-- Interface in English, Simplified Chinese and Traditional Chinese.
-
-### 🔒 Data and Privacy
-
-- **Local storage**: conversations, settings and attachments stay on your device.
-- **Backup and restore**: WebDAV, S3-compatible storage, or a local file. Restore by overwriting or merging.
-- **Local copies**: automatic on-device snapshots with weekly and monthly retention. A copy is always saved before a restore.
-- **Import** from Cherry Studio and Chatbox.
-- **Diagnostics**: request logs, context logs that show exactly what was sent to the model, and a storage usage breakdown.
-
-### 🔗 System Integration
-
-- **Mobile**: generation continues in the background with completion notifications, Live Activities on iOS, and Live Updates or a floating status capsule on Android. Share text and files to Kelivo from other apps, or send selected text to it from the Android text selection menu.
-- **Desktop**: a multi-pane layout, customizable keyboard shortcuts including a global shortcut to show or hide Kelivo, system tray, drag-and-drop attachments, and window size and position restored between launches.
-
-## 📊 Platform Differences
-
-Most features work on every platform. These depend on the operating system:
-
-| Capability | Android | iOS | macOS / Windows / Linux |
-| --- | --- | --- | --- |
-| Workspace runtime | Linux sandbox (PRoot) | Linux sandbox (iSH) | Native shell |
-| Linux distributions | Ubuntu, Debian, Alpine or imported rootfs | Alpine (included) | — |
-| Terminal | In-app | In-app | System terminal |
-| Access to outside folders | Up to 10 mounted folders | Up to 10 mounted folders | Link any local folder |
-| MCP over STDIO | In sandbox | In sandbox | Native |
-| Scheduled tasks | ✓ | — | ✓ |
-| Background generation | Notification, Live Updates, floating capsule | Extra background time, Live Activities | While Kelivo is running |
-| Platform-specific device tools | Calendar, location, screen time | Calendar, location, weather, reminders, Health | — |
-| Global shortcut and system tray | — | — | ✓ |
-
-On desktop, workspace commands run with your user account's permissions and are not sandboxed. Keep command approval turned on for workspaces that contain important files.
-
-## 🔧 Building from Source
-
-**Requirements**
-
-- Flutter 3.47.6 (Dart 3.13, matching CI)
-- The toolchain for your target platform: Android SDK, Xcode, or Visual Studio with the "Desktop development with C++" workload
-- Linux only (Debian/Ubuntu package names): `clang cmake ninja-build pkg-config libgtk-3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libkeybinder-3.0-dev libayatana-appindicator3-dev`
-- iOS only: `brew install meson ninja llvm lld`. The Xcode build compiles the iSH sandbox and prepares the Alpine Linux image automatically.
-- Android only: `python3`, `curl` and `tar`. The Gradle build downloads the PRoot binaries automatically.
+使用 Flutter 3.47.6、Dart 3.13.x 和 Rust 工具链。Android 需要 JDK 17、Android SDK、NDK、CMake、Bash 和 tar。Windows 需要 Visual Studio 的「使用 C++ 的桌面开发」工作负载。构建细节见[发布指南](tool/release/README.md)。
 
 ```bash
-git clone https://github.com/Chevey339/kelivo.git
-cd kelivo
-flutter pub get
+git clone https://github.com/Thunder-Liu-bit/Jelivo.git
+cd Jelivo
+flutter pub get --enforce-lockfile
+flutter pub get --directory tool/l10n --enforce-lockfile
+flutter pub get --directory dependencies/markstream --enforce-lockfile
 flutter run
 ```
 
-Several packages are vendored under [`dependencies/`](dependencies) and referenced by path, so no extra setup is needed for them. See [AGENTS.md](AGENTS.md) for the project structure and code conventions.
+Dart 内部包名保留为 `Kelivo`，便于合并上游更新。提交前请阅读 [AGENTS.md](AGENTS.md)。目前发布与验证范围为 Android 和 Windows x64。
 
-## 🤝 Contributing
+## 来源与许可证
 
-Issues and pull requests are welcome. Before opening a pull request, run the same checks as CI:
+- [Kelivo](https://github.com/Chevey339/kelivo) 是 Jelivo 的直接上游。感谢 Chevey339 和所有贡献者。每个 Jelivo 正式版都在发布说明中标明对应的 Kelivo 版本。
+- [RikkaHub](https://github.com/rikkahub/rikkahub) 启发了 Kelivo 的界面设计，也为我们的文件夹和搜索体验提供了参考。[Cuplivo](https://github.com/cuplivo/cuplivo) 为局域网同步和社区分支维护方式提供了参考。
+- 感谢 [PRoot](https://github.com/termux/proot)、[Termux](https://termux.dev)、[Minis](https://github.com/OpenMinis/OpenMinis)、[iSH](https://github.com/ish-app/ish)、[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 及[其他依赖](pubspec.yaml)。沙盒第三方声明见 [Android](android/app/src/main/jniLibs/NOTICE) 与 [iOS](ios/sandbox/NOTICE)。
 
-```bash
-dart format lib test
-dart analyze --fatal-infos lib test
-flutter test
-```
-
-- **Bug reports and feature requests**: use the [issue templates](https://github.com/Chevey339/kelivo/issues/new/choose).
-- **UI changes**: follow the UI guidelines in [AGENTS.md](AGENTS.md), including separate mobile and desktop layouts for new pages.
-- **Localization**: strings live in [`lib/l10n`](lib/l10n), with `app_en.arb` as the template. Run `flutter gen-l10n` after editing and commit the generated files.
-- **Questions and discussion**: join us on [Discord](https://discord.gg/Tb8DyvvV5T) or in the [QQ group](https://qm.qq.com/q/OQaXetKssC).
-
-## 🙏 Acknowledgements
-
-- [RikkaHub](https://github.com/re-ovo/rikkahub), whose beautiful and practical design inspired Kelivo's interface.
-- [Minis](https://github.com/OpenMinis/OpenMinis): Kelivo's iOS Linux sandbox is built on its [iSH-ARM64](https://github.com/OpenMinis/ish-arm64) port, and much of the workspace feature draws on its design.
-- [iSH](https://github.com/ish-app/ish), the upstream Linux shell for iOS behind the iOS sandbox.
-- [PRoot](https://github.com/termux/proot) and [Termux](https://termux.dev), which power the Android Linux sandbox.
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), which provides offline speech recognition.
-- Every open-source package Kelivo depends on, listed in [`pubspec.yaml`](pubspec.yaml).
-
-Full third-party notices for the sandbox components are in [`ios/sandbox/NOTICE`](ios/sandbox/NOTICE) and [`android/app/src/main/jniLibs/NOTICE`](android/app/src/main/jniLibs/NOTICE).
-
-## ⭐ Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=Chevey339/kelivo&type=Date)](https://star-history.com/#Chevey339/kelivo&Date)
-
-## 📄 License
-
-Kelivo is licensed under the [GNU Affero General Public License v3.0](LICENSE).
+Jelivo 沿用上游 [GNU Affero General Public License v3.0](LICENSE)。保留上游版权及许可证声明，分支改动见[版本记录](docs/releases/v1.0.0.md)。第三方商标与服务归各自权利人所有。

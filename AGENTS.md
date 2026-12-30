@@ -1,6 +1,8 @@
 # AGENTS.md
 
-Kelivo is a local-first Flutter LLM client for Android, iOS, macOS, Windows and Linux.
+Jelivo is a local-first Flutter LLM client based on Chevey339/kelivo.
+The independent release targets Android and Windows x64. Other platform
+sources are inherited and are not part of the current release matrix.
 Use `package:Kelivo/...` with a capital K. These instructions apply across the repository.
 
 ## Start here
@@ -9,10 +11,13 @@ Use `package:Kelivo/...` with a capital K. These instructions apply across the r
   with `git ls-tree --name-only HEAD` before assuming a directory is missing from the project.
 - Match [PR checks](.github/workflows/pr-check.yml) with Flutter 3.47.6 stable and Dart 3.13.x.
   [pubspec.yaml](pubspec.yaml) allows Flutter `>=3.44.9` and Dart `^3.12.1`.
-  See **Building from Source** in [README.md](README.md) for platform prerequisites.
+  See **Building from Source** in [README_EN.md](README_EN.md) for platform prerequisites.
 - From the repository root, install the three locked packages below. Use `flutter run`
-  with the target device selected. For a release build, follow the target's workflow in
-  `.github/workflows/`, including native dependencies and signing steps.
+  with the target device selected. For a release build, follow the
+  [release guide](tool/release/README.md), including native dependencies,
+  signing and the SHA-256 manifest. Every release must identify the corresponding
+  Kelivo version. Preserve the Jelivo app IDs, installer identity, signing
+  certificate and update URLs when merging upstream.
 
 ```sh
 flutter pub get --enforce-lockfile
@@ -175,9 +180,9 @@ scope and imports the other archive via `BackupProvider.restoreFromLocalFile` wi
   Review the [Jelivo compatibility plan](JELIVO_COMPATIBILITY.md) before release.
 - Run `flutter test test/lan_chat_sync_test.dart test/features/backup/lan_sync_dialog_test.dart`.
   The paired tests need a private IPv4 interface and use separate disposable SQLite
-  databases. Verify Android and Windows together before releasing the preview.
+  databases. Verify Android and Windows together before each release.
 
-### Incremental settings (KLAN2 and KLAN3, Test 07)
+### Incremental settings (KLAN2 and KLAN3)
 
 - Both peers must advertise `settings: 1` before exchanging settings. Keep
   protocol v2 chat interoperability with Test 06. Show the unsupported scope
@@ -217,6 +222,19 @@ scope and imports the other archive via `BackupProvider.restoreFromLocalFile` wi
   database generation and the paired device's advertised chat state.
 - Run `flutter test test/auto_lan_sync_test.dart` with the KLAN2 tests. Verify
   foreground/background transitions, restart, pause and forget on both platforms.
+
+## Distribution and providers
+
+- Keep the first eight official API presets ahead of third-party services.
+  The two independent 钠API sites come next. All presets and new accounts
+  start disabled. Keep explicit user choices on restore or sync. Mobile and
+  desktop must use the same preset IDs and localized names.
+- Keep the Jelivo repository, feedback, release and supporter links distinct
+  from upstream Kelivo community resources. Only link Jelivo releases from
+  the updater. Never carry over upstream store IDs or signing material.
+- Check the [provider presets](test/features/provider/jelivo_preset_test.dart),
+  [update logic](test/core/services/update/), [update UI](test/features/update/)
+  and [release metadata](tool/release/prepare.py) before publishing.
 
 ## Before submitting
 

@@ -1,0 +1,60 @@
+{
+  "zh": [
+    {
+      "title": "基于 Kelivo 1.3.11",
+      "items": [
+        "Jelivo 1.0.0 是首个独立发行版。Android 和 Windows 可与 Kelivo 并存。请用完整备份迁移，然后重新配对。"
+      ]
+    },
+    {
+      "title": "在手机和电脑之间继续对话",
+      "items": [
+        "通过可信局域网加密同步消息、编辑版本、压缩摘要、助手、供应商模型和可迁移设置。聊天附件需要两端都同意。",
+        "前台自动同步支持一对设备。同步明细列出已传输的内容与暂缓原因。设置可能包含密钥，请只配对自己的设备。"
+      ]
+    },
+    {
+      "title": "整理和查找会话",
+      "items": [
+        "每个助手可以新建独立文件夹。归档状态保留在本机，支持按文件夹、助手和归档状态搜索消息。",
+        "从最近摘要建立分支，或复制会话和消息定位链接，在搜索框中粘贴即可跳转。"
+      ]
+    },
+    {
+      "title": "供应商与更新",
+      "items": [
+        "全新安装时所有供应商默认关闭。官方 API 优先，钠API 与钠API 新站分开配置，两站额度不通用。",
+        "从 Jelivo 的 GitHub Releases 检查更新，安装前校验 SHA-256。"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "Based on Kelivo 1.3.11",
+      "items": [
+        "Jelivo 1.0.0 installs alongside Kelivo on Android and Windows. Migrate with a complete backup and pair again."
+      ]
+    },
+    {
+      "title": "Continue on another device",
+      "items": [
+        "Sync chats, message revisions, summaries, assistants, provider models and portable settings over an encrypted LAN connection. Both sides must opt in to attachments.",
+        "Foreground sync supports one pair. Inspect completed and deferred items in the sync report. Settings may include credentials. Pair only devices you trust."
+      ]
+    },
+    {
+      "title": "Organize and search",
+      "items": [
+        "Create folders per assistant and search messages by folder, assistant or archive status. Each device keeps its own archive state.",
+        "Branch from the latest applicable summary. Paste a conversation or message link into search to jump to that location."
+      ]
+    },
+    {
+      "title": "Providers and updates",
+      "items": [
+        "Providers start disabled. Official APIs come first, followed by the two 钠API sites. Credits are separate.",
+        "Check GitHub Releases for updates and verify downloaded packages with SHA-256."
+      ]
+    }
+  ]
+}

@@ -54,7 +54,7 @@ class UpdateInstaller {
     try {
       final probe = await Directory(
         p.dirname(path),
-      ).createTemp('.kelivo-check-');
+      ).createTemp('.jelivo-check-');
       await probe.delete();
       return true;
     } on FileSystemException {
@@ -111,7 +111,7 @@ class UpdateInstaller {
     String target,
     String version,
   ) async {
-    final mount = await Directory.systemTemp.createTemp('kelivo-dmg-');
+    final mount = await Directory.systemTemp.createTemp('jelivo-dmg-');
     var mounted = false;
     try {
       try {
@@ -127,7 +127,7 @@ class UpdateInstaller {
         throw UpdateImageUnavailable(e);
       }
       mounted = true;
-      final app = Directory(p.join(mount.path, 'kelivo.app'));
+      final app = Directory(p.join(mount.path, 'jelivo.app'));
       final source = await app.exists() ? app : mount;
       final info = p.join(source.path, 'Contents', 'Info.plist');
       Future<String> field(String plist, String key) async {
@@ -177,7 +177,7 @@ class UpdateInstaller {
   }
 
   // PowerShell can start but fail to load the script or locate the installed
-  // copy. Keep Kelivo alive until the helper has opened our process handle.
+  // copy. Keep Jelivo alive until the helper has opened our process handle.
   @visibleForTesting
   static Future<bool> startWindowsHelper(
     String powershell,
@@ -191,7 +191,7 @@ class UpdateInstaller {
     // must offer the downloaded package instead of repeating the restart.
     await failure.writeAsString('Windows update did not finish.', flush: true);
     // Windows PowerShell needs the normal hidden console and redirected
-    // pipes during startup. The helper can outlive Kelivo's explicit exit.
+    // pipes during startup. The helper can outlive Jelivo's explicit exit.
     final helper = await Process.start(
       powershell,
       args,
@@ -207,7 +207,7 @@ class UpdateInstaller {
       final hasOutput = await output.moveNext().timeout(
         const Duration(seconds: 30),
       );
-      if (!hasOutput || output.current != 'KELIVO_READY') {
+      if (!hasOutput || output.current != 'JELIVO_READY') {
         final reason = hasOutput
             ? output.current
             : 'exit code ${await helper.exitCode.timeout(const Duration(seconds: 5))}';
@@ -219,7 +219,7 @@ class UpdateInstaller {
         await failure.delete();
         return false;
       }
-      // The helper checks this after Kelivo exits. A file in the unique
+      // The helper checks this after Jelivo exits. A file in the unique
       // staging directory survives the parent closing its standard streams.
       await File(p.join(stage.path, 'install.request')).create(exclusive: true);
       committed = true;
@@ -246,7 +246,7 @@ class UpdateInstaller {
         target == UpdateTarget.windowsPortable;
     final stage = await Directory(
       win ? package.parent.path : p.dirname(targetPath),
-    ).createTemp('.kelivo-update-');
+    ).createTemp('.jelivo-update-');
     var handedOff = false;
     try {
       final helperName = win ? 'windows.ps1' : 'replace.sh';

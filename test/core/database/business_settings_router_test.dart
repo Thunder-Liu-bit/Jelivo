@@ -128,6 +128,7 @@ void main() {
           'plugin_future_key_v1': <String>['one', 'two'],
           'flutter_log_enabled_v1': true,
           'kelivo_update_skipped': '1.3.6',
+          'jelivo_update_skipped': '1.0.1',
           BusinessKeyRegistry.archiveRetentionKey: 30,
           BusinessKeyRegistry.desktopShowWindowPinButtonKey: true,
           'ollama_model_metadata_v1': '{"local-model":{}}',
@@ -154,6 +155,7 @@ void main() {
         expect(exported['plugin_future_key_v1'], <String>['one', 'two']);
         expect(exported['flutter_log_enabled_v1'], isNull);
         expect(exported, isNot(contains('kelivo_update_skipped')));
+        expect(exported, isNot(contains('jelivo_update_skipped')));
         expect(
           exported,
           isNot(contains(BusinessKeyRegistry.archiveRetentionKey)),

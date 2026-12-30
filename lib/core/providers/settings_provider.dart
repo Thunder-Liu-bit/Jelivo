@@ -125,7 +125,40 @@ class SettingsProvider extends ChangeNotifier {
   static const String _providerUngroupedPositionKey =
       'provider_ungrouped_position_v1'; // display index among groups
   static const String providerUngroupedGroupKey = '__ungrouped__';
-  static const List<String> _builtInProviderKeysInOrder = [
+  static const List<String> officialProviderKeys = [
+    'OpenAI',
+    'Gemini',
+    'Claude',
+    'DeepSeek',
+    'Grok',
+    'Aliyun',
+    'Zhipu AI',
+    'ByteDance',
+  ];
+  static const List<String> builtInProviderKeysInOrder = [
+    ...officialProviderKeys,
+    '钠API',
+    '钠API 新站',
+    'STA1N API',
+    'OpenRouter',
+    'KelivoIN',
+    '10dian-API',
+    'Sean AI',
+    'SiliconFlow',
+    'AIhubmix',
+    'LAYSO AI',
+    'x6.ai',
+    '随想AI中转站',
+    'Mumu API',
+    '芯云',
+    'MaruCode',
+    '砂糖酒馆',
+    'Vercel',
+    'fal',
+  ];
+
+  // Only migrate the untouched Kelivo 1.3.11 order. Keep user sorting intact.
+  static const List<String> _kelivoDefaultOrder = [
     'OpenAI',
     'Gemini',
     'STA1N API',
@@ -152,7 +185,7 @@ class SettingsProvider extends ChangeNotifier {
     'fal',
   ];
   static const Set<String> _builtInProviderKeys = {
-    ..._builtInProviderKeysInOrder,
+    ...builtInProviderKeysInOrder,
   };
   static bool isBuiltInProvider(String key) =>
       _builtInProviderKeys.contains(key);
@@ -3148,7 +3181,8 @@ class SettingsProvider extends ChangeNotifier {
     // Preserve the order of saved entries while adding missing presets.
     final nextOrder = <String>[];
     final seen = <String>{};
-    for (final k in _providersOrder) {
+    final useDefaults = listEquals(_providersOrder, _kelivoDefaultOrder);
+    for (final k in useDefaults ? const <String>[] : _providersOrder) {
       if (!knownKeys.contains(k)) {
         changed = true;
         continue;
@@ -3160,7 +3194,7 @@ class SettingsProvider extends ChangeNotifier {
       nextOrder.add(k);
     }
     final mergedDefault = <String>[
-      ..._builtInProviderKeysInOrder,
+      ...builtInProviderKeysInOrder,
       ..._providerConfigs.keys.where((k) => !_builtInProviderKeys.contains(k)),
     ];
     int after(String key) {
@@ -3171,6 +3205,9 @@ class SettingsProvider extends ChangeNotifier {
     for (final k in mergedDefault) {
       if (knownKeys.contains(k) && seen.add(k)) {
         final index = switch (k) {
+          '钠API' when seen.contains('钠API 新站') => nextOrder.indexOf('钠API 新站'),
+          '钠API' => nextOrder.lastIndexWhere(officialProviderKeys.contains) + 1,
+          '钠API 新站' => after('钠API'),
           'Sean AI' => after('10dian-API'),
           'LAYSO AI' when seen.contains('x6.ai') => nextOrder.indexOf('x6.ai'),
           'LAYSO AI' => after('AIhubmix'),
@@ -8736,7 +8773,7 @@ class ProviderConfig {
 
   factory ProviderConfig.fromJson(Map<String, dynamic> json) => ProviderConfig(
     id: json['id'] as String? ?? (json['name'] as String? ?? ''),
-    enabled: json['enabled'] as bool? ?? true,
+    enabled: json['enabled'] as bool? ?? false,
     name: json['name'] as String? ?? '',
     apiKey: json['apiKey'] as String? ?? '',
     oauthProvider: json['oauthProvider'] == null
@@ -8888,6 +8925,8 @@ class ProviderConfig {
 
   static String _defaultBase(String key) {
     final k = key.toLowerCase();
+    if (k == '钠api') return 'https://naapi.cc/v1';
+    if (k == '钠api 新站') return 'https://a17.top/v1';
     if (k == 'fal') return 'https://queue.fal.run';
     if (k == 'modelscope') return 'https://api-inference.modelscope.cn/v1';
     if (k == 'byteplus') {
@@ -8937,17 +8976,6 @@ class ProviderConfig {
   }
 
   static ProviderConfig defaultsFor(String key, {String? displayName}) {
-    bool defaultEnabled(String k) {
-      final s = k.toLowerCase();
-      if (s.contains('openai')) return true;
-      if (s.contains('gemini') || s.contains('google')) return true;
-      if (s.contains('silicon')) return true;
-      if (s.contains('openrouter')) return true;
-      if (s.contains('kelivoin')) return true;
-      if (s == 'sean ai') return true;
-      return false; // others disabled by default
-    }
-
     final kind = classify(key);
     final lowerKey = key.toLowerCase();
     final base = _defaultBase(key);
@@ -8965,7 +8993,7 @@ class ProviderConfig {
       case ProviderKind.google:
         return ProviderConfig(
           id: key,
-          enabled: defaultEnabled(key),
+          enabled: false,
           name: displayName ?? key,
           apiKey: '',
           baseUrl: base,
@@ -8992,7 +9020,7 @@ class ProviderConfig {
       case ProviderKind.claude:
         return ProviderConfig(
           id: key,
-          enabled: defaultEnabled(key),
+          enabled: false,
           name: displayName ?? key,
           apiKey: '',
           baseUrl: base,
@@ -9017,7 +9045,7 @@ class ProviderConfig {
         if (lowerKey.contains('kelivoin')) {
           return ProviderConfig(
             id: key,
-            enabled: defaultEnabled(key),
+            enabled: false,
             name: displayName ?? key,
             apiKey: '',
             baseUrl: base,
@@ -9070,7 +9098,7 @@ class ProviderConfig {
         }
         return ProviderConfig(
           id: key,
-          enabled: defaultEnabled(key),
+          enabled: false,
           name:
               displayName ?? (lowerKey == 'vercel' ? 'Vercel AI Gateway' : key),
           apiKey: '',

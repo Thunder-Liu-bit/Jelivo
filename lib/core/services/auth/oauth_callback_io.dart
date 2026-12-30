@@ -65,7 +65,7 @@ Future<OAuthCallback> createMobileLoopbackOAuthCallbackForTesting(
 final class _AndroidOAuthCallback implements OAuthCallback {
   _AndroidOAuthCallback(Uri authorizationServer, {this.completionOnly = false})
     : redirectUri = Uri(
-        scheme: 'psyche.kelivo',
+        scheme: 'io.github.thunderliubit.jelivo',
         // A stable route can be listed in a Client ID Metadata Document.
         // Each attempt is bound to its own random OAuth state and session ID.
         host: 'mcp-oauth-callback',
@@ -344,6 +344,6 @@ final class _IoOAuthCallback implements OAuthCallback {
 }
 
 String _callbackPage() => '''<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Kelivo</title></head>
-<body><p>Authorization received. You may close this window and return to Kelivo.</p>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Jelivo</title></head>
+<body><p>Authorization received. You may close this window and return to Jelivo.</p>
 </body></html>''';
