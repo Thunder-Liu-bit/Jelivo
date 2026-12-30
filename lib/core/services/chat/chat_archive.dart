@@ -14,17 +14,6 @@ extension ChatArchive on ChatService {
         _conversationsCache[parent]?.archivedAtMillis != null;
   }
 
-  List<Conversation> getArchivedConversations() =>
-      _conversationsCache.values
-          .where(
-            (c) =>
-                c.archivedAtMillis != null &&
-                c.subagent == null &&
-                !_unpublishedForks.contains(c.id),
-          )
-          .toList()
-        ..sort((a, b) => b.archivedAtMillis!.compareTo(a.archivedAtMillis!));
-
   Future<int> archiveConversations(Iterable<String> ids) =>
       _setArchive(ids.toSet(), archive: true);
 

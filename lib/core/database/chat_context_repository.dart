@@ -6,7 +6,102 @@ typedef TimelineContext = ({
   bool pendingConversion,
 });
 
+typedef SummaryForkOption = ({String stamp, String summary});
+
+typedef _SummaryFork = ({
+  ContextOperation operation,
+  Set<String> groups,
+  String stamp,
+});
+
 extension ChatContextRepository on ChatDatabaseRepository {
+  /// Use the same projection as regeneration. In particular an operation that
+  /// refers to this group or a later group must never leak into an earlier fork.
+  Future<SummaryForkOption?> summaryForkOption(
+    String sourceId,
+    String revision,
+  ) => _db.transaction(() async {
+    final operations = await readContextOperations(sourceId);
+    if (!operations.any((op) => op.isCompression && !op.revoked)) return null;
+    final target =
+        await (_db.select(_db.messageRows)..where(
+              (row) =>
+                  row.conversationId.equals(sourceId) & row.id.equals(revision),
+            ))
+            .getSingleOrNull();
+    if (target == null) return null;
+    final plan = await _summaryForkPlan(
+      sourceId,
+      target,
+      await _contextMetadata(sourceId),
+      operations,
+    );
+    if (plan == null) return null;
+    return (stamp: plan.stamp, summary: plan.operation.summary);
+  });
+
+  Future<_SummaryFork?> _summaryForkPlan(
+    String sourceId,
+    MessageRow target,
+    List<ContextMessageMetadata> selected,
+    List<ContextOperation> operations,
+  ) async {
+    final through = target.groupId ?? target.id;
+    final projected = ContextHistory.project(
+      selected,
+      operations,
+      throughGroupId: through,
+    );
+    final start = projected.lastIndexWhere((m) => m.isSummary);
+    if (start < 0 || projected.last.groupId != through) return null;
+    final op = operations.firstWhere(
+      (o) => o.summaryMessageId == projected[start].id,
+    );
+    if (op.summary.trim().isEmpty || op.revoked) return null;
+    final source = await (_db.select(
+      _db.conversationRows,
+    )..where((row) => row.id.equals(sourceId))).getSingleOrNull();
+    if (source == null ||
+        ChatDatabaseRepository._decodeExtrasJson(
+              source.extrasJson,
+            )[Conversation.archiveKey] !=
+            null ||
+        (await activeGenerationChatIds({sourceId})).isNotEmpty) {
+      throw StateError('context_changed');
+    }
+
+    // An edited, reselected or re-compressed source while the dialog was
+    // open invalidates the choice. Read only revision metadata, never all
+    // message bodies, for this preview.
+    final revisions = await _db
+        .customSelect(
+          'SELECT id,group_id,version,updated_at,message_order FROM message_rows '
+          'WHERE conversation_id=? ORDER BY message_order,id',
+          variables: [Variable(sourceId)],
+        )
+        .get();
+    final stamp = sha256
+        .convert(
+          utf8.encode(
+            jsonEncode([
+              sourceId,
+              source.assistantId,
+              target.id,
+              ContextHistory.operationsFingerprint(operations),
+              [for (final m in selected) m.id],
+              [for (final r in revisions) r.data],
+            ]),
+          ),
+        )
+        .toString();
+    final tail = projected.skip(start + 1);
+    return (
+      operation: op,
+      stamp: stamp,
+      groups: {for (final m in tail) m.groupId},
+    );
+  }
+
   Future<ContextMutationState> readContextMutationState(String id) =>
       _db.transaction(() => _readContextMutationState(id));
 
@@ -840,6 +935,7 @@ WHERE e.kind=? AND e.id=? AND json_extract(j.value,'$.id')=? LIMIT 1''',
         await compression.overrides(sourceId),
       );
       await _writeContextOperations(id, targetOperations);
+      await _fileNewConversation(target, sourceId: sourceId);
       final task =
           await (_db.select(_db.extensionEntityRows)..where(
                 (r) =>

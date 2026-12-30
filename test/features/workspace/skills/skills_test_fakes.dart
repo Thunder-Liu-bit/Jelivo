@@ -47,6 +47,9 @@ class FakeSkillsService extends ChangeNotifier implements SkillsService {
   bool isLinkedEntrypointTarget(String resolvedHostPath) => false;
 
   @override
+  Future<void> reloadFromLan() => rescan();
+
+  @override
   Future<void> rescan() async {
     notifyListeners();
   }

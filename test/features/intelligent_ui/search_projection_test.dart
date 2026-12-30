@@ -59,10 +59,14 @@ class _SearchService extends ChatService {
   Future<List<MessageSearchHit>> searchMessages({
     required List<String> tokens,
     Set<String>? assistantIds,
+    Set<String>? conversationIds,
+    bool? archived = false,
     int limit = 2000,
   }) => repo.searchMessages(
     tokens: tokens,
     assistantIds: assistantIds,
+    conversationIds: conversationIds,
+    archived: archived,
     limit: limit,
   );
 

@@ -32,6 +32,7 @@ enum MessageMoreAction {
   regenerateSpeech,
   edit,
   fork,
+  copyLocation,
   deleteCurrentVersion(MessageVersionDeleteScope.current),
   deleteOtherVersions(MessageVersionDeleteScope.others),
   deleteAllVersions(MessageVersionDeleteScope.all),
@@ -115,6 +116,7 @@ Future<MessageMoreAction?> showMessageMoreSheet(
   ChatMessage message, {
   required bool hasMultipleVersions,
   required bool canCreateBranch,
+  bool canCopyLocation = false,
   bool canRegenerateSpeech = false,
   bool canSetContextStart = false,
   bool isContextStart = false,
@@ -138,6 +140,7 @@ Future<MessageMoreAction?> showMessageMoreSheet(
         parentContext: context,
         hasMultipleVersions: hasMultipleVersions,
         canCreateBranch: canCreateBranch,
+        canCopyLocation: canCopyLocation,
         canRegenerateSpeech: canRegenerateSpeech,
         canSetContextStart: canSetContextStart,
         isContextStart: isContextStart,
@@ -247,6 +250,14 @@ Future<MessageMoreAction?> showMessageMoreSheet(
                 : MessageMoreAction.setContextStart;
           },
         ),
+      if (canCopyLocation)
+        DesktopContextMenuItem(
+          icon: LucideIcons.link,
+          label: l10n.chatLinkCopy,
+          onTap: () {
+            selected = MessageMoreAction.copyLocation;
+          },
+        ),
       if (canCreateBranch)
         DesktopContextMenuItem(
           startsGroup: !canSetContextStart,
@@ -297,6 +308,7 @@ class _MessageMoreSheet extends StatefulWidget {
     required this.parentContext,
     required this.hasMultipleVersions,
     required this.canCreateBranch,
+    required this.canCopyLocation,
     required this.canRegenerateSpeech,
     required this.canSetContextStart,
     required this.isContextStart,
@@ -306,6 +318,7 @@ class _MessageMoreSheet extends StatefulWidget {
   final BuildContext parentContext;
   final bool hasMultipleVersions;
   final bool canCreateBranch;
+  final bool canCopyLocation;
   final bool canRegenerateSpeech;
   final bool canSetContextStart;
   final bool isContextStart;
@@ -527,6 +540,7 @@ class _MessageMoreSheetState extends State<_MessageMoreSheet> {
                       ),
                     ]),
                     if (widget.canSetContextStart ||
+                        widget.canCopyLocation ||
                         widget.canCreateBranch) ...[
                       const SizedBox(height: 12),
                       _actionGroup([
@@ -541,6 +555,14 @@ class _MessageMoreSheetState extends State<_MessageMoreSheet> {
                                   ? MessageMoreAction.cancelContextStart
                                   : MessageMoreAction.setContextStart,
                             ),
+                          ),
+                        if (widget.canCopyLocation)
+                          _actionItem(
+                            icon: LucideIcons.link,
+                            label: l10n.chatLinkCopy,
+                            onTap: () => Navigator.of(
+                              context,
+                            ).pop(MessageMoreAction.copyLocation),
                           ),
                         if (widget.canCreateBranch)
                           _actionItem(

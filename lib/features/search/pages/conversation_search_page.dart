@@ -3,14 +3,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/providers/assistant_provider.dart';
+import '../widgets/conversation_search_filters.dart';
 import '../../../desktop/conversation_search_dialog.dart';
 import '../../../icons/lucide_adapter.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/ios_tactile.dart';
 import '../../../shared/widgets/ios_text_button.dart';
 import '../../../shared/widgets/plain_text_input.dart';
-import '../../../shared/widgets/sliding_segmented_tabs.dart';
+import '../../../shared/widgets/sliding_segmented_tabs.dart'
+    show handoffDuration;
 import '../controllers/conversation_search_controller.dart';
 import '../widgets/conversation_search_capsule.dart';
 import '../widgets/conversation_search_list.dart';
@@ -110,7 +111,12 @@ class _ConversationSearchPageState extends State<ConversationSearchPage> {
     super.dispose();
   }
 
-  void _open(ConversationSearchTarget target) {
+  Future<void> _open(ConversationSearchTarget target) async {
+    if ((_search.isLocation || _search.archived != false) &&
+        !await confirmSearchRestore(context, _search, target.conversationId)) {
+      return;
+    }
+    if (!mounted) return;
     _search.rememberQuery();
     // The drawer under this page closes as the result opens, so the capsule
     // has nowhere to fly back to.
@@ -129,7 +135,6 @@ class _ConversationSearchPageState extends State<ConversationSearchPage> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
-    final assistants = context.watch<AssistantProvider>();
     final route = ModalRoute.of(context)!.animation!;
     final backdrop = CurvedAnimation(
       parent: route,
@@ -200,34 +205,7 @@ class _ConversationSearchPageState extends State<ConversationSearchPage> {
                         ),
                         child: Column(
                           children: [
-                            if (assistants.assistants.length > 1)
-                              Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  16,
-                                  12,
-                                  16,
-                                  0,
-                                ),
-                                child: ListenableBuilder(
-                                  listenable: _search,
-                                  builder: (context, _) => SlidingSegmentedTabs(
-                                    tabs: [
-                                      SegmentedTab(
-                                        label:
-                                            assistants.currentAssistant?.name ??
-                                            l10n.homePageDefaultAssistant,
-                                      ),
-                                      SegmentedTab(
-                                        label: l10n.conversationSearchScopeAll,
-                                      ),
-                                    ],
-                                    index: _search.scope.index,
-                                    onChanged: (index) => _search.setScope(
-                                      ConversationSearchScope.values[index],
-                                    ),
-                                  ),
-                                ),
-                              ),
+                            ConversationSearchFilters(_search),
                             Expanded(
                               child: ConversationSearchList(
                                 controller: _search,

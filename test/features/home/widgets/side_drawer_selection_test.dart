@@ -293,6 +293,12 @@ void main() {
         expect(SideDrawer.debugSidebarRowsComputeCount, computes);
         expect(service.conversationListRevision, revision);
         expect(find.byType(SidebarSelectionHeader), findsOneWidget);
+        final l10n = AppLocalizations.of(
+          tester.element(find.byType(SideDrawer)),
+        )!;
+        expect(find.byTooltip(l10n.chatMoveToAssistant), findsOneWidget);
+        expect(find.byTooltip(l10n.chatFolderMove), findsOneWidget);
+        expect(find.text(l10n.chatFolderShort), findsOneWidget);
       });
     },
   );

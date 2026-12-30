@@ -2414,6 +2414,7 @@ class DataSync {
     File file,
     WebDavConfig cfg, {
     RestoreMode mode = RestoreMode.overwrite,
+    Future<void> Function()? beforeMerge,
     BackupProgressSink? onProgress,
     BackupCancelToken? cancelToken,
     bool allowUnverifiedForwardCompatible = false,
@@ -2478,6 +2479,7 @@ class DataSync {
         readable,
         cfg,
         mode: mode,
+        beforeMerge: beforeMerge,
         onProgress: onProgress,
         cancelToken: cancelToken,
         allowUnverifiedForwardCompatible: allowUnverified,
@@ -3666,15 +3668,13 @@ class DataSync {
     BusinessRepository repository, {
     BackupScope scope = const BackupScope(),
   }) async {
-    final exported = BusinessSettingsRouter.exportSnapshotWithRowIds(
-      BackupPortability.portable(await repository.readSnapshot()),
+    final exported = BackupSettingsValidator.exportPortable(
+      await repository.readSnapshot(),
+      scope: scope,
     );
-    final settings = BackupContentFilter.select(exported.settings, scope);
-    settings.removeWhere((key, _) => BackupSettingsValidator.shouldIgnore(key));
-    BackupSettingsValidator.retainCloudAsrForExport(settings);
     return (
-      settingsJson: jsonEncode(settings),
-      entityRowIds: BackupContentFilter.select(exported.entityRowIds, scope),
+      settingsJson: jsonEncode(exported.settings),
+      entityRowIds: exported.entityRowIds,
     );
   }
 
@@ -3758,6 +3758,7 @@ class DataSync {
     File file,
     WebDavConfig cfg, {
     RestoreMode mode = RestoreMode.overwrite,
+    Future<void> Function()? beforeMerge,
     BackupProgressSink? onProgress,
     BackupCancelToken? cancelToken,
     bool allowUnverifiedForwardCompatible = false,
@@ -3916,6 +3917,11 @@ class DataSync {
             File(p.join(extractDir.path, _databaseEntryName)),
             scope: scope,
           );
+        }
+        // LAN sync waits here for both staged archives to validate. No live
+        // files, settings or conversations have been changed yet.
+        if (beforeMerge != null) await beforeMerge();
+        if (restoreChats) {
           beginNonCancellableCommit();
           _lastMergeReport = await chatService.mergeDatabaseSnapshot(
             File(p.join(extractDir.path, _databaseEntryName)),
@@ -3986,6 +3992,9 @@ class DataSync {
           preserveExplicitEmptyInstructionList: true,
           assumePreV3EmbeddingMigrationWhenVersionMissing: true,
         );
+        if (mode == RestoreMode.merge && beforeMerge != null) {
+          await beforeMerge();
+        }
         pendingBusinessRestore = mode == RestoreMode.overwrite
             ? () => businessRestore.overwrite(
                 settings,

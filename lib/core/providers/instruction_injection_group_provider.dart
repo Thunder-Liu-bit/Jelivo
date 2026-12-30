@@ -17,7 +17,7 @@ class InstructionInjectionGroupProvider extends ChangeNotifier {
   final Map<String, bool> _collapsed = <String, bool>{};
 
   InstructionInjectionGroupProvider({required this.preferences}) {
-    _load();
+    reloadFromPreferences();
   }
 
   static String keyForGroupName(String groupName) {
@@ -28,8 +28,9 @@ class InstructionInjectionGroupProvider extends ChangeNotifier {
   bool isCollapsed(String groupName) =>
       _collapsed[keyForGroupName(groupName)] ?? false;
 
-  Future<void> _load() async {
+  Future<void> reloadFromPreferences() async {
     await preferences.load();
+    _collapsed.clear();
     final raw = preferences.getString(_collapsedKey);
     if (raw != null && raw.isNotEmpty) {
       try {

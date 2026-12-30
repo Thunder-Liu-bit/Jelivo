@@ -6,6 +6,8 @@ import '../../../core/database/business_preferences.dart';
 import '../../../core/database/business_settings_router.dart';
 import '../../../core/database/message_search_index.dart';
 import '../../../core/models/conversation.dart';
+import '../../../core/models/conversation_location.dart';
+import '../../../core/models/conversation_folder.dart';
 import '../../../core/providers/assistant_provider.dart';
 import '../../../core/services/chat/chat_service.dart';
 import '../utils/searchable_text.dart';
@@ -77,7 +79,11 @@ class ConversationSearchController extends ChangeNotifier {
 
   String get query => _query;
   List<String> get tokens => _tokens;
-  bool get hasQuery => _tokens.isNotEmpty;
+  bool get isLocation => ConversationLocation.matchesScheme(_query);
+  bool get hasQuery => isLocation || _tokens.isNotEmpty;
+  ConversationLocation? get location => ConversationLocation.parse(_query);
+  Future<bool> canOpenLocation(ConversationLocation address) =>
+      _chat.hasLocation(address, allowArchived: true);
   ConversationSearchScope get scope => _scope;
 
   /// Conversations whose title contains every query word.
@@ -102,18 +108,72 @@ class ConversationSearchController extends ChangeNotifier {
   double? get indexProgress => _indexProgress;
   List<String> get recentQueries => _recentQueries;
 
+  String? _assistantId;
+  String? _folderId;
+  bool? _archived = false;
+  String? get assistantId => _scope == ConversationSearchScope.all
+      ? null
+      : _assistantId ?? _assistants.currentAssistantId;
+  String? get folderId => _folderId;
+  bool? get archived => _archived;
+  List<FolderEntry> get folders => [
+    for (final assistant in _assistants.assistants)
+      if (assistantId == null || assistantId == assistant.id)
+        ..._chat.folders.forAssistant(assistant.id),
+  ];
+
+  void selectAssistant(String? id) {
+    _scope = id == null
+        ? ConversationSearchScope.all
+        : ConversationSearchScope.assistant;
+    _assistantId = id;
+    _folderId = null;
+    _refreshFilters();
+  }
+
+  void selectFolder(String? id) {
+    _folderId = id;
+    _refreshFilters();
+  }
+
+  void selectArchive(bool? value) {
+    _archived = value;
+    _refreshFilters();
+  }
+
+  Conversation? archivedTarget(String id) {
+    if (_archived == false && !isLocation) return null;
+    return _chat
+        .getArchivedConversations()
+        .where((c) => c.id == id)
+        .firstOrNull;
+  }
+
+  Future<bool> restore(Conversation c) async =>
+      await _chat.restoreArchivedConversation(c) > 0;
+
   bool _inScope(Conversation conversation, String? assistantId) =>
       _scope == ConversationSearchScope.all ||
-      conversation.assistantId == null ||
+      (conversation.assistantId == null && _assistantId == null) ||
       _assistants.resolveConversationAssistant(conversation.assistantId)?.id ==
           assistantId;
 
   /// Conversations in the current scope, most recently updated first.
   List<Conversation> scopedConversations() {
-    final assistantId = _assistants.currentAssistantId;
+    final owner = assistantId;
+    final candidates = [
+      if (_archived != true) ..._chat.getAllConversations(),
+      if (_archived != false) ..._chat.getArchivedConversations(),
+    ];
+    if (_archived == null) {
+      candidates.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    }
     return [
-      for (final conversation in _chat.getAllConversations())
-        if (_inScope(conversation, assistantId)) conversation,
+      for (final conversation in candidates)
+        if (_inScope(conversation, owner) &&
+            (_folderId == null ||
+                _chat.folders.folderOf(conversation) == _folderId))
+          conversation,
     ];
   }
 
@@ -124,13 +184,29 @@ class ConversationSearchController extends ChangeNotifier {
   }
 
   void setScope(ConversationSearchScope value) {
-    if (value == _scope) return;
+    if (value == _scope && _assistantId == null && _folderId == null) return;
     _scope = value;
+    _assistantId = null;
+    _folderId = null;
+    _refreshFilters();
+  }
+
+  void _refreshFilters() {
+    // Never leave hits from the previous archive or assistant filter tappable.
+    _publish(const [], const [], count: 0, truncated: false);
     _refresh(Duration.zero);
   }
 
   /// Re-runs the current query against data that may have changed.
-  void refresh() => _refresh(Duration.zero);
+  void refresh() {
+    if (_assistantId != null && _assistants.getById(_assistantId!) == null) {
+      _assistantId = null;
+    }
+    if (_folderId != null && !folders.any((f) => f.id == _folderId)) {
+      _folderId = null;
+    }
+    _refresh(Duration.zero);
+  }
 
   void clear() {
     _query = '';
@@ -140,7 +216,9 @@ class ConversationSearchController extends ChangeNotifier {
   void _refresh(Duration delay) {
     final generation = ++_generation;
     _debounceTimer?.cancel();
-    _tokens = searchTokens(_query);
+    // Treat malformed addresses as links too: no fuzzy fallback and no
+    // disclosure of unrelated titles or previous hits on a failed lookup.
+    _tokens = isLocation ? const [] : searchTokens(_query);
     if (_tokens.isEmpty) {
       _topics = const [];
       _publish(const [], const [], count: 0, truncated: false);
@@ -189,18 +267,20 @@ class ConversationSearchController extends ChangeNotifier {
       await _prepareIndex();
       if (generation != _generation) return;
       final conversations = {
-        for (final conversation in _chat.getAllConversations())
+        for (final conversation in scopedConversations())
           conversation.id: conversation,
       };
-      final assistantId = _assistants.currentAssistantId;
       final hits = await _chat.searchMessages(
         tokens: _tokens,
+        archived: _archived,
+        conversationIds: _folderId != null || _assistantId != null
+            ? conversations.keys.toSet()
+            : null,
         assistantIds: _scope == ConversationSearchScope.all
             ? null
             : {
                 for (final conversation in conversations.values)
-                  if (conversation.assistantId != null &&
-                      _inScope(conversation, assistantId))
+                  if (conversation.assistantId != null)
                     conversation.assistantId!,
               },
         limit: hitLimit + 1,
@@ -268,7 +348,7 @@ class ConversationSearchController extends ChangeNotifier {
           .then((finished) {
             _indexing = null;
             _indexProgress = null;
-            if (finished && hasQuery) {
+            if (finished && _tokens.isNotEmpty) {
               refresh();
             } else {
               notifyListeners();
@@ -318,7 +398,7 @@ class ConversationSearchController extends ChangeNotifier {
   /// Remembers the current query once it led somewhere.
   Future<void> rememberQuery() async {
     final query = _query.trim();
-    if (query.isEmpty) return;
+    if (query.isEmpty || isLocation) return;
     _recentQueries = [
       query,
       ..._recentQueries.where((recent) => recent != query),

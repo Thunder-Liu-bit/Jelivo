@@ -6,6 +6,25 @@ void main() {
   tearDown(BackupActivity.debugReset);
 
   group('BackupActivity', () {
+    test(
+      'LAN sync excludes manual and scheduled backup work in both directions',
+      () {
+        BackupActivity.begin();
+        expect(BackupActivity.tryBeginLanSync(), isFalse);
+        BackupActivity.end();
+        BackupActivity.externalActive = true;
+        expect(BackupActivity.tryBeginLanSync(), isFalse);
+        BackupActivity.externalActive = false;
+        expect(BackupActivity.tryBeginLanSync(), isTrue);
+        expect(BackupActivity.isActive, isTrue);
+        expect(BackupActivity.externalActive, isTrue);
+        expect(BackupActivity.tryBeginLanSync(), isFalse);
+        BackupActivity.endLanSync();
+        expect(BackupActivity.externalActive, isFalse);
+        expect(BackupActivity.isActive, isFalse);
+      },
+    );
+
     test('闲置时不阻塞后台工作', () {
       expect(BackupActivity.isActive, isFalse);
     });

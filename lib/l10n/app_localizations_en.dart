@@ -2368,6 +2368,226 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupPageBackupNow => 'Backup Now';
 
   @override
+  String get lanTitle => 'LAN sync';
+
+  @override
+  String get lanAuto => 'Foreground auto-sync';
+
+  @override
+  String get lanAutoHint =>
+      'Pair only your own trusted devices. Keep both apps in the foreground. Encrypted sync includes chats and backup settings, including API keys and custom request headers and bodies. Chat deletions stay local. Codes expire in 2 minutes. Pair again if the host address changes.';
+
+  @override
+  String get lanAutoConnecting => 'Connecting…';
+
+  @override
+  String get lanAutoOnline =>
+      'Connected · watching for chat and settings changes';
+
+  @override
+  String get lanAutoRetry => 'Disconnected. Retrying automatically…';
+
+  @override
+  String get lanAutoPaused => 'Auto-sync paused';
+
+  @override
+  String get lanAutoForget => 'Forget device';
+
+  @override
+  String get lanAutoReset =>
+      'Chat storage changed. Forget this device and pair again to resume.';
+
+  @override
+  String get lanAutoStorage =>
+      'Unable to access secure storage. Pairing changes may not have been saved.';
+
+  @override
+  String get lanAutoNow => 'Sync now';
+
+  @override
+  String get lanAutoOnceError =>
+      'Sync did not finish. Saved chats are safe. Check that sync is active on the other device and try again.';
+
+  @override
+  String get lanAutoWait => 'Waiting for another task to finish…';
+
+  @override
+  String get lanAutoFilesOff =>
+      'Attachments off · chats with files are skipped';
+
+  @override
+  String get lanAutoFilesOn => 'Chat attachments included';
+
+  @override
+  String get lanAutoRecover =>
+      'Deleted here and still available on the paired device';
+
+  @override
+  String get lanAutoRecoverConfirm =>
+      'Restore the latest copy of this chat from the paired device? This will also resume syncing this chat.';
+
+  @override
+  String get lanAutoConflicts =>
+      'These chats could not be merged. Check the history and assistant on both devices.';
+
+  @override
+  String get lanPartial =>
+      'Some messages or summaries stayed local. Other changes were merged.';
+
+  @override
+  String get chatFolderShort => 'Folder';
+
+  @override
+  String get chatMoveToAssistant => 'Move to assistant';
+
+  @override
+  String get chatFolderCreate => 'New folder';
+
+  @override
+  String get chatFolderName => 'Folder name';
+
+  @override
+  String get chatFolderMove => 'Move to folder';
+
+  @override
+  String get chatFolderRemove => 'Remove from folder';
+
+  @override
+  String get chatFolderInvalid =>
+      'Enter a unique name with up to 80 characters.';
+
+  @override
+  String get chatFolderDelete => 'Delete folder';
+
+  @override
+  String get chatFolderDeleteHint =>
+      'Chats will be ungrouped on synced devices. Archived chats will stay archived.';
+
+  @override
+  String get chatFolderFailed => 'Could not update the folder. Try again.';
+
+  @override
+  String get chatFolderOwner =>
+      'Move these chats to the current assistant first.';
+
+  @override
+  String get chatFolderAll => 'All folders';
+
+  @override
+  String get chatSearchActive => 'Unarchived';
+
+  @override
+  String get chatSearchArchived => 'Archived';
+
+  @override
+  String get chatSearchBoth => 'All chats';
+
+  @override
+  String get chatSearchRestore =>
+      'Restore this chat on this device and open it? Sync can resume once both devices have restored it.';
+
+  @override
+  String get lanDelta => 'Incremental chat and settings sync (preview)';
+
+  @override
+  String get lanDeltaHint =>
+      'Enable on both devices and pair only with a trusted device. Codes expire in 2 minutes. Encrypted sync includes chats and backup settings, including API keys and custom request headers and bodies. Chat deletions stay local. Chats with excluded files or unsupported content are skipped.';
+
+  @override
+  String get lanDeltaFiles => 'Include chat attachments on both devices';
+
+  @override
+  String get lanDeltaScan => 'Checking saved changes…';
+
+  @override
+  String get lanDeltaTransfer => 'Syncing changes and missing files…';
+
+  @override
+  String get lanDeltaConfirm => 'Waiting for the other device to confirm…';
+
+  @override
+  String get lanDeltaInterrupted =>
+      'Sync interrupted or unconfirmed. Saved changes are kept. Pair again to check both devices and continue.';
+
+  @override
+  String lanDeltaResult(int sent, int received, int skipped) {
+    return 'Sync finished. Messages sent: $sent · received: $received. Skipped or conflicting chats: $skipped.';
+  }
+
+  @override
+  String get lanHint =>
+      'Use the same trusted network. Both devices merge encrypted backups using their own scopes, which may include keys. Only pair your own devices. Codes expire after 2 minutes.';
+
+  @override
+  String get lanHost => 'Create code';
+
+  @override
+  String get lanJoin => 'Join and sync';
+
+  @override
+  String get lanCode => 'Pairing code';
+
+  @override
+  String get lanPack => 'Preparing encrypted backup…';
+
+  @override
+  String get lanSend => 'Exchanging backups…';
+
+  @override
+  String get lanStayOpen =>
+      'Keep Kelivo in the foreground during the transfer.';
+
+  @override
+  String get lanWaiting =>
+      'Waiting for the other device to prepare its backup…';
+
+  @override
+  String get lanConfirm => 'Confirming receipt on both devices…';
+
+  @override
+  String get lanMerge => 'Merging the backup on this device…';
+
+  @override
+  String get lanAwaitMerge =>
+      'Merged on this device. Waiting for the other device to finish…';
+
+  @override
+  String get lanError =>
+      'Could not pair. Check the network and firewall, then create a new code.';
+
+  @override
+  String get lanTimeout =>
+      'Sync timed out before merging. Check both devices and pair again.';
+
+  @override
+  String get lanDisconnected =>
+      'Transfer interrupted before merging. Check the connection and pair again.';
+
+  @override
+  String get lanInvalidArchive =>
+      'The backup size is invalid or changed during transfer. Prepare a new backup and try again.';
+
+  @override
+  String get lanFileError =>
+      'Could not read or save the backup. Check storage space and file access.';
+
+  @override
+  String get lanExportFailed =>
+      'Could not prepare an encrypted backup on this device. Check your backup settings and try again.';
+
+  @override
+  String get lanReceiptLost =>
+      'Receipt could not be confirmed. This device has not merged. Check the other device before retrying.';
+
+  @override
+  String get lanMergeFailed =>
+      'Could not finish merging on this device. Check the data on both devices before retrying.';
+
+  @override
+  String get lanLocalMerged =>
+      'Merged on this device. The other device has not confirmed completion. Restart Kelivo and check both devices before syncing again.';
+
+  @override
   String get backupPageLocalBackup => 'Local Backup';
 
   @override
@@ -21911,4 +22131,295 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keyGroupKeep => 'Keep together';
+
+  @override
+  String get chatFolderNew => 'New chat here';
+
+  @override
+  String get chatFolderDrafts => 'Folder drafts';
+
+  @override
+  String get chatFolderUnfiled => 'Unfiled';
+
+  @override
+  String get chatFolderUnavailable =>
+      'Folder removed. This chat will be unfiled.';
+
+  @override
+  String get chatForkRange => 'Choose branch history';
+
+  @override
+  String get chatForkAll => 'From the beginning';
+
+  @override
+  String get chatForkSummary => 'From the latest summary';
+
+  @override
+  String get chatForkSummaryHint =>
+      'Include this summary and all versions of the following messages up to the selected message.';
+
+  @override
+  String get chatForkFailed =>
+      'Couldn’t create the branch. Wait for generation to finish and select the message again.';
+
+  @override
+  String get chatLinkCopy => 'Copy location link';
+
+  @override
+  String get chatLinkCopied =>
+      'Link copied. Paste in search on a device that already has this record.';
+
+  @override
+  String get chatLinkMissing =>
+      'Record unavailable here. Check the link or sync this chat first.';
+
+  @override
+  String get chatLinkInvalid => 'Invalid location link';
+
+  @override
+  String get chatLinkCopyError => 'Couldn’t copy this link.';
+
+  @override
+  String get chatLinkOpen => 'Open linked conversation';
+
+  @override
+  String get chatLinkMessage => 'Locate this message version';
+
+  @override
+  String get chatLinkVersion => 'Preview another version';
+
+  @override
+  String get chatLinkSelect => 'Switch on this device';
+
+  @override
+  String get chatLinkEmpty => 'This version has no text preview.';
+
+  @override
+  String get chatLinkScope =>
+      'Exact links ignore search filters and only open records already on this device.';
+
+  @override
+  String get lanReportTitle => 'Sync details';
+
+  @override
+  String lanReportSummary(int changed, int pending) {
+    return '$changed chats updated · $pending need review';
+  }
+
+  @override
+  String lanReportTotals(int sent, int received) {
+    return 'Peer confirmed $sent rows · Saved $received here';
+  }
+
+  @override
+  String get lanReportFolders => 'Folder changes saved here';
+
+  @override
+  String get lanReportUnconfirmed =>
+      'Final confirmation missing. Saved changes remain. Reconnect to check both devices.';
+
+  @override
+  String get lanReportPending => 'Rows sent without a receipt';
+
+  @override
+  String get lanReportRetention =>
+      'Only recent activity from this session is kept. Chat names reflect local changes.';
+
+  @override
+  String get lanReportUnknown => 'Unavailable local chat';
+
+  @override
+  String get lanReportSent => 'Confirmed by peer';
+
+  @override
+  String get lanReportReceived => 'Saved here';
+
+  @override
+  String get lanReportMessages => 'New messages';
+
+  @override
+  String get lanReportVersions => 'New versions';
+
+  @override
+  String get lanReportEdits => 'Updated versions';
+
+  @override
+  String get lanReportRepairs => 'Attachment repairs';
+
+  @override
+  String get lanReportCreated => 'New chat';
+
+  @override
+  String get lanReportRenamed => 'Title updated';
+
+  @override
+  String get lanReportHistory => 'Context history updated';
+
+  @override
+  String get lanReportAssigned => 'Folder assignment updated';
+
+  @override
+  String get lanReportOrder => 'Message order updated';
+
+  @override
+  String get lanReportBytes => 'Attachment traffic';
+
+  @override
+  String get lanReportReview => 'Needs review';
+
+  @override
+  String get lanReportCompare => 'Comparing changes…';
+
+  @override
+  String get lanReportSend => 'Sending changes…';
+
+  @override
+  String get lanReportReceive => 'Receiving changes…';
+
+  @override
+  String get lanReportSave => 'Saving on this device…';
+
+  @override
+  String get lanReportViewVersions => 'View local versions';
+
+  @override
+  String get lanReportViewHistory => 'View local summaries';
+
+  @override
+  String get lanReasonBusy => 'Generation is active. Retry when it finishes.';
+
+  @override
+  String get lanReasonSubtask => 'Subtask chats are excluded.';
+
+  @override
+  String get lanReasonChanged =>
+      'The chat changed during transfer. Check it again next round.';
+
+  @override
+  String get lanReasonArchived =>
+      'Archived here. Restore it locally to resume syncing.';
+
+  @override
+  String get lanReasonPeerPaused =>
+      'The other device paused this chat. Check it there.';
+
+  @override
+  String get lanReasonPeerSkipped =>
+      'The other device skipped this chat without giving a reason. Check its details.';
+
+  @override
+  String get lanReasonDeleted =>
+      'Protected by a local deletion. Recovery requires confirmation.';
+
+  @override
+  String get lanReasonFilesDisabled =>
+      'Both devices must allow attachments. Check the pairing settings.';
+
+  @override
+  String get lanReasonFileUnavailable =>
+      'Attachment unavailable. Check the original file and its size.';
+
+  @override
+  String get lanReasonUnsupported =>
+      'A message format is unsupported. Check both app versions.';
+
+  @override
+  String get lanReasonOversized =>
+      'A single record exceeds the transfer limit.';
+
+  @override
+  String get lanReasonPeerVersion =>
+      'The other device lacks a required feature. Update it and retry.';
+
+  @override
+  String get lanReasonHistoryMismatch =>
+      'Shared history could not be verified. Check both originals.';
+
+  @override
+  String get lanReasonRevisionMismatch =>
+      'A revision belongs to a different chat or group. Check both sources.';
+
+  @override
+  String get lanReasonDeletionProtected =>
+      'Deleted messages were not restored. Other messages sync separately.';
+
+  @override
+  String get lanReasonRevisionHeld =>
+      'A revision could not be safely replaced. Compare it on both devices.';
+
+  @override
+  String get lanReasonContextInvalid =>
+      'Context records could not be validated. Check local summaries.';
+
+  @override
+  String get lanReasonContextHeld =>
+      'Summaries or their sources differ. Each device keeps its history. See message counts separately.';
+
+  @override
+  String get lanReasonAssistantUnavailable =>
+      'The owning assistant could not be verified. Check its configuration.';
+
+  @override
+  String get lanReasonInterrupted =>
+      'The chat was interrupted. Check it again after reconnecting.';
+
+  @override
+  String get lanReasonLocalTitle => 'Each device kept its own title.';
+
+  @override
+  String get lanReasonLocalOwner =>
+      'Each device kept its assistant assignment.';
+
+  @override
+  String get lanReasonLocalSelection =>
+      'This device kept its selected version.';
+
+  @override
+  String get lanSettingsRule =>
+      'The first sync combines model lists and keeps other conflicting values on each device. Later changes sync both ways.';
+
+  @override
+  String lanSettingsTotals(int sent, int received) {
+    return 'Settings · $sent confirmed by peer · $received saved here';
+  }
+
+  @override
+  String lanSettingsHeld(int count) {
+    return 'Kept local values for $count conflicting settings. Other changes can still sync.';
+  }
+
+  @override
+  String get lanSettingsUnsupported =>
+      'The other device cannot sync settings yet. Update it to sync settings too.';
+
+  @override
+  String get lanSettingsDeferred =>
+      'Settings sync is incomplete. Retry after both devices finish saving changes.';
+
+  @override
+  String get lanSettingsChecked => 'Settings checked · no pending changes';
+
+  @override
+  String get lanSettingsUnavailable =>
+      'Could not read settings on one of the devices. Check that both apps have finished starting.';
+
+  @override
+  String get lanSettingsTooLarge =>
+      'This settings update exceeds 64 MiB. Transfer it using an encrypted backup.';
+
+  @override
+  String get lanSettingsInvalid =>
+      'Settings did not pass validation. No settings were replaced in this round. Check both app versions.';
+
+  @override
+  String get lanSettingsWriteFailed =>
+      'One device could not save the settings. Check storage and retry.';
+
+  @override
+  String get lanSettingsRefreshFailed =>
+      'Settings were saved, but one app could not refresh them. Sync again or restart the app.';
+
+  @override
+  String get lanSettingsReceiptFailed =>
+      'Settings were saved, but confirmation is incomplete. Sync again to verify both copies.';
 }

@@ -649,6 +649,7 @@ extension ChatContextOperations on ChatService {
       validateBeforeCommit: validateBeforeCommit,
       checkBeforeCommit: checkBeforeCommit,
     );
+    await _refreshNewFolder(created.id);
     _conversationsCache[created.id] = created;
     _messageCounts[created.id] = created.messageIds.length;
     _messageOrderIds[created.id] = List.of(created.messageIds);

@@ -233,9 +233,108 @@ class ComposerDraftStore extends ChangeNotifier {
   static String entryId(String? assistantId) => assistantId ?? '__default__';
   Conversation? newEntry(String? assistantId) => _entries[entryId(assistantId)];
   bool isNewEntry(String id) => _entries.values.any((entry) => entry.id == id);
-  void registerNewEntry(Conversation conversation) {
-    _entries.removeWhere((_, entry) => entry.id == conversation.id);
-    _entries[entryId(conversation.assistantId)] = conversation.copyWith();
+  // Folder drafts have independent slots. Keep the destination in the local
+  // composer key, out of portable Conversation.extras and the LAN manifest.
+  // An empty destination means the user removed the folder chip.
+  String? folderTarget(String id) {
+    final prefix = 'folder:$id:';
+    for (final entry in _entries.entries) {
+      if (entry.value.id == id && entry.key.startsWith(prefix)) {
+        return entry.key.substring(prefix.length);
+      }
+    }
+    return null;
+  }
+
+  bool isBlankEntry(String id) {
+    final draft = _drafts[id];
+    return draft != null &&
+        !draft.hasContent &&
+        draft.compose.quotes.isEmpty &&
+        !submitting.contains(id) &&
+        !_deleted.contains(id) &&
+        !_loads.containsKey(id) &&
+        !_ids.contains(id) &&
+        !_imports.keys.any((key) => key.startsWith('$id\u0000')) &&
+        !suspended &&
+        externalOwner != id;
+  }
+
+  Iterable<Conversation> folderDrafts(String assistant) sync* {
+    for (final entry in _entries.entries) {
+      final chat = entry.value;
+      if (chat.assistantId == assistant &&
+          entry.key.startsWith('folder:${chat.id}:') &&
+          hasDraft(chat.id)) {
+        yield chat;
+      }
+    }
+  }
+
+  /// Only for the local draft picker. Read a short text prefix without
+  /// hydrating draft attachments or reconciling pending submissions.
+  Future<Map<String, String>> folderDraftPreviews(Iterable<String> ids) async {
+    final previews = <String, String>{};
+    final missing = <String>[];
+    for (final id in ids) {
+      if (folderTarget(id) == null || !hasDraft(id)) continue;
+      final loaded = peek(id);
+      if (loaded == null) {
+        missing.add(id);
+      } else {
+        previews[id] = String.fromCharCodes(loaded.compose.text.runes.take(64));
+      }
+    }
+    if (missing.isNotEmpty) {
+      final rows = await _db
+          .customSelect(
+            r'''SELECT id, substr(json_extract(payload,'$.compose.text'),1,64) AS preview
+            FROM extension_entity_rows WHERE kind=? AND json_valid(payload)
+            AND id IN (SELECT value FROM json_each(?))''',
+            variables: [const Variable(kind), Variable(jsonEncode(missing))],
+          )
+          .get();
+      for (final row in rows) {
+        previews[row.read<String>('id')] =
+            row.readNullable<String>('preview') ?? '';
+      }
+    }
+    return previews.map(
+      (id, text) => MapEntry(id, text.replaceAll(RegExp(r'\s+'), ' ').trim()),
+    );
+  }
+
+  Future<void> clearFolderTarget(String id) => _serialize(() async {
+    final folder = folderTarget(id);
+    if (folder == null ||
+        folder.isEmpty ||
+        _deleted.contains(id) ||
+        submitting.contains(id) ||
+        suspended) {
+      return;
+    }
+    final old = 'folder:$id:$folder';
+    final key = 'folder:$id:';
+    final seed = _entries[old]!;
+    await _writeTransaction(() async {
+      await _deleteRow(entryKind, old);
+      if (hasDraft(id)) {
+        await _put(entryKind, key, seed.toJson(), ownerId: id);
+      }
+    });
+    _entries.remove(old);
+    _entries[key] = seed;
+    notifyListeners();
+  });
+
+  void registerNewEntry(Conversation conversation, {String? folderId}) {
+    final id = conversation.id;
+    final folder = folderId ?? folderTarget(id);
+    final key = folder == null
+        ? entryId(conversation.assistantId)
+        : 'folder:$id:$folder';
+    _entries.removeWhere((_, entry) => entry.id == id);
+    _entries[key] = conversation.copyWith();
     if (!_ids.contains(conversation.id) &&
         !_loads.containsKey(conversation.id)) {
       _drafts.putIfAbsent(
@@ -416,6 +515,12 @@ class ComposerDraftStore extends ChangeNotifier {
                 in _entries.entries
                     .where((entry) => entry.value.id == id && !committed)
                     .toList()) {
+              if (!snapshot.hasContent && entry.key.startsWith('folder:$id:')) {
+                // Repeatedly opening an empty folder must not accumulate
+                // unreachable blank entries in the local database.
+                await _deleteRow(entryKind, entry.key);
+                continue;
+              }
               await _put(
                 entryKind,
                 entry.key,
@@ -503,10 +608,15 @@ class ComposerDraftStore extends ChangeNotifier {
     );
   }
 
-  bool sameOwnedFile(String id, String stored, String source) =>
-      stored == source ||
-      stored ==
-          _ownedPaths['$id\u0000${SandboxPathResolver.resolveForIo(source)}'];
+  // Windows pickers, persisted paths and the sandbox resolver can spell
+  // the same local path using different separators. Share one alias key.
+  String _fileAlias(String id, String path) => '$id\u0000${p.normalize(path)}';
+
+  bool sameOwnedFile(String id, String stored, String source) {
+    if (stored == source) return true;
+    final local = SandboxPathResolver.resolveForIo(source);
+    return local != null && stored == _ownedPaths[_fileAlias(id, local)];
+  }
 
   Future<String> ownFile(String id, String path) async {
     if (path.startsWith('data:') ||
@@ -521,14 +631,14 @@ class ComposerDraftStore extends ChangeNotifier {
     final source = File(local);
     final dir = await directoryFor(id);
     if (p.isWithin(dir.path, source.absolute.path)) return source.path;
-    final sourceKey = '$id\u0000${source.path}';
+    final sourceKey = _fileAlias(id, source.path);
     final stat = await source.stat();
     if (stat.type != FileSystemEntityType.file) {
       return _ownedPaths[sourceKey] ??
           path; // Keep an unavailable attachment visible.
     }
     final key =
-        '$id\u0000${source.path}\u0000${stat.modified.microsecondsSinceEpoch}\u0000${stat.size}';
+        '$sourceKey\u0000${stat.modified.microsecondsSinceEpoch}\u0000${stat.size}';
     try {
       return await _imports.putIfAbsent(key, () async {
         final target = File(
@@ -1038,7 +1148,7 @@ class ComposerDraftStore extends ChangeNotifier {
         final directory = await directoryFor(id);
         String ownedPath(String raw) {
           final fixed = SandboxPathResolver.fix(raw);
-          return p.normalize(_ownedPaths['$id\u0000$fixed'] ?? fixed);
+          return p.normalize(_ownedPaths[_fileAlias(id, fixed)] ?? fixed);
         }
 
         for (final path in candidates.map(ownedPath).toSet()) {
@@ -1053,7 +1163,7 @@ class ComposerDraftStore extends ChangeNotifier {
           // Re-adding the same external file must import it again.
           for (final alias
               in _ownedPaths.keys
-                  .where((k) => _ownedPaths[k] == path)
+                  .where((k) => p.normalize(_ownedPaths[k]!) == path)
                   .toList()) {
             _ownedPaths.remove(alias);
             _imports.removeWhere((key, _) => key.startsWith('$alias\u0000'));
@@ -1101,7 +1211,12 @@ class ComposerDraftStore extends ChangeNotifier {
     Future<bool> Function()? moveConversation,
   }) async {
     final other = newEntry(assistantId);
-    if (isNewEntry(id) && other != null && other.id != id) return false;
+    if (isNewEntry(id) &&
+        folderTarget(id) == null &&
+        other != null &&
+        other.id != id) {
+      return false;
+    }
     final draft = await load(id);
     await flush();
     return _serialize(() async {
@@ -1109,6 +1224,10 @@ class ComposerDraftStore extends ChangeNotifier {
       final oldEntries = _entries.entries
           .where((entry) => entry.value.id == id)
           .toList();
+      // Moving a folder draft must never replace the other assistant's
+      // ordinary new chat. Drop the old folder, keep its independent slot.
+      final folderDraft = folderTarget(id) != null;
+      final destination = folderDraft ? 'folder:$id:' : entryId(assistantId);
       final snapshot = ComposerDraft.fromJson(draft.toJson())
         ..assistantId = assistantId;
       final moved = await _writeTransaction(() async {
@@ -1121,9 +1240,10 @@ class ComposerDraftStore extends ChangeNotifier {
           [entryKind, id],
         );
         for (final old in oldEntries) {
+          if (folderDraft && !snapshot.hasContent) continue;
           await _put(
             entryKind,
-            entryId(assistantId),
+            destination,
             old.value
                 .copyWith(
                   assistantId: assistantId,
@@ -1139,7 +1259,7 @@ class ComposerDraftStore extends ChangeNotifier {
       draft.assistantId = assistantId;
       for (final old in oldEntries) {
         _entries.remove(old.key);
-        _entries[entryId(assistantId)] = old.value.copyWith(
+        _entries[destination] = old.value.copyWith(
           assistantId: assistantId,
           extras: ToolPermissionMode.withoutGrant(old.value.extras),
         );

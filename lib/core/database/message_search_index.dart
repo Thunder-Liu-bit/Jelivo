@@ -264,7 +264,11 @@ final class MessageSearchIndex {
     END) IS NOT TRUE
   ''';
 
-  static String _searchSql({required bool scoped}) =>
+  static String _searchSql({
+    required bool scoped,
+    bool filtered = false,
+    bool? archived = false,
+  }) =>
       '''
     WITH $tokensCte, matched AS (
       SELECT revision_id, MIN(part_id) AS part_id,
@@ -288,7 +292,12 @@ final class MessageSearchIndex {
       AND (CASE WHEN json_valid(c.extras_json) THEN json_type(c.extras_json, '\$.subagent') END) IS NULL
       ${scoped ? 'AND (c.assistant_id IS NULL OR c.assistant_id IN (SELECT value FROM json_each(?)))' : ''}
       AND c.id NOT IN (SELECT value FROM json_each(?))
-      AND $unarchivedSql
+      ${filtered ? 'AND c.id IN (SELECT value FROM json_each(?))' : ''}
+      ${archived == null
+          ? ''
+          : archived
+          ? 'AND NOT ($unarchivedSql)'
+          : 'AND $unarchivedSql'}
       AND $_visibleRevisionSql
     ORDER BY m.timestamp DESC, m.id DESC
     LIMIT ?
@@ -298,13 +307,16 @@ final class MessageSearchIndex {
     String bindings,
     Set<String>? assistantIds,
     Set<String> excludedConversationIds,
-    int limit,
-  ) => [
+    int limit, [
+    Set<String>? conversationIds,
+  ]) => [
     Variable<String>(bindings),
     Variable<int>((jsonDecode(bindings) as List).length),
     if (assistantIds != null)
       Variable<String>(jsonEncode(assistantIds.toList())),
     Variable<String>(jsonEncode(excludedConversationIds.toList())),
+    if (conversationIds != null)
+      Variable<String>(jsonEncode(conversationIds.toList())),
     Variable<int>(limit),
   ];
 
@@ -315,6 +327,8 @@ final class MessageSearchIndex {
   Future<List<MessageSearchHit>> search({
     required List<String> tokens,
     Set<String>? assistantIds,
+    Set<String>? conversationIds,
+    bool? archived = false,
     Set<String> excludedConversationIds = const {},
     int limit = 2000,
   }) async {
@@ -322,12 +336,17 @@ final class MessageSearchIndex {
     if (bindings == null || limit <= 0) return const [];
     final rows = await _db
         .customSelect(
-          _searchSql(scoped: assistantIds != null),
+          _searchSql(
+            scoped: assistantIds != null,
+            filtered: conversationIds != null,
+            archived: archived,
+          ),
           variables: _searchVariables(
             bindings,
             assistantIds,
             excludedConversationIds,
             limit,
+            conversationIds,
           ),
         )
         .get();

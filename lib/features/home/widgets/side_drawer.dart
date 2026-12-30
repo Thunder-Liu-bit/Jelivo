@@ -13,11 +13,15 @@ import 'package:http/http.dart' as http;
 import '../../../icons/lucide_adapter.dart';
 import 'package:provider/provider.dart';
 import '../../../core/services/chat/chat_service.dart';
+import 'conversation_location_actions.dart';
+import '../../backup/lan_report_view.dart';
 import '../../../core/services/api/chat_api_service.dart';
 import '../../../core/services/logging/flutter_logger.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/providers/backup_reminder_provider.dart';
 import '../../../core/models/chat_item.dart';
+import '../../../core/models/conversation_folder.dart';
+import 'conversation_folder_actions.dart';
 import '../../../core/providers/user_provider.dart';
 import '../../translate/pages/translate_page.dart';
 import '../../backup/pages/backup_page.dart';
@@ -78,6 +82,7 @@ class SideDrawer extends StatefulWidget {
     required this.assistantName,
     this.onSelectConversation,
     this.onNewConversation,
+    this.onFolderStart,
     this.onOpenCreation,
     this.creationSelected = false,
     this.closePickerTicker,
@@ -96,6 +101,7 @@ class SideDrawer extends StatefulWidget {
   final FutureOr<void> Function(String id, {bool closeDrawer})?
   onSelectConversation;
   final FutureOr<void> Function({bool closeDrawer})? onNewConversation;
+  final Future<void> Function(FolderStart start)? onFolderStart;
   final VoidCallback? onOpenCreation;
   final bool creationSelected;
   final ValueNotifier<int>? closePickerTicker;
@@ -188,6 +194,13 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
   String? _cachedSidebarRowsAssistantId;
   List<String>? _cachedSidebarRowsAssistantIds;
   List<_SidebarRow>? _cachedSidebarRows;
+
+  Future<void> _fileChats(Set<String> ids) async {
+    final owner = context.read<AssistantProvider>().currentAssistantId;
+    if (await chooseConversationFolder(context, owner, ids) && mounted) {
+      _exitSelectionMode();
+    }
+  }
 
   bool _selectionMode = false;
   final Set<String> _selectedConversationIds = <String>{};
@@ -290,6 +303,13 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
               await _renameChat(context, chat);
             },
           ),
+          if (chatService.getListedConversation(chat.id) != null)
+            DesktopContextMenuItem(
+              icon: LucideIcons.link,
+              label: l10n.chatLinkCopy,
+              onTap: () =>
+                  copyConversationLocation(context, chatService, chat.id),
+            ),
           DesktopContextMenuItem(
             icon: Lucide.Pin,
             label: isPinned ? l10n.sideDrawerMenuUnpin : l10n.sideDrawerMenuPin,
@@ -364,6 +384,11 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
                 }
               }
             },
+          ),
+          DesktopContextMenuItem(
+            icon: LucideIcons.folderInput,
+            label: l10n.chatFolderMove,
+            onTap: () => _fileChats({chat.id}),
           ),
           DesktopContextMenuItem(
             icon: LucideIcons.archive,
@@ -495,6 +520,16 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
                         _renameChat(context, chat);
                       },
                     ),
+                    if (chatService.getListedConversation(chat.id) != null)
+                      row(
+                        icon: LucideIcons.link,
+                        label: l10n.chatLinkCopy,
+                        action: () => copyConversationLocation(
+                          context,
+                          chatService,
+                          chat.id,
+                        ),
+                      ),
                     row(
                       icon: Lucide.Pin,
                       label: isPinned
@@ -582,6 +617,11 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
                           }
                         }
                       },
+                    ),
+                    row(
+                      icon: LucideIcons.folderInput,
+                      label: l10n.chatFolderMove,
+                      action: () => _fileChats({chat.id}),
                     ),
                     row(
                       icon: LucideIcons.archive,
@@ -1216,6 +1256,8 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
     required String? assistantId,
     required AssistantProvider assistants,
   }) {
+    final folders = chatService.folders.forAssistant(assistantId);
+    final filed = {for (final f in folders) f.id: <ChatItem>[]};
     final pinned = <ChatItem>[];
     final rest = <ChatItem>[];
     final resolvedOwnerIds = <String, String?>{};
@@ -1237,7 +1279,10 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
         created: c.updatedAt,
         isPinned: c.isPinned,
       );
-      if (item.isPinned) {
+      final section = filed[chatService.folders.folderOf(c)];
+      if (section != null) {
+        section.add(item);
+      } else if (item.isPinned) {
         pinned.add(item);
       } else {
         rest.add(item);
@@ -1247,6 +1292,29 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
     final groups = _groupByDate(rest);
 
     final rows = <_SidebarRow>[];
+    if (assistantId != null) rows.add(_FolderCreateRow(assistantId));
+    for (final f in folders) {
+      final items = filed[f.id]!
+        ..sort(
+          (a, b) => a.isPinned == b.isPinned
+              ? b.created.compareTo(a.created)
+              : a.isPinned
+              ? -1
+              : 1,
+        );
+      rows.add(_FolderRow(f, items.length));
+      if (chatService.folderFolded(f.id)) continue;
+      for (final (i, item) in items.indexed) {
+        rows.add(
+          _SidebarTileRow(
+            chat: item,
+            indexInSection: i,
+            kind: _SidebarHeaderKind.date,
+            inFolder: true,
+          ),
+        );
+      }
+    }
     if (pinned.isNotEmpty) {
       rows.add(const _SidebarHeaderRow(kind: _SidebarHeaderKind.pinned));
       for (var i = 0; i < pinned.length; i++) {
@@ -1627,6 +1695,7 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
             allSelectedPinned: allSelectedPinned,
             onPin: _pinSelected,
             onMove: _moveSelected,
+            onFolder: () => _fileChats(_selectedConversationIds.toSet()),
             onArchive: () => _archiveChats(_selectedConversationIds.toSet()),
             onDelete: _deleteSelected,
           );
@@ -1668,6 +1737,7 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
                   ),
                 ),
                 Expanded(child: buildList()),
+                if (!assistOnly && !_selectionMode) const LanSidebarReceipt(),
                 if (!widget.desktopTopicsOnly) const UpdateCard(desktop: true),
                 footer,
               ],
@@ -1677,7 +1747,13 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
                 layout: layout,
                 header: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: banner,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      banner,
+                      if (!_selectionMode) const LanSidebarReceipt(),
+                    ],
+                  ),
                 ),
                 blocks: {
                   SidebarBlock.search: Padding(
@@ -3028,6 +3104,19 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
       if (leading != null && index == 0) return leading;
       final rowIndex = index - prefixCount;
       final row = visibleRows[rowIndex];
+      if (row is _FolderCreateRow) {
+        return FolderCreateActions(
+          assistant: row.assistant,
+          onStart: widget.onFolderStart,
+        );
+      }
+      if (row is _FolderRow) {
+        return ConversationFolderHeader(
+          folder: row.folder,
+          count: row.count,
+          onStart: widget.onFolderStart,
+        );
+      }
       if (row is _SidebarHeaderRow) {
         final headerLabel = switch (row.kind) {
           _SidebarHeaderKind.pinned => AppLocalizations.of(
@@ -3106,6 +3195,12 @@ class _SideDrawerState extends State<SideDrawer> with TickerProviderStateMixin {
             );
       }
 
+      if (tile.inFolder) {
+        return Padding(
+          padding: const EdgeInsetsDirectional.only(start: 18),
+          child: chatTile,
+        );
+      }
       final isLastInSection =
           rowIndex + 1 >= visibleRows.length ||
           visibleRows[rowIndex + 1] is _SidebarHeaderRow;
@@ -3179,6 +3274,17 @@ sealed class _SidebarRow {
   const _SidebarRow();
 }
 
+class _FolderCreateRow extends _SidebarRow {
+  const _FolderCreateRow(this.assistant);
+  final String assistant;
+}
+
+class _FolderRow extends _SidebarRow {
+  const _FolderRow(this.folder, this.count);
+  final FolderEntry folder;
+  final int count;
+}
+
 class _SidebarHeaderRow extends _SidebarRow {
   const _SidebarHeaderRow({required this.kind, this.dateBucket})
     : assert(
@@ -3200,7 +3306,9 @@ class _SidebarTileRow extends _SidebarRow {
     required this.indexInSection,
     required this.kind,
     this.dateBucket,
+    this.inFolder = false,
   });
+  final bool inFolder;
   final ChatItem chat;
   final int indexInSection;
   final _SidebarHeaderKind kind;

@@ -9,7 +9,9 @@ import '../icons/lucide_adapter.dart';
 import '../l10n/app_localizations.dart';
 import '../shared/widgets/keyboard_shortcut_hint.dart';
 import '../shared/widgets/plain_text_input.dart';
-import '../shared/widgets/sliding_segmented_tabs.dart';
+import '../shared/widgets/sliding_segmented_tabs.dart'
+    show handoffDuration, handoffCurve;
+import '../features/search/widgets/conversation_search_filters.dart';
 import '../theme/app_semantic_colors.dart';
 
 class _SearchPanelRoute extends RawDialogRoute<ConversationSearchTarget> {
@@ -87,7 +89,12 @@ class _ConversationSearchPanelState extends State<_ConversationSearchPanel> {
     super.dispose();
   }
 
-  void _open(ConversationSearchTarget target) {
+  Future<void> _open(ConversationSearchTarget target) async {
+    if ((_search.isLocation || _search.archived != false) &&
+        !await confirmSearchRestore(context, _search, target.conversationId)) {
+      return;
+    }
+    if (!mounted) return;
     _search.rememberQuery();
     Navigator.of(context).pop(target);
   }
@@ -115,28 +122,6 @@ class _ConversationSearchPanelState extends State<_ConversationSearchPanel> {
     final size = MediaQuery.sizeOf(context);
     // A narrow window gives the field the whole row.
     final narrow = size.width < 600;
-    final scope = !scoped
-        ? null
-        : ListenableBuilder(
-            listenable: _search,
-            builder: (context, _) => SlidingSegmentedTabs(
-              height: 32,
-              compact: true,
-              tabs: [
-                SegmentedTab(
-                  label:
-                      assistants.currentAssistant?.name ??
-                      l10n.homePageDefaultAssistant,
-                ),
-                SegmentedTab(label: l10n.conversationSearchScopeAll),
-              ],
-              index: _search.scope.index,
-              onChanged: (index) {
-                _search.setScope(ConversationSearchScope.values[index]);
-                _focus.requestFocus();
-              },
-            ),
-          );
     final hairline = Divider(
       height: 1,
       thickness: 0,
@@ -221,17 +206,14 @@ class _ConversationSearchPanelState extends State<_ConversationSearchPanel> {
                                 ),
                               ),
                             ),
-                            if (scope != null && !narrow)
-                              SizedBox(width: 200, child: scope),
                             const SizedBox(width: 12),
                           ],
                         ),
                       ),
-                      if (scope != null && narrow)
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-                          child: scope,
-                        ),
+                      ConversationSearchFilters(
+                        _search,
+                        onChanged: () => _focus.requestFocus(),
+                      ),
                       hairline,
                       Flexible(
                         child: ConstrainedBox(

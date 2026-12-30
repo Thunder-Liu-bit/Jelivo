@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
-/// Keeps the mobile screen awake while conversation generation is in flight.
+/// Keeps the mobile screen awake for active transfers and, optionally, chats.
 ///
 /// Reference-counted: [acquire]/[release] track concurrent conversations.
 /// The last release starts a 10s debounce before the platform lock is dropped.
@@ -12,6 +12,8 @@ class ScreenWakelock {
 
   static bool _enabled = false;
   static int _holders = 0;
+  static int _transfers = 0;
+  static bool get _needed => _transfers > 0 || (_enabled && _holders > 0);
   static bool _held = false;
   static Timer? _releaseTimer;
   static const Duration _releaseDelay = Duration(seconds: 10);
@@ -24,11 +26,26 @@ class ScreenWakelock {
 
   static void setEnabled(bool v) {
     _enabled = v;
-    if (!v) {
+    if (!v && _transfers == 0) {
       _applyRelease();
     } else {
       _apply();
     }
+  }
+
+  // Independent of the user's chat generation preference. A chat controller
+  // can release all its holders without interrupting an ongoing transfer.
+  static void acquireTransfer() {
+    _transfers++;
+    _releaseTimer?.cancel();
+    _releaseTimer = null;
+    _apply();
+  }
+
+  static void releaseTransfer() {
+    if (_transfers == 0) return;
+    _transfers--;
+    if (!_needed) _applyRelease();
   }
 
   static void acquire() {
@@ -42,24 +59,24 @@ class ScreenWakelock {
     if (_holders > 0) {
       _holders--;
     }
-    if (_holders == 0) {
+    if (_holders == 0 && _transfers == 0) {
       _scheduleRelease();
     }
   }
 
   static void releaseNow() {
     _holders = 0;
-    _applyRelease();
+    if (_transfers == 0) _applyRelease();
   }
 
   /// Re-apply the platform lock after resume (window flags can be lost).
   static void reassert() {
-    if (!_enabled || _holders <= 0) return;
+    if (!_needed) return;
     _applyPlatformHeld(true);
   }
 
   static void _apply() {
-    if (_enabled && _holders > 0) {
+    if (_needed) {
       _setPlatformHeld(true);
     }
   }
@@ -152,6 +169,7 @@ class ScreenWakelock {
     _releaseTimer = null;
     _enabled = false;
     _holders = 0;
+    _transfers = 0;
     _held = false;
     debugPlatformApply = platformApply;
   }

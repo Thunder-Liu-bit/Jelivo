@@ -8,6 +8,20 @@ final class BackupActivity {
   /// Whether any backup-class task is running right now.
   static bool get isActive => _depth > 0;
 
+  /// LAN sync spans export, transfer and import, outside the normal backup
+  /// progress dialog. Block both scheduled tasks and other interactive work.
+  static bool tryBeginLanSync() {
+    if (isActive || externalActive) return false;
+    externalActive = true;
+    begin();
+    return true;
+  }
+
+  static void endLanSync() {
+    externalActive = false;
+    end();
+  }
+
   static void begin() => _depth += 1;
 
   static void end() {

@@ -118,6 +118,7 @@ class SidebarSelectionActionBar extends StatelessWidget {
     required this.allSelectedPinned,
     required this.onPin,
     required this.onMove,
+    this.onFolder,
     required this.onArchive,
     required this.onDelete,
   });
@@ -126,6 +127,7 @@ class SidebarSelectionActionBar extends StatelessWidget {
   final bool allSelectedPinned;
   final VoidCallback onPin;
   final VoidCallback onMove;
+  final VoidCallback? onFolder;
   final VoidCallback onArchive;
   final VoidCallback onDelete;
 
@@ -167,6 +169,9 @@ class SidebarSelectionActionBar extends StatelessWidget {
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final compact = constraints.maxWidth < 380;
+                  final gap = SizedBox(
+                    width: compact && onFolder != null ? 6 : 10,
+                  );
                   return Row(
                     children: [
                       Expanded(
@@ -180,17 +185,37 @@ class SidebarSelectionActionBar extends StatelessWidget {
                           dense: compact,
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      gap,
                       Expanded(
-                        child: _SidebarSelectionActionButton(
-                          icon: Lucide.Shuffle,
-                          label: l10n.sideDrawerSelectionMove,
-                          color: cs.primary,
-                          onTap: enabled ? onMove : null,
-                          dense: compact,
+                        child: Tooltip(
+                          message: l10n.chatMoveToAssistant,
+                          child: _SidebarSelectionActionButton(
+                            icon: Lucide.Shuffle,
+                            label: onFolder == null
+                                ? l10n.sideDrawerSelectionMove
+                                : l10n.settingsPageAssistant,
+                            color: cs.primary,
+                            onTap: enabled ? onMove : null,
+                            dense: compact,
+                          ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      gap,
+                      if (onFolder != null) ...[
+                        Expanded(
+                          child: Tooltip(
+                            message: l10n.chatFolderMove,
+                            child: _SidebarSelectionActionButton(
+                              icon: LucideIcons.folderInput,
+                              label: l10n.chatFolderShort,
+                              color: cs.primary,
+                              onTap: enabled ? onFolder : null,
+                              dense: compact,
+                            ),
+                          ),
+                        ),
+                        gap,
+                      ],
                       Expanded(
                         child: _SidebarSelectionActionButton(
                           icon: LucideIcons.archive,
@@ -200,7 +225,7 @@ class SidebarSelectionActionBar extends StatelessWidget {
                           dense: compact,
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      gap,
                       Expanded(
                         child: _SidebarSelectionActionButton(
                           icon: Lucide.Trash2,

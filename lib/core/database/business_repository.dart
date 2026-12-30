@@ -9,6 +9,10 @@ import 'app_database.dart';
 import 'business_data.dart';
 import 'media_repository.dart';
 
+final class _SyncWriteChanged implements Exception {
+  const _SyncWriteChanged();
+}
+
 final class BusinessRepository {
   BusinessRepository(this._database);
 
@@ -123,6 +127,49 @@ final class BusinessRepository {
       await setPreference(entry.key, entry.value);
     }
   });
+
+  /// Reject a stale plan inside the same transaction that changes the rows.
+  /// Other domains (including chat activity) do not invalidate a settings plan.
+  Future<bool> writeSyncChanges({
+    required BusinessSnapshot before,
+    required BusinessSnapshot after,
+    required Set<BusinessEntityKind> kinds,
+    required Set<String> keys,
+    required Future<bool> Function() stillCurrent,
+  }) => _database
+      .transaction(() async {
+        if (!await stillCurrent()) return false;
+        for (final kind in kinds) {
+          final expected = before.entities[kind]!;
+          final actual = await _readEntities(kind);
+          if (expected.length != actual.length) return false;
+          for (var i = 0; i < actual.length; i++) {
+            if (!_sameEntity(expected[i], actual[i])) return false;
+          }
+        }
+        for (final key in keys) {
+          final previous = before.preferences[key];
+          if (jsonEncode(previous) != jsonEncode(await getPreference(key))) {
+            return false;
+          }
+        }
+        await writeBatch(
+          entities: {for (final kind in kinds) kind: after.entities[kind]!},
+          preferences: {
+            for (final key in keys)
+              if (after.preferences.containsKey(key))
+                key: after.preferences[key]!,
+          },
+        );
+        for (final key in keys) {
+          if (!after.preferences.containsKey(key)) await removePreference(key);
+        }
+        // A local edit might already be queued behind the incoming batch.
+        // Roll back instead of letting a stale full-provider save erase it.
+        if (!await stillCurrent()) throw const _SyncWriteChanged();
+        return true;
+      })
+      .onError<_SyncWriteChanged>((_, _) => false);
 
   Future<void> upsertEntity(
     BusinessEntityKind kind,

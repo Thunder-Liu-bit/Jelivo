@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/foundation.dart' show compute, listEquals;
 
 import 'business_data.dart';
 import 'business_repository.dart';
@@ -27,6 +27,90 @@ final class BusinessPreferences {
   static const _providersOrderKey = 'providers_order_v1';
 
   final BusinessRepository _repository;
+  final _localWrites = StreamController<Set<String>>.broadcast();
+  final _editVersions = <String, int>{};
+
+  // A provider can queue an edit based on the old UI while the incoming
+  // write is awaiting SQLite. Detect that intent even before its own turn
+  // in the serialized queue. The next round merges the newly saved value.
+  void _willEdit(String key) {
+    if (key == _providersOrderKey) key = BusinessEntityKind.provider.sourceKey;
+    _editVersions[key] = (_editVersions[key] ?? 0) + 1;
+  }
+
+  /// Only locally initiated, durable writes wake the paired session. Remote
+  /// writes update the same cache without producing a feedback loop.
+  Stream<Set<String>> get localWrites => _localWrites.stream;
+  bool sharesDatabaseIdentity(Object db) =>
+      _repository.sharesDatabaseIdentity(db);
+
+  Future<BusinessSnapshot> snapshotForSync() async {
+    await load();
+    await flushPendingWrites();
+    return _repository.readSnapshot();
+  }
+
+  Future<bool> applySync({
+    required BusinessSnapshot before,
+    required BusinessSnapshot after,
+    required Set<String> changed,
+    required Future<bool> Function() stillCurrent,
+    Future<void> Function(Future<void> Function() write)? transaction,
+  }) => runExclusiveMutation(
+    () => _serialize(() async {
+      final kinds = <BusinessEntityKind>{};
+      final keys = <String>{};
+      for (final key in changed) {
+        final kind = _entityKindForKey(key);
+        if (kind != null) {
+          kinds.add(kind);
+        } else {
+          _validatePreferenceKey(key);
+          keys.add(key);
+        }
+      }
+      final versions = {for (final key in changed) key: _editVersions[key]};
+      bool unchanged() => versions.entries.every(
+        (entry) => _editVersions[entry.key] == entry.value,
+      );
+      // Prepare all fallible decoding before the durable commit. Publish
+      // synchronously afterward so readers never observe a partial cache.
+      final projection = kinds.isEmpty
+          ? null
+          : await _prepareRuntime(after, kinds);
+      // Take the SQLite transaction only after this mutation reaches the
+      // front of both queues. The live session's transaction also suppresses
+      // its own temporary extension triggers.
+      var ok = false;
+      Future<void> save() async {
+        ok = await _repository.writeSyncChanges(
+          before: before,
+          after: after,
+          kinds: kinds,
+          keys: keys,
+          stillCurrent: () async =>
+              unchanged() && await stillCurrent() && unchanged(),
+        );
+      }
+
+      if (transaction == null) {
+        await save();
+      } else {
+        await transaction(save);
+      }
+      if (!ok) return false;
+      if (projection != null) _publishRuntime(projection, kinds);
+      for (final key in keys) {
+        final value = after.preferences[key];
+        if (value == null) {
+          _values.remove(key);
+        } else {
+          _values[key] = _copyForStorage(value);
+        }
+      }
+      return true;
+    }),
+  );
   Map<String, Object> _values = <String, Object>{};
   final _EntityIdentities _syntheticIdentities = {};
   Future<void>? _loadFuture;
@@ -94,6 +178,7 @@ final class BusinessPreferences {
     await _mutationTail;
     _closed = true;
     await _writeTail;
+    unawaited(_localWrites.close());
   });
 
   /// Shared by assistant-related stores and assistant duplication. Lock the
@@ -147,8 +232,10 @@ final class BusinessPreferences {
       _setValue(key, List<String>.unmodifiable(value));
 
   Future<bool> remove(String key) async {
+    _willEdit(key);
     await load();
     return _serialize(() async {
+      final existed = _values.containsKey(key);
       final kind = _entityKindForKey(key);
       if (kind != null) {
         final next = Map<String, Object>.from(_values)..remove(key);
@@ -160,6 +247,7 @@ final class BusinessPreferences {
         await _repository.removePreference(key);
         _values.remove(key);
       }
+      if (existed && _localWrites.hasListener) _localWrites.add({key});
       return true;
     });
   }
@@ -171,11 +259,23 @@ final class BusinessPreferences {
     final updates = values.map(
       (key, value) => MapEntry(key, _copyForStorage(value)),
     );
+    for (final key in updates.keys) {
+      _willEdit(key);
+    }
     await load();
     return _serialize(() async {
+      final dirty = <String>{};
       final kinds = <BusinessEntityKind>{};
       final preferenceUpdates = <String, Object>{};
       for (final entry in updates.entries) {
+        if (_localWrites.hasListener) {
+          final old = _values[entry.key];
+          final value = entry.value;
+          final equal = old is List && value is List
+              ? listEquals(old, value)
+              : old == value;
+          if (!equal) dirty.add(entry.key);
+        }
         final kind = _entityKindForKey(entry.key);
         if (kind == null) {
           _validatePreferenceKey(entry.key);
@@ -193,6 +293,9 @@ final class BusinessPreferences {
       );
       if (routed != null) await _applyRuntimeSnapshot(routed, only: kinds);
       _values.addAll(preferenceUpdates);
+      if (dirty.isNotEmpty) {
+        _localWrites.add(Set.unmodifiable(dirty));
+      }
       return true;
     });
   }
@@ -260,15 +363,38 @@ final class BusinessPreferences {
     Set<BusinessEntityKind>? only,
   }) async {
     final kinds = only ?? BusinessEntityKind.values.toSet();
-    final request = (snapshot, kinds);
+    _publishRuntime(await _prepareRuntime(snapshot, kinds), only);
+  }
+
+  Future<(Map<String, Object>, _EntityIdentities)> _prepareRuntime(
+    BusinessSnapshot snapshot,
+    Set<BusinessEntityKind> kinds,
+  ) async {
+    final relevant = kinds.length == BusinessEntityKind.values.length
+        ? snapshot
+        : BusinessSnapshot(
+            entities: {
+              for (final kind in kinds) kind: snapshot.entities[kind]!,
+            },
+            preferences: const {},
+          );
+    final request = (relevant, kinds);
     final large = needsBusinessJsonWorker(
-      snapshot.entities[BusinessEntityKind.assistant]!.map(
-        (row) => row.payload.length,
+      relevant.entities.values.expand(
+        (rows) => rows.map((row) => row.payload.length),
       ),
     );
-    final (values, identities) = large
+    return large
         ? await compute(_projectRuntime, request)
         : _projectRuntime(request);
+  }
+
+  void _publishRuntime(
+    (Map<String, Object>, _EntityIdentities) projection,
+    Set<BusinessEntityKind>? only,
+  ) {
+    final (values, identities) = projection;
+    final kinds = only ?? BusinessEntityKind.values.toSet();
     if (only == null) {
       _values = values;
     } else {

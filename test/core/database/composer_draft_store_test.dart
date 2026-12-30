@@ -4,6 +4,7 @@ import 'package:Kelivo/core/models/image_upload_quality.dart';
 import 'package:Kelivo/features/intelligent_ui/models/ui_context_attachment.dart';
 import 'dart:async';
 import 'dart:io';
+import 'package:path/path.dart' as p;
 import 'package:drift/drift.dart' show ApplyInterceptor;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -614,7 +615,7 @@ void main() {
     () async {
       final victim = await File('${root.path}/keep.txt').writeAsString('keep');
       final dir = await store.directoryFor('../');
-      expect(dir.path.startsWith('${root.path}/files/'), isTrue);
+      expect(p.isWithin(p.join(root.path, 'files'), dir.path), isTrue);
       await store.removePrivateDirectory('../');
       expect(await victim.readAsString(), 'keep');
     },

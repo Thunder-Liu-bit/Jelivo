@@ -22,13 +22,16 @@ import 'dart:async';
 import '../../../desktop/chat_history_dialog.dart';
 import 'package:flutter/foundation.dart' show listEquals, defaultTargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart' show LucideIcons;
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../core/models/chat_input_data.dart';
 import '../../../core/models/chat_message.dart';
+import '../widgets/conversation_location_actions.dart';
 import '../../../core/models/message_part.dart';
 import '../../../core/models/conversation.dart';
+import '../../../core/models/conversation_folder.dart';
 import '../../../core/models/reasoning_request.dart';
 import '../../../core/models/workspace_binding.dart';
 import '../../../core/providers/workspace_provider.dart';
@@ -1443,8 +1446,68 @@ class HomePageController extends ChangeNotifier {
         messageId,
         surfaceKey: surfaceKey,
         spotlight: true,
+        selectMissingRevision: (current) =>
+            _previewSearchRevision(conversationId, messageId, current),
       );
     }
+  }
+
+  Future<bool> _previewSearchRevision(
+    String conversationId,
+    String revision,
+    bool Function() current,
+  ) async {
+    bool available() =>
+        current() &&
+        _context.mounted &&
+        _chatService.getListedConversation(conversationId) != null;
+    Future<ChatMessage?> load() async {
+      if (!available()) return null;
+      final source = (await _chatService.loadMessagesByIds([
+        revision,
+      ])).firstOrNull;
+      return source != null &&
+              source.conversationId == conversationId &&
+              source.id == revision &&
+              !source.isStreaming &&
+              available()
+          ? source
+          : null;
+    }
+
+    try {
+      final preview = await load();
+      if (preview != null && available() && _context.mounted) {
+        if (!await confirmLocationRevision(_context, preview.content)) {
+          return false;
+        }
+        // Another sync can renumber versions while the preview is open.
+        // Resolve the ID again, and retain normal context invalidation prompts.
+        final source = await load();
+        if (source != null &&
+            source.content == preview.content &&
+            source.groupId == preview.groupId &&
+            available()) {
+          final group = source.groupId ?? source.id;
+          await setSelectedVersion(
+            group,
+            source.version,
+            stillCurrent: available,
+            expectedRevision: source.id,
+          );
+          return available() && versionSelections[group] == source.version;
+        }
+      }
+    } catch (_) {
+      // Do not expose storage errors or navigate to a look-alike title.
+    }
+    if (_context.mounted && current()) {
+      showAppSnackBar(
+        _context,
+        message: AppLocalizations.of(_context)!.chatLinkMissing,
+      );
+    }
+    return false;
   }
 
   Future<bool> _switchForSourceJump(String conversationId) async {
@@ -2244,6 +2307,7 @@ class HomePageController extends ChangeNotifier {
   }
 
   Future<Conversation?> createNewConversationAnimated({
+    FolderStart? folder,
     bool preserveDraft = false,
   }) async {
     // Cancel any in-flight conversation switch fetch.
@@ -2268,7 +2332,21 @@ class HomePageController extends ChangeNotifier {
     final conversation = await _createNewConversation(
       preserveDraft: preserveDraft,
       assistantId: assistantId,
+      folder: folder,
     );
+    if (conversation == null &&
+        folder != null &&
+        _context.mounted &&
+        serial == _switchSerial) {
+      if (!isDesktopPlatform) await _forwardConvoFade();
+      if (_context.mounted) {
+        showAppSnackBar(
+          _context,
+          message: AppLocalizations.of(_context)!.chatFolderFailed,
+          type: NotificationType.warning,
+        );
+      }
+    }
     if (conversation == null ||
         !_context.mounted ||
         serial != _switchSerial ||
@@ -2293,6 +2371,7 @@ class HomePageController extends ChangeNotifier {
   }
 
   Future<Conversation?> _createNewConversation({
+    FolderStart? folder,
     bool preserveDraft = false,
     bool fresh = false,
     String? assistantId,
@@ -2305,6 +2384,7 @@ class HomePageController extends ChangeNotifier {
     final conversation = await _viewModel.createNewConversation(
       assistantId: assistantId,
       fresh: fresh,
+      folder: folder,
     );
     if (conversation == null || currentConversation?.id != conversation.id) {
       return conversation;
@@ -2629,20 +2709,95 @@ class HomePageController extends ChangeNotifier {
     }
   }
 
-  Future<void> forkConversation(ChatMessage message) async {
-    if (currentConversation == null) return;
-    if (!isDesktopPlatform) {
-      await _convoFadeController.reverse();
-    }
+  bool _choosingFork = false;
 
-    await _viewModel.forkConversation(message);
-    notifyListeners();
+  Future<void> forkConversation(ChatMessage message) async {
+    final source = currentConversation;
+    if (_choosingFork ||
+        source == null ||
+        message.conversationId != source.id) {
+      return;
+    }
+    final serial = _switchSerial;
+    bool current() =>
+        _context.mounted &&
+        serial == _switchSerial &&
+        currentConversation?.id == source.id;
+    _choosingFork = true;
+    var faded = false;
     try {
+      final option = await _chatService.summaryForkOption(
+        source.id,
+        message.id,
+      );
+      if (!current() || !_context.mounted) return;
+      final l = AppLocalizations.of(_context)!;
+      String? stamp;
+      if (option != null) {
+        final compact = await showDialog<bool>(
+          context: _context,
+          builder: (ctx) => SimpleDialog(
+            title: Text(l.chatForkRange),
+            children: [
+              ListTile(
+                leading: const Icon(LucideIcons.history),
+                title: Text(l.chatForkAll),
+                onTap: () => Navigator.pop(ctx, false),
+              ),
+              ListTile(
+                leading: const Icon(LucideIcons.gitBranch),
+                title: Text(l.chatForkSummary),
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.chatForkSummaryHint),
+                    const SizedBox(height: 8),
+                    Text(
+                      option.summary,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(ctx).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+                onTap: () => Navigator.pop(ctx, true),
+              ),
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(l.homePageCancel, textAlign: TextAlign.end),
+              ),
+            ],
+          ),
+        );
+        if (compact == null || !current()) return;
+        if (compact) stamp = option.stamp;
+      }
+      if (!isDesktopPlatform) {
+        faded = true;
+        await _convoFadeController.reverse().orCancel;
+      }
+      if (!current()) return;
+      await _viewModel.forkConversation(message, summaryStamp: stamp);
+      if (!_context.mounted || serial != _switchSerial) return;
+      notifyListeners();
       await WidgetsBinding.instance.endOfFrame;
-    } catch (_) {}
-    _scrollToBottom(animate: false);
-    if (!isDesktopPlatform) {
-      await _convoFadeController.forward();
+      if (_context.mounted && serial == _switchSerial) {
+        _scrollToBottom(animate: false);
+      }
+    } catch (error) {
+      if (current() && _context.mounted) {
+        final l = AppLocalizations.of(_context)!;
+        showAppSnackBar(
+          _context,
+          message: error is StateError ? l.contextChanged : l.chatForkFailed,
+          type: NotificationType.warning,
+        );
+      }
+    } finally {
+      _choosingFork = false;
+      if (faded && _context.mounted && serial == _switchSerial) {
+        await _forwardConvoFade();
+      }
     }
   }
 
@@ -3445,6 +3600,7 @@ class HomePageController extends ChangeNotifier {
     String groupId,
     int version, {
     bool Function()? stillCurrent,
+    String? expectedRevision,
   }) async {
     final conversationId = currentConversation?.id;
     if (conversationId == null) return;
@@ -3459,6 +3615,19 @@ class HomePageController extends ChangeNotifier {
         currentConversation?.id != conversationId ||
         stillCurrent?.call() == false) {
       return;
+    }
+    if (expectedRevision != null) {
+      final versions = await _chatService.loadVersionHeadersForRevisions(
+        conversationId,
+        {expectedRevision},
+      );
+      final match = versions.where((m) => m.version == version).singleOrNull;
+      if (currentConversation?.id != conversationId ||
+          stillCurrent?.call() == false ||
+          match?.id != expectedRevision ||
+          (match?.groupId ?? match?.id) != groupId) {
+        throw StateError('context_changed');
+      }
     }
     await _chatController.setSelectedVersion(
       groupId,
@@ -4210,7 +4379,8 @@ class HomePageController extends ChangeNotifier {
         if (!current()) return false;
       }
       if (needsWindow) {
-        if (!await _viewModel.loadUntilMessageVisible(targetId)) {
+        if (!await _viewModel.loadUntilMessageVisible(targetId) ||
+            _chatController.indexOfCollapsedMessageId(targetId) < 0) {
           if (!current() || selectMissingRevision == null) return false;
           final selected = await selectMissingRevision(current);
           if (!selected || !current()) return false;

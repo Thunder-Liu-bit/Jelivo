@@ -23,6 +23,7 @@ Future<void> _openMoreSheet(
   WidgetTester tester, {
   required bool hasMultipleVersions,
   bool canCreateBranch = true,
+  bool canCopyLocation = false,
   bool canSetContextStart = false,
   bool isContextStart = false,
   double textScale = 1,
@@ -58,6 +59,7 @@ Future<void> _openMoreSheet(
                     _message(),
                     hasMultipleVersions: hasMultipleVersions,
                     canCreateBranch: canCreateBranch,
+                    canCopyLocation: canCopyLocation,
                     canSetContextStart: canSetContextStart,
                     isContextStart: isContextStart,
                     favorite: favorite,
@@ -84,6 +86,23 @@ void main() {
     TargetPlatform.windows,
     TargetPlatform.linux,
   });
+  testWidgets('copy location is available on touch and desktop menus', (
+    tester,
+  ) async {
+    MessageMoreAction? picked;
+    await _openMoreSheet(
+      tester,
+      hasMultipleVersions: true,
+      canCopyLocation: true,
+      onSelected: (a) => picked = a,
+    );
+    final l = AppLocalizations.of(tester.element(find.text('open')))!;
+    await tester.ensureVisible(find.text(l.chatLinkCopy));
+    await tester.tap(find.text(l.chatLinkCopy));
+    await tester.pumpAndSettle();
+    expect(picked, MessageMoreAction.copyLocation);
+  }, variant: platforms);
+
   testWidgets(
     'compact message menu keeps every action with accessible click targets',
     (tester) async {

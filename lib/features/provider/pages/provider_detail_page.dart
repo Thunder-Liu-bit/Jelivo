@@ -192,8 +192,17 @@ class _ProviderDetailPageState extends State<ProviderDetailPage> {
   }
 
   void _syncProviderSettings() {
-    final next = _settings.providerConfigs[widget.keyName];
-    if (next == null || identical(_cfg, next)) return;
+    final saved = _settings.providerConfigs[widget.keyName];
+    if (saved == null && !SettingsProvider.isBuiltInProvider(widget.keyName)) {
+      return;
+    }
+    final next =
+        saved ??
+        _settings.getProviderConfig(
+          widget.keyName,
+          defaultName: widget.displayName,
+        );
+    if (identical(_cfg, next)) return;
     final previous = _cfg;
     _cfg = next;
     if (previous.enabled != next.enabled ||
@@ -218,23 +227,58 @@ class _ProviderDetailPageState extends State<ProviderDetailPage> {
         )) {
       _markStale();
     }
-    if (previous.name == next.name &&
-        previous.apiKey == next.apiKey &&
-        previous.enabled == next.enabled &&
-        previous.baseUrl == next.baseUrl &&
-        previous.providerType == next.providerType &&
-        previous.multiKeyEnabled == next.multiKeyEnabled) {
-      return;
+    // _save writes the whole form. Refresh every untouched control, even
+    // when only a path or a protocol flag changed on another device.
+    void syncText(TextEditingController controller, String old, String value) {
+      if (old == value || controller.value.composing.isValid) return;
+      if (controller.text.trim() == old.trim()) controller.text = value;
     }
-    if (_nameCtrl.text == previous.name) _nameCtrl.text = next.name;
-    if (_keyCtrl.text == previous.apiKey) _keyCtrl.text = next.apiKey;
+
+    syncText(_nameCtrl, previous.name, next.name);
+    syncText(_keyCtrl, previous.apiKey, next.apiKey);
+    syncText(
+      _pathCtrl,
+      previous.chatPath ?? '/chat/completions',
+      next.chatPath ?? '/chat/completions',
+    );
+    syncText(_locationCtrl, previous.location ?? '', next.location ?? '');
+    syncText(_projectCtrl, previous.projectId ?? '', next.projectId ?? '');
+    syncText(
+      _saJsonCtrl,
+      previous.serviceAccountJson ?? '',
+      next.serviceAccountJson ?? '',
+    );
+    if (_useResp == (previous.useResponseApi ?? false)) {
+      _useResp = next.useResponseApi ?? false;
+    }
+    if (_promptCacheKeyEnabled == previous.promptCacheKeyEnabled) {
+      _promptCacheKeyEnabled = next.promptCacheKeyEnabled;
+    }
+    if (_vertexAI == (previous.vertexAI ?? false)) {
+      _vertexAI = next.vertexAI ?? false;
+    }
+    if (_aihubmixAppCodeEnabled == (previous.aihubmixAppCodeEnabled ?? false)) {
+      _aihubmixAppCodeEnabled = next.aihubmixAppCodeEnabled ?? false;
+    }
+    if (_claudePromptCachingEnabled ==
+        (previous.claudePromptCachingEnabled ?? false)) {
+      _claudePromptCachingEnabled = next.claudePromptCachingEnabled ?? false;
+    }
+    if (_claudePromptCachingTtl ==
+        ProviderConfig.resolveClaudePromptCachingTtl(
+          previous.claudePromptCachingTtl,
+        )) {
+      _claudePromptCachingTtl = ProviderConfig.resolveClaudePromptCachingTtl(
+        next.claudePromptCachingTtl,
+      );
+    }
     if (_enabled == previous.enabled) _enabled = next.enabled;
     if (_multiKeyEnabled == (previous.multiKeyEnabled ?? false)) {
       _multiKeyEnabled = next.multiKeyEnabled ?? false;
     }
     if (_kind == previous.kind) _kind = next.kind;
     _baseEditor.sync(next);
-    if (mounted) setState(() {});
+    // build() watches SettingsProvider and will repaint with these values.
   }
 
   @override

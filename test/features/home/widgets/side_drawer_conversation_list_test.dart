@@ -12,6 +12,8 @@ import 'package:Kelivo/core/providers/backup_reminder_provider.dart';
 import 'package:Kelivo/core/providers/tag_provider.dart';
 import 'package:Kelivo/core/services/chat/chat_service.dart';
 import 'package:Kelivo/core/models/conversation.dart';
+import 'package:Kelivo/core/models/composer_draft.dart';
+import 'package:Kelivo/core/models/conversation_folder.dart';
 import 'package:Kelivo/core/models/sidebar_layout.dart';
 import 'package:Kelivo/features/home/widgets/side_drawer.dart';
 import 'package:Kelivo/features/home/widgets/mobile_sidebar_entries.dart';
@@ -32,6 +34,7 @@ import 'package:Kelivo/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -205,6 +208,7 @@ void main() {
     FutureOr<void> Function(String id, {bool closeDrawer})?
     onSelectConversation,
     Future<void> Function(String, String, String?)? onOpenSearchResult,
+    Future<void> Function(FolderStart)? onFolderStart,
   }) async {
     tester.view.physicalSize = mobileDrawer == null
         ? const Size(1200, 900)
@@ -262,6 +266,7 @@ void main() {
                   showBottomBar: false,
                   onSelectConversation: onSelectConversation,
                   onOpenSearchResult: onOpenSearchResult,
+                  onFolderStart: onFolderStart,
                 ),
               ),
       );
@@ -336,6 +341,175 @@ void main() {
     }
     await tester.pump(const Duration(milliseconds: 400));
   }
+
+  testWidgets('a folder offers its own draft or an independent new chat', (
+    tester,
+  ) async {
+    final service = createService();
+    late AssistantProvider assistants;
+    late String owner, work, draft;
+    await tester.runAsync(() async {
+      await service.init();
+      assistants = AssistantProvider(
+        preferences: createBusinessTestPreferences(),
+      );
+      await assistants.loaded;
+      owner = await assistants.addAssistant(name: 'First');
+      await assistants.setCurrentAssistant(owner);
+      work = await service.editFolder(owner, 'Work');
+      final other = await service.editFolder(owner, 'Travel');
+      for (final folder in [work, other]) {
+        final c = (await service.startFolderChat(
+          FolderStart.create(owner, folder),
+        ))!;
+        service.composerDrafts!.setInput(
+          c.id,
+          ComposerDraftInput(
+            text: folder == work ? 'research notes' : 'private trip',
+          ),
+        );
+        if (folder == work) draft = c.id;
+      }
+      await service.composerDrafts!.flush();
+    });
+    addTearDown(assistants.dispose);
+    final choices = <FolderStart>[];
+    await pumpDrawer(
+      tester,
+      service,
+      assistantProvider: assistants,
+      onFolderStart: (choice) async {
+        choices.add(choice);
+      },
+    );
+    final l = AppLocalizations.of(tester.element(find.byType(SideDrawer)))!;
+    Future<void> menu() async {
+      await tester.longPress(find.text('Work'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.chatFolderNew));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byType(SimpleDialog),
+          matching: find.text('Travel'),
+        ),
+        findsNothing,
+      );
+    }
+
+    await menu();
+    expect(find.text('research notes'), findsOneWidget);
+    expect(find.text('private trip'), findsNothing);
+    await tester.tap(find.textContaining(l.composerDraftLabel).last);
+    await tester.pumpAndSettle();
+    expect(choices.single.draftId, draft);
+    await menu();
+    await tester.tap(find.text(l.chatFolderNew));
+    await tester.pumpAndSettle();
+    expect(choices.last.folderId, work);
+    expect(choices.last.assistantId, owner);
+    expect(choices.last.draftId, isNull);
+  });
+
+  testWidgets(
+    'the folder dialog shows the full duplicate-name error on a narrow screen',
+    (tester) async {
+      final service = createService();
+      late AssistantProvider assistants;
+      await tester.runAsync(() async {
+        await service.init();
+        assistants = AssistantProvider(
+          preferences: createBusinessTestPreferences(),
+        );
+        await assistants.loaded;
+        final owner = await assistants.addAssistant(name: 'First');
+        await assistants.setCurrentAssistant(owner);
+        await service.editFolder(owner, 'Reading');
+      });
+      addTearDown(assistants.dispose);
+      await pumpDrawer(
+        tester,
+        service,
+        assistantProvider: assistants,
+        locale: const Locale('zh'),
+      );
+      final l = AppLocalizations.of(tester.element(find.byType(SideDrawer)))!;
+      await tester.tap(find.text(l.chatFolderCreate));
+      await tester.pumpAndSettle();
+      tester.view.physicalSize = const Size(360, 640);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), ' reading ');
+      await tester.tap(find.text(l.sideDrawerSave));
+      await tester.pumpAndSettle();
+      final error = tester.renderObject<RenderParagraph>(
+        find.text(l.chatFolderInvalid),
+      );
+      expect(error.didExceedMaxLines, isFalse);
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await tester.tap(find.text(l.sideDrawerCancel));
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets(
+    'folders collapse independently and restoration keeps the assignment',
+    (tester) async {
+      await asDesktop(() async {
+        final service = createService();
+        late AssistantProvider assistants;
+        late Conversation filed;
+        late String owner, key;
+        await tester.runAsync(() async {
+          await service.init();
+          assistants = AssistantProvider(
+            preferences: createBusinessTestPreferences(),
+          );
+          await assistants.loaded;
+          owner = await assistants.addAssistant(name: 'First');
+          await assistants.setCurrentAssistant(owner);
+          filed = await service.createConversation(
+            title: 'Inside',
+            assistantId: owner,
+          );
+          await service.createConversation(
+            title: 'Outside',
+            assistantId: owner,
+          );
+          key = await service.editFolder(owner, 'Work');
+          await service.editFolder('other', 'Private');
+          await service.moveToFolder(owner, {filed.id}, key);
+        });
+        addTearDown(assistants.dispose);
+        await pumpDrawer(tester, service, assistantProvider: assistants);
+        expect(find.text('Work'), findsOneWidget);
+        expect(find.text('Private'), findsNothing);
+        expect(find.text('Inside'), findsOneWidget);
+        await tester.tap(find.text('Work'));
+        await tester.pumpAndSettle();
+        expect(find.text('Inside'), findsNothing);
+        expect(find.text('Outside'), findsOneWidget);
+        await tester.tap(find.text('Work'));
+        await tester.pumpAndSettle();
+        expect(find.text('Inside'), findsOneWidget);
+        await tester.runAsync(() async {
+          expect(await service.archiveConversations({filed.id}), 1);
+        });
+        await tester.pumpAndSettle();
+        expect(find.text('Inside'), findsNothing);
+        await tester.runAsync(() async {
+          expect(
+            await service.restoreArchivedConversation(
+              service.getArchivedConversations().single,
+            ),
+            1,
+          );
+        });
+        await tester.pumpAndSettle();
+        expect(service.folders.folderOf(filed), key);
+        expect(find.text('Inside'), findsOneWidget);
+      });
+    },
+  );
 
   testWidgets(
     'copy menu shows the result when duplication finishes',
@@ -742,7 +916,9 @@ void main() {
           of: recent,
           matching: find.byType(CustomScrollView),
         );
-        expect(tester.widget<CustomScrollView>(view).semanticChildCount, 150);
+        // 150 topics plus the folder action at the top of the list.
+        expect(find.text('New folder'), findsOneWidget);
+        expect(tester.widget<CustomScrollView>(view).semanticChildCount, 151);
         history.jumpTo(480);
         await tester.pumpAndSettle();
         final visibleTopic = find.text('Topic 14').hitTestable();

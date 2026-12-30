@@ -2390,6 +2390,224 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupPageBackupNow => 'Şimdi Yedekle';
 
   @override
+  String get lanTitle => 'LAN eşitleme';
+
+  @override
+  String get lanAuto => 'Ön planda otomatik eşitleme';
+
+  @override
+  String get lanAutoHint =>
+      'Yalnızca güvendiğiniz kendi cihazlarınızı eşleyin. İki uygulama da ön planda kalsın. Sohbetler ve yedeklenen ayarlar, API anahtarları, özel istek başlıkları ve gövdeleri dahil şifreli olarak eşitlenir. Silinen sohbetler diğer cihazda kalır. Kod 2 dakika geçerlidir. Kodu oluşturan cihazın adresi değişirse yeniden eşleyin.';
+
+  @override
+  String get lanAutoConnecting => 'Bağlanıyor…';
+
+  @override
+  String get lanAutoOnline =>
+      'Bağlandı · sohbet ve ayar değişiklikleri bekleniyor';
+
+  @override
+  String get lanAutoRetry =>
+      'Bağlantı kesildi. Otomatik olarak yeniden deneniyor…';
+
+  @override
+  String get lanAutoPaused => 'Otomatik eşitleme duraklatıldı';
+
+  @override
+  String get lanAutoForget => 'Cihazı unut';
+
+  @override
+  String get lanAutoReset =>
+      'Sohbet veritabanı değişti. Cihazı unutup yeniden eşleştirin.';
+
+  @override
+  String get lanAutoStorage =>
+      'Güvenli depolamaya erişilemiyor. Eşleştirme değişiklikleri kaydedilmemiş olabilir.';
+
+  @override
+  String get lanAutoNow => 'Şimdi eşitle';
+
+  @override
+  String get lanAutoOnceError =>
+      'Eşitleme tamamlanmadı. Kaydedilen sohbetler korunuyor. Diğer cihazda eşitlemenin açık olduğundan emin olup tekrar deneyin.';
+
+  @override
+  String get lanAutoWait => 'Diğer görevin bitmesi bekleniyor…';
+
+  @override
+  String get lanAutoFilesOff => 'Ekler kapalı · dosya içeren sohbetler atlanır';
+
+  @override
+  String get lanAutoFilesOn => 'Sohbet ekleri dahil';
+
+  @override
+  String get lanAutoRecover =>
+      'Buradan silinen ve eşlenen cihazda hâlâ bulunan sohbetler';
+
+  @override
+  String get lanAutoRecoverConfirm =>
+      'Bu sohbetin eşlenen cihazdaki son kopyası geri yüklensin mi? Sohbet yeniden eşitlenmeye başlayacak.';
+
+  @override
+  String get lanAutoConflicts =>
+      'Bu sohbetler birleştirilemedi. İki cihazdaki geçmişi ve asistanı kontrol edin.';
+
+  @override
+  String get lanPartial =>
+      'Bazı mesajlar veya özetler cihazda kaldı. Diğer değişiklikler birleştirildi.';
+
+  @override
+  String get chatFolderShort => 'Klasör';
+
+  @override
+  String get chatMoveToAssistant => 'Asistana taşı';
+
+  @override
+  String get chatFolderCreate => 'Yeni klasör';
+
+  @override
+  String get chatFolderName => 'Klasör adı';
+
+  @override
+  String get chatFolderMove => 'Klasöre taşı';
+
+  @override
+  String get chatFolderRemove => 'Klasörden çıkar';
+
+  @override
+  String get chatFolderInvalid =>
+      'En fazla 80 karakterlik benzersiz bir ad girin.';
+
+  @override
+  String get chatFolderDelete => 'Klasörü sil';
+
+  @override
+  String get chatFolderDeleteHint =>
+      'Eşitlenen cihazlardaki sohbetler klasörden çıkarılır. Arşivlenen sohbetler arşivde kalır.';
+
+  @override
+  String get chatFolderFailed => 'Klasör güncellenemedi. Tekrar deneyin.';
+
+  @override
+  String get chatFolderOwner => 'Önce bu sohbetleri geçerli asistana taşıyın.';
+
+  @override
+  String get chatFolderAll => 'Tüm klasörler';
+
+  @override
+  String get chatSearchActive => 'Arşiv dışı';
+
+  @override
+  String get chatSearchArchived => 'Arşivlenenler';
+
+  @override
+  String get chatSearchBoth => 'Tüm sohbetler';
+
+  @override
+  String get chatSearchRestore =>
+      'Bu cihazdaki sohbet geri yüklenip açılsın mı? İki cihazda da geri yüklendiğinde eşitleme devam eder.';
+
+  @override
+  String get lanDelta => 'Sohbet ve ayarlar için artımlı eşitleme (önizleme)';
+
+  @override
+  String get lanDeltaHint =>
+      'İki cihazda da etkinleştirin ve yalnızca güvendiğiniz cihazlarla eşleyin. Kod 2 dakika geçerlidir. Sohbetler ve yedeklenen ayarlar, API anahtarları, özel istek başlıkları ve gövdeleri dahil şifreli olarak eşitlenir. Sohbetler yalnızca bu cihazdan silinir. Hariç tutulan dosya veya desteklenmeyen içerik barındıran sohbetler atlanır.';
+
+  @override
+  String get lanDeltaFiles => 'Sohbet ekleri için iki cihazda da seçin';
+
+  @override
+  String get lanDeltaScan => 'Kaydedilen değişiklikler denetleniyor…';
+
+  @override
+  String get lanDeltaTransfer => 'Değişiklikler ve eksik dosyalar eşitleniyor…';
+
+  @override
+  String get lanDeltaConfirm => 'Diğer cihazın onayı bekleniyor…';
+
+  @override
+  String get lanDeltaInterrupted =>
+      'Eşitleme kesildi veya onay alınamadı. Kaydedilen değişiklikler korunur. Durumu kontrol edip devam etmek için tekrar eşleştirin.';
+
+  @override
+  String lanDeltaResult(int sent, int received, int skipped) {
+    return 'Eşitleme tamamlandı. Gönderilen mesaj sayısı $sent, alınan $received. Atlanan veya çakışan sohbet sayısı $skipped.';
+  }
+
+  @override
+  String get lanHint =>
+      'Aynı güvenilir ağı kullanın. Her iki cihaz da anahtarlar içerebilen şifreli yedeklerini kendi yedekleme kapsamlarına göre birleştirir. Yalnızca kendi cihazlarınızla eşleştirin. Kodlar 2 dakika sonra geçersiz olur.';
+
+  @override
+  String get lanHost => 'Kod oluştur';
+
+  @override
+  String get lanJoin => 'Katıl ve eşitle';
+
+  @override
+  String get lanCode => 'Eşleştirme kodu';
+
+  @override
+  String get lanPack => 'Şifreli yedek hazırlanıyor…';
+
+  @override
+  String get lanSend => 'Yedekler karşılıklı aktarılıyor…';
+
+  @override
+  String get lanStayOpen =>
+      'Eşitlemenin kesilmemesi için aktarım sırasında başka bir uygulamaya geçmeyin.';
+
+  @override
+  String get lanWaiting => 'Diğer cihazın yedeğini hazırlaması bekleniyor…';
+
+  @override
+  String get lanConfirm => 'Her iki cihazın da yedeği aldığı doğrulanıyor…';
+
+  @override
+  String get lanMerge => 'Bu cihazda yedek birleştiriliyor…';
+
+  @override
+  String get lanAwaitMerge =>
+      'Bu cihazda birleştirme tamamlandı. Diğer cihaz bekleniyor…';
+
+  @override
+  String get lanError =>
+      'Eşleştirme başarısız oldu. Ağı ve güvenlik duvarını kontrol edip yeni bir kod oluşturun.';
+
+  @override
+  String get lanTimeout =>
+      'Birleştirme başlamadan eşitleme zaman aşımına uğradı. İki cihazın ağını kontrol edip yeniden eşleştirin.';
+
+  @override
+  String get lanDisconnected =>
+      'Aktarım birleştirmeden önce kesildi. Bağlantıyı kontrol edip yeniden eşleştirin.';
+
+  @override
+  String get lanInvalidArchive =>
+      'Yedek boyutu geçersiz veya aktarım sırasında değişti. Yeni bir yedek hazırlayıp tekrar deneyin.';
+
+  @override
+  String get lanFileError =>
+      'Yedek okunamadı veya kaydedilemedi. Depolama alanını ve dosya izinlerini kontrol edin.';
+
+  @override
+  String get lanExportFailed =>
+      'Bu cihazda şifreli yedek hazırlanamadı. Yedekleme ayarlarını kontrol edip tekrar deneyin.';
+
+  @override
+  String get lanReceiptLost =>
+      'Alındı onayı alınamadı. Bu cihazda birleştirme başlamadı. Tekrar denemeden önce diğer cihazdaki verileri kontrol edin.';
+
+  @override
+  String get lanMergeFailed =>
+      'Bu cihazda birleştirme tamamlanamadı. Tekrar denemeden önce iki cihazdaki verileri kontrol edin.';
+
+  @override
+  String get lanLocalMerged =>
+      'Bu cihazda birleştirme tamamlandı ancak diğer cihazdan onay gelmedi. Yeniden eşitlemeden önce Kelivo’yu yeniden başlatıp iki cihazdaki verileri kontrol edin.';
+
+  @override
   String get backupPageLocalBackup => 'Yerel Yedek';
 
   @override
@@ -22034,4 +22252,295 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get keyGroupKeep => 'Birlikte tut';
+
+  @override
+  String get chatFolderNew => 'Burada yeni sohbet başlat';
+
+  @override
+  String get chatFolderDrafts => 'Klasör taslakları';
+
+  @override
+  String get chatFolderUnfiled => 'Klasörsüz';
+
+  @override
+  String get chatFolderUnavailable =>
+      'Klasör artık yok. Sohbet klasörsüz kaydedilecek.';
+
+  @override
+  String get chatForkRange => 'Dal geçmişini seç';
+
+  @override
+  String get chatForkAll => 'Baştan bu mesaja kadar';
+
+  @override
+  String get chatForkSummary => 'Son özetten itibaren';
+
+  @override
+  String get chatForkSummaryHint =>
+      'Bu özet ve ardından seçilen mesaja kadar gelen tüm sürümler dahil edilir.';
+
+  @override
+  String get chatForkFailed =>
+      'Dal oluşturulamadı. Yanıtın tamamlanmasını bekleyip mesajı yeniden seçin.';
+
+  @override
+  String get chatLinkCopy => 'Konum bağlantısını kopyala';
+
+  @override
+  String get chatLinkCopied =>
+      'Bağlantı kopyalandı. Kaydın bulunduğu cihazın arama kutusuna yapıştırın.';
+
+  @override
+  String get chatLinkMissing =>
+      'Bu cihazda kayıt bulunamadı. Bağlantıyı kontrol edin veya sohbeti eşitleyin.';
+
+  @override
+  String get chatLinkInvalid => 'Geçersiz konum bağlantısı';
+
+  @override
+  String get chatLinkCopyError => 'Bağlantı kopyalanamadı.';
+
+  @override
+  String get chatLinkOpen => 'Bağlantıdaki sohbeti aç';
+
+  @override
+  String get chatLinkMessage => 'Bu mesaj sürümüne git';
+
+  @override
+  String get chatLinkVersion => 'Diğer sürümü önizle';
+
+  @override
+  String get chatLinkSelect => 'Bu cihazda değiştir';
+
+  @override
+  String get chatLinkEmpty => 'Bu sürümde önizlenecek metin yok.';
+
+  @override
+  String get chatLinkScope =>
+      'Bağlantılar filtreleri kullanmaz, yalnızca bu cihazdaki kayıtları açar.';
+
+  @override
+  String get lanReportTitle => 'Eşitleme ayrıntıları';
+
+  @override
+  String lanReportSummary(int changed, int pending) {
+    return '$changed sohbet değişti · $pending inceleme bekliyor';
+  }
+
+  @override
+  String lanReportTotals(int sent, int received) {
+    return 'Karşı cihaz $sent kaydı onayladı · Buraya $received kayıt yazıldı';
+  }
+
+  @override
+  String get lanReportFolders => 'Bu cihaza kaydedilen klasör değişiklikleri';
+
+  @override
+  String get lanReportUnconfirmed =>
+      'Son onay alınamadı. Kaydedilen değişiklikler korundu. Yeniden bağlanıp kontrol edin.';
+
+  @override
+  String get lanReportPending => 'Onay bekleyen kayıtlar';
+
+  @override
+  String get lanReportRetention =>
+      'Yalnızca bu oturumdaki son işlemler tutulur. Sohbet adları bu cihazdan alınır.';
+
+  @override
+  String get lanReportUnknown => 'Bu cihazda görüntülenemeyen sohbet';
+
+  @override
+  String get lanReportSent => 'Karşı cihaz onayladı';
+
+  @override
+  String get lanReportReceived => 'Bu cihaza yazıldı';
+
+  @override
+  String get lanReportMessages => 'Yeni mesajlar';
+
+  @override
+  String get lanReportVersions => 'Yeni sürümler';
+
+  @override
+  String get lanReportEdits => 'Güncellenen sürümler';
+
+  @override
+  String get lanReportRepairs => 'Ek onarımları';
+
+  @override
+  String get lanReportCreated => 'Yeni sohbet';
+
+  @override
+  String get lanReportRenamed => 'Başlık güncellendi';
+
+  @override
+  String get lanReportHistory => 'Bağlam geçmişi güncellendi';
+
+  @override
+  String get lanReportAssigned => 'Sohbet klasörü güncellendi';
+
+  @override
+  String get lanReportOrder => 'Mesaj sırası güncellendi';
+
+  @override
+  String get lanReportBytes => 'Ek aktarım miktarı';
+
+  @override
+  String get lanReportReview => 'İnceleme gerekiyor';
+
+  @override
+  String get lanReportCompare => 'Değişiklikler karşılaştırılıyor…';
+
+  @override
+  String get lanReportSend => 'Değişiklikler gönderiliyor…';
+
+  @override
+  String get lanReportReceive => 'Değişiklikler alınıyor…';
+
+  @override
+  String get lanReportSave => 'Bu cihaza kaydediliyor…';
+
+  @override
+  String get lanReportViewVersions => 'Yerel sürümleri göster';
+
+  @override
+  String get lanReportViewHistory => 'Yerel özetleri göster';
+
+  @override
+  String get lanReasonBusy =>
+      'Bu cihazda yanıt tamamlandığında yeniden eşitleyin.';
+
+  @override
+  String get lanReasonSubtask => 'Alt görev sohbetleri eşitlenmez.';
+
+  @override
+  String get lanReasonChanged =>
+      'Aktarım sırasında sohbet değişti. Sonraki turda tekrar kontrol edin.';
+
+  @override
+  String get lanReasonArchived =>
+      'Bu cihazda arşivlendi. Eşitlemek için arşivden çıkarın.';
+
+  @override
+  String get lanReasonPeerPaused =>
+      'Diğer cihaz bu sohbeti duraklattı. Orada kontrol edin.';
+
+  @override
+  String get lanReasonPeerSkipped =>
+      'Diğer cihaz bu sohbeti neden bildirmeden atladı. Oradaki ayrıntılara bakın.';
+
+  @override
+  String get lanReasonDeleted =>
+      'Yerel silme koruması etkin. Geri yükleme için onay gerekir.';
+
+  @override
+  String get lanReasonFilesDisabled =>
+      'Her iki cihaz da eklere izin vermeli. Eşleme ayarlarını kontrol edin.';
+
+  @override
+  String get lanReasonFileUnavailable =>
+      'Ek kullanılamıyor. Asıl dosyayı ve boyutunu kontrol edin.';
+
+  @override
+  String get lanReasonUnsupported =>
+      'Desteklenmeyen mesaj biçimi. İki cihazın uygulama sürümünü kontrol edin.';
+
+  @override
+  String get lanReasonOversized => 'Bir kayıt aktarım sınırını aşıyor.';
+
+  @override
+  String get lanReasonPeerVersion =>
+      'Diğer cihaz gerekli özelliği desteklemiyor. Güncelleyip yeniden deneyin.';
+
+  @override
+  String get lanReasonHistoryMismatch =>
+      'Ortak geçmiş doğrulanamadı. İki cihazdaki sohbetleri karşılaştırın.';
+
+  @override
+  String get lanReasonRevisionMismatch =>
+      'Sürüm başka sohbete veya gruba ait. İki kaynağı da kontrol edin.';
+
+  @override
+  String get lanReasonDeletionProtected =>
+      'Silinen mesajlar geri yüklenmedi. Diğerleri ayrı eşitlenir.';
+
+  @override
+  String get lanReasonRevisionHeld =>
+      'Bir sürüm güvenle değiştirilemedi. İki cihazdaki içeriği karşılaştırın.';
+
+  @override
+  String get lanReasonContextInvalid =>
+      'Bağlam kayıtları doğrulanamadı. Yerel özetleri kontrol edin.';
+
+  @override
+  String get lanReasonContextHeld =>
+      'Özetler veya kaynakları farklı. Cihazlar kendi geçmişini korur. Mesaj sayılarına ayrıca bakın.';
+
+  @override
+  String get lanReasonAssistantUnavailable =>
+      'Sohbetin asistanı doğrulanamadı. Ayarlarını kontrol edin.';
+
+  @override
+  String get lanReasonInterrupted =>
+      'Aktarım kesildi. Bağlanınca sohbeti yeniden kontrol edin.';
+
+  @override
+  String get lanReasonLocalTitle => 'Cihazlar kendi başlıklarını korudu.';
+
+  @override
+  String get lanReasonLocalOwner =>
+      'Cihazlar kendi asistan atamalarını korudu.';
+
+  @override
+  String get lanReasonLocalSelection => 'Bu cihaz seçili sürümü korudu.';
+
+  @override
+  String get lanSettingsRule =>
+      'İlk eşitlemede model listeleri birleştirilir, diğer farklı ayarlar her cihazda korunur. Sonraki değişiklikler iki yönde de eşitlenir.';
+
+  @override
+  String lanSettingsTotals(int sent, int received) {
+    return 'Ayarlar · diğer cihazda $sent onaylandı · burada $received kaydedildi';
+  }
+
+  @override
+  String lanSettingsHeld(int count) {
+    return 'Farklı olan $count ayar için yerel değerler korundu. Diğer değişiklikler eşitlenebilir.';
+  }
+
+  @override
+  String get lanSettingsUnsupported =>
+      'Diğer cihaz ayar eşitlemeyi henüz desteklemiyor. Diğer cihazdaki uygulamayı güncelleyin.';
+
+  @override
+  String get lanSettingsDeferred =>
+      'Ayar eşitleme tamamlanmadı. İki cihaz da değişiklikleri kaydettikten sonra tekrar deneyin.';
+
+  @override
+  String get lanSettingsChecked =>
+      'Ayarlar denetlendi · bekleyen değişiklik yok';
+
+  @override
+  String get lanSettingsUnavailable =>
+      'Cihazlardan birinin ayarları okunamadı. İki uygulamanın da başlatıldığını kontrol edin.';
+
+  @override
+  String get lanSettingsTooLarge =>
+      'Ayar güncellemesi 64 MiB sınırını aşıyor. Şifreli yedekle aktarın.';
+
+  @override
+  String get lanSettingsInvalid =>
+      'Ayarlar doğrulanamadı. Bu turda ayarlar değiştirilmedi. İki uygulamanın da sürümünü kontrol edin.';
+
+  @override
+  String get lanSettingsWriteFailed =>
+      'Cihazlardan biri ayarları kaydedemedi. Depolama alanını kontrol edip tekrar deneyin.';
+
+  @override
+  String get lanSettingsRefreshFailed =>
+      'Ayarlar kaydedildi ancak uygulamalardan biri yenilenemedi. Yeniden eşitleyin veya uygulamayı yeniden başlatın.';
+
+  @override
+  String get lanSettingsReceiptFailed =>
+      'Ayarlar kaydedildi ancak onay tamamlanmadı. İki kopyayı da doğrulamak için tekrar eşitleyin.';
 }

@@ -1178,6 +1178,132 @@
   "backupPageUserAgentHint": "Optional",
   "backupPageSave": "Save",
   "backupPageBackupNow": "Backup Now",
+  "lanTitle": "LAN sync",
+  "@lanTitle": {"description":"Backup page entry and title for direct local network sync."},
+  "lanAuto": "Foreground auto-sync",
+  "@lanAuto": {"description":"Button and title for the opt-in two-device LAN chat sync panel."},
+  "lanAutoHint": "Pair only your own trusted devices. Keep both apps in the foreground. Encrypted sync includes chats and backup settings, including API keys and custom request headers and bodies. Chat deletions stay local. Codes expire in 2 minutes. Pair again if the host address changes.",
+  "@lanAutoHint": {"description":"Foreground pairing instructions. Explain that trusted devices exchange portable settings including credentials. Only chat deletion is device-local. Include code expiry and host address change."},
+  "lanAutoConnecting": "Connecting…",
+  "@lanAutoConnecting": {"description":"Waiting for the trusted peer to connect."},
+  "lanAutoOnline": "Connected · watching for chat and settings changes",
+  "@lanAutoOnline": {"description":"Status between foreground rounds when listening for both chat and settings changes."},
+  "lanAutoRetry": "Disconnected. Retrying automatically…",
+  "@lanAutoRetry": {"description":"Transient disconnect with automatic reconnect scheduled."},
+  "lanAutoPaused": "Auto-sync paused",
+  "@lanAutoPaused": {"description":"Automatic chat syncing is disabled but still paired."},
+  "lanAutoForget": "Forget device",
+  "@lanAutoForget": {"description":"Action to remove the local device pairing and its credentials."},
+  "lanAutoReset": "Chat storage changed. Forget this device and pair again to resume.",
+  "@lanAutoReset": {"description":"Automatic sync requires consent after database replacement."},
+  "lanAutoStorage": "Unable to access secure storage. Pairing changes may not have been saved.",
+  "@lanAutoStorage": {"description":"Warning if a pairing change cannot be stored or the vault cannot be read."},
+  "lanAutoNow": "Sync now",
+  "lanAutoOnceError": "Sync did not finish. Saved chats are safe. Check that sync is active on the other device and try again.",
+  "@lanAutoOnceError": {"description":"A single manual round failed while automatic background retries were disabled."},
+  "@lanAutoNow": {"description":"Manually reconcile all chats on a paired connection."},
+  "lanAutoWait": "Waiting for another task to finish…",
+  "@lanAutoWait": {"description":"Auto-sync deferred by backup, restore or other protected operation."},
+  "lanAutoFilesOff": "Attachments off · chats with files are skipped",
+  "@lanAutoFilesOff": {"description":"Both peers must opt in. This state refers to the effective shared scope."},
+  "lanAutoFilesOn": "Chat attachments included",
+  "@lanAutoFilesOn": {"description":"Paired peers agreed to transfer managed chat attachments."},
+  "lanAutoRecover": "Deleted here and still available on the paired device",
+  "@lanAutoRecover": {"description":"Heading for a list of previously synced chats the user can restore locally."},
+  "lanAutoRecoverConfirm": "Restore the latest copy of this chat from the paired device? This will also resume syncing this chat.",
+  "@lanAutoRecoverConfirm": {"description":"Confirmation before importing one locally deleted chat and resuming its automatic sync."},
+  "lanAutoConflicts": "These chats could not be merged. Check the history and assistant on both devices.",
+  "@lanAutoConflicts": {"description":"LAN sync report for chats that could not be merged."},
+  "lanPartial": "Some messages or summaries stayed local. Other changes were merged.",
+  "@lanPartial": {"description":"LAN report heading for partially merged chats."},
+  "chatFolderShort": "Folder",
+  "@chatFolderShort": {"description":"Short label under the folder icon in the sidebar selection bar. Opens the folder picker for the selected chats."},
+  "chatMoveToAssistant": "Move to assistant",
+  "@chatMoveToAssistant": {"description":"Tooltip for the sidebar selection action that moves the selected chats to another assistant."},
+  "chatFolderCreate": "New folder",
+  "@chatFolderCreate": {"description":"Sidebar action to create a conversation folder for the current assistant."},
+  "chatFolderName": "Folder name",
+  "@chatFolderName": {"description":"Name input and search filter for a conversation folder."},
+  "chatFolderMove": "Move to folder",
+  "@chatFolderMove": {"description":"Sidebar action to file one or more chats."},
+  "chatFolderRemove": "Remove from folder",
+  "@chatFolderRemove": {"description":"Folder picker action to return chats to the ordinary list."},
+  "chatFolderInvalid": "Enter a unique name with up to 80 characters.",
+  "@chatFolderInvalid": {"description":"Folder editor validation within this assistant."},
+  "chatFolderDelete": "Delete folder",
+  "@chatFolderDelete": {"description":"Sidebar menu item and confirmation title for removing a conversation folder."},
+  "chatFolderDeleteHint": "Chats will be ungrouped on synced devices. Archived chats will stay archived.",
+  "@chatFolderDeleteHint": {"description":"Deletion dialog reminding people that chat content and local archives are kept."},
+  "chatFolderFailed": "Could not update the folder. Try again.",
+  "@chatFolderFailed": {"description":"Sidebar notification after a failed folder change."},
+  "chatFolderOwner": "Move these chats to the current assistant first.",
+  "@chatFolderOwner": {"description":"Sidebar warning for legacy chats without a matching assistant."},
+  "chatFolderAll": "All folders",
+  "@chatFolderAll": {"description":"Search without a folder restriction, including ungrouped chats."},
+  "chatSearchActive": "Unarchived",
+  "@chatSearchActive": {"description":"Search filter for active chats."},
+  "chatSearchArchived": "Archived",
+  "@chatSearchArchived": {"description":"Search filter for archived chats only."},
+  "chatSearchBoth": "All chats",
+  "@chatSearchBoth": {"description":"Search filter for both active and archived chats."},
+  "chatSearchRestore": "Restore this chat on this device and open it? Sync can resume once both devices have restored it.",
+  "@chatSearchRestore": {"description":"Confirmation before opening an archived search result."},
+  "lanDelta": "Incremental chat and settings sync (preview)",
+  "@lanDelta": {"description":"Manual LAN mode switch for incremental chat and settings exchange."},
+  "lanDeltaHint": "Enable on both devices and pair only with a trusted device. Codes expire in 2 minutes. Encrypted sync includes chats and backup settings, including API keys and custom request headers and bodies. Chat deletions stay local. Chats with excluded files or unsupported content are skipped.",
+  "@lanDeltaHint": {"description":"Manual LAN pairing scope, credential warning, expiry and chat-only deletion and skip rules."},
+  "lanDeltaFiles": "Include chat attachments on both devices",
+  "@lanDeltaFiles": {"description":"Checkbox requiring opt-in from both peers for managed chat images and files."},
+  "lanDeltaScan": "Checking saved changes…",
+  "@lanDeltaScan": {"description":"Progress while scanning a full or partial sync, which may include just settings."},
+  "lanDeltaTransfer": "Syncing changes and missing files…",
+  "@lanDeltaTransfer": {"description":"LAN progress while sending, receiving or saving a page of changes or a file."},
+  "lanDeltaConfirm": "Waiting for the other device to confirm…",
+  "@lanDeltaConfirm": {"description":"Last step of manual incremental LAN chat sync, after local writes."},
+  "lanDeltaInterrupted": "Sync interrupted or unconfirmed. Saved changes are kept. Pair again to check both devices and continue.",
+  "@lanDeltaInterrupted": {"description":"Recovery after failure during an authenticated incremental transfer. Never implies rollback."},
+  "lanDeltaResult": "Sync finished. Messages sent: {sent} · received: {received}. Skipped or conflicting chats: {skipped}.",
+  "@lanDeltaResult": {"description":"Incremental LAN result. sent and received count messages, skipped counts conversations skipped or with unresolved conflicts.","placeholders":{"sent":{"type":"int"},"received":{"type":"int"},"skipped":{"type":"int"}}},
+  "lanHint": "Use the same trusted network. Both devices merge encrypted backups using their own scopes, which may include keys. Only pair your own devices. Codes expire after 2 minutes.",
+  "@lanHint": {"description":"LAN dialog notice about pairing, privacy and expiry."},
+  "lanHost": "Create code",
+  "@lanHost": {"description":"LAN dialog button to listen on a selected interface."},
+  "lanJoin": "Join and sync",
+  "@lanJoin": {"description":"LAN dialog button to accept a scanned or pasted invite."},
+  "lanCode": "Pairing code",
+  "@lanCode": {"description":"LAN dialog input label for a private invite."},
+  "lanPack": "Preparing encrypted backup…",
+  "@lanPack": {"description":"LAN progress during export."},
+  "lanSend": "Exchanging backups…",
+  "@lanSend": {"description":"LAN progress during transfer."},
+  "lanStayOpen": "Keep Kelivo in the foreground during the transfer.",
+  "@lanStayOpen": {"description":"Reminder in the LAN sync dialog to keep the app in the foreground during transfer."},
+  "lanWaiting": "Waiting for the other device to prepare its backup…",
+  "@lanWaiting": {"description":"LAN progress after local export while waiting for the peer to announce its archive size."},
+  "lanConfirm": "Confirming receipt on both devices…",
+  "@lanConfirm": {"description":"LAN progress while exchanging receipt confirmations before merging."},
+  "lanMerge": "Merging the backup on this device…",
+  "@lanMerge": {"description":"LAN progress during local database import."},
+  "lanAwaitMerge": "Merged on this device. Waiting for the other device to finish…",
+  "@lanAwaitMerge": {"description":"LAN progress after local merge, pending final confirmation from the peer."},
+  "lanError": "Could not pair. Check the network and firewall, then create a new code.",
+  "@lanError": {"description":"LAN pairing error or expiry, before either device exports data."},
+  "lanTimeout": "Sync timed out before merging. Check both devices and pair again.",
+  "@lanTimeout": {"description":"LAN sync timed out before the receipt exchange. Pairing again is safe."},
+  "lanDisconnected": "Transfer interrupted before merging. Check the connection and pair again.",
+  "@lanDisconnected": {"description":"LAN transport failure before either device may merge."},
+  "lanInvalidArchive": "The backup size is invalid or changed during transfer. Prepare a new backup and try again.",
+  "@lanInvalidArchive": {"description":"LAN transfer rejected an invalid or changed archive length."},
+  "lanFileError": "Could not read or save the backup. Check storage space and file access.",
+  "@lanFileError": {"description":"Local file access error during LAN backup preparation or transfer."},
+  "lanExportFailed": "Could not prepare an encrypted backup on this device. Check your backup settings and try again.",
+  "@lanExportFailed": {"description":"Local backup preparation failed before LAN exchange."},
+  "lanReceiptLost": "Receipt could not be confirmed. This device has not merged. Check the other device before retrying.",
+  "@lanReceiptLost": {"description":"LAN receipt exchange failed. The peer may already have begun merging."},
+  "lanMergeFailed": "Could not finish merging on this device. Check the data on both devices before retrying.",
+  "@lanMergeFailed": {"description":"Local LAN restore failed after receipt, so manual verification is needed before another sync."},
+  "lanLocalMerged": "Merged on this device. The other device has not confirmed completion. Restart Kelivo and check both devices before syncing again.",
+  "@lanLocalMerged": {"description":"Local LAN merge succeeded but the peer did not confirm. Keep the restart flow and avoid duplicate imports."},
   "backupPageLocalBackup": "Local Backup",
   "backupPageIosSystemBackupNote": "Kelivo's local data is excluded from iCloud device backups. Before changing devices or deleting the app, back up to iCloud Drive or another folder outside Kelivo. Files in On My iPhone > Kelivo are deleted with the app.",
   "backupPageImportFromCherryStudio": "Import from Cherry Studio",
@@ -28298,5 +28424,362 @@
   "keyGroupKeep": "Keep together",
   "@keyGroupKeep": {
     "description": "Decline suggested API key grouping until the keys change."
+  },
+  "chatFolderNew": "New chat here",
+  "@chatFolderNew": {
+    "description": "Folder menu or add button that starts a chat in the selected assistant folder."
+  },
+  "chatFolderDrafts": "Folder drafts",
+  "@chatFolderDrafts": {
+    "description": "Sidebar entry for unsent drafts started in folders, including folders that have been removed."
+  },
+  "chatFolderUnfiled": "Unfiled",
+  "@chatFolderUnfiled": {
+    "description": "Folder draft list label for a draft with no valid folder."
+  },
+  "chatFolderUnavailable": "Folder removed. This chat will be unfiled.",
+  "@chatFolderUnavailable": {
+    "description": "Composer notice if a draft lost its target folder. Sending will still save the chat."
+  },
+  "chatForkRange": "Choose branch history",
+  "@chatForkRange": {
+    "description": "Title of the fork dialog shown only when a valid earlier summary can be used."
+  },
+  "chatForkAll": "From the beginning",
+  "@chatForkAll": {
+    "description": "Full fork option retaining the existing preference for message versions."
+  },
+  "chatForkSummary": "From the latest summary",
+  "@chatForkSummary": {
+    "description": "Fork at a message using the latest applicable summary."
+  },
+  "chatForkSummaryHint": "Include this summary and all versions of the following messages up to the selected message.",
+  "@chatForkSummaryHint": {
+    "description": "Explanation of the compact fork option. The target is inclusive and versions are preserved."
+  },
+  "chatForkFailed": "Couldn’t create the branch. Wait for generation to finish and select the message again.",
+  "@chatForkFailed": {
+    "description": "A branch could not be created because its source is busy, changed or unavailable."
+  },
+  "chatLinkCopy": "Copy location link",
+  "@chatLinkCopy": {
+    "description": "Conversation and message menu action to copy an app-local address."
+  },
+  "chatLinkCopied": "Link copied. Paste in search on a device that already has this record.",
+  "@chatLinkCopied": {
+    "description": "Clipboard success notice explaining that links work only with existing local data."
+  },
+  "chatLinkMissing": "Record unavailable here. Check the link or sync this chat first.",
+  "@chatLinkMissing": {
+    "description": "The requested conversation or exact revision is absent or inaccessible locally."
+  },
+  "chatLinkInvalid": "Invalid location link",
+  "@chatLinkInvalid": {
+    "description": "Invalid Jelivo link shown instead of fuzzy search matches."
+  },
+  "chatLinkCopyError": "Couldn’t copy this link.",
+  "@chatLinkCopyError": {
+    "description": "Copying a local address failed."
+  },
+  "chatLinkOpen": "Open linked conversation",
+  "@chatLinkOpen": {
+    "description": "Search action for an exact conversation ID independent of filters."
+  },
+  "chatLinkMessage": "Locate this message version",
+  "@chatLinkMessage": {
+    "description": "Search action for a link to one stable message revision."
+  },
+  "chatLinkVersion": "Preview another version",
+  "@chatLinkVersion": {
+    "description": "Title of an inactive message revision preview."
+  },
+  "chatLinkSelect": "Switch on this device",
+  "@chatLinkSelect": {
+    "description": "Explicitly select the linked revision locally."
+  },
+  "chatLinkEmpty": "This version has no text preview.",
+  "@chatLinkEmpty": {
+    "description": "Empty preview for an attachment-only message."
+  },
+  "chatLinkScope": "Exact links ignore search filters and only open records already on this device.",
+  "@chatLinkScope": {
+    "description": "Explanation under a location link action in the search results."
+  },
+  "lanReportTitle": "Sync details",
+  "@lanReportTitle": {
+    "description": "Entry point and heading for local per-round LAN receipts."
+  },
+  "lanReportSummary": "{changed} chats updated · {pending} need review",
+  "@lanReportSummary": {
+    "description": "Round summary. changed and pending count conversations and can overlap.",
+    "placeholders": {
+      "changed": {
+        "type": "int"
+      },
+      "pending": {
+        "type": "int"
+      }
+    }
+  },
+  "lanReportTotals": "Peer confirmed {sent} rows · Saved {received} here",
+  "@lanReportTotals": {
+    "description": "sent counts acknowledged message rows, received counts locally committed rows.",
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "received": {
+        "type": "int"
+      }
+    }
+  },
+  "lanReportFolders": "Folder changes saved here",
+  "@lanReportFolders": {
+    "description": "Counter of committed folder definitions including removals."
+  },
+  "lanReportUnconfirmed": "Final confirmation missing. Saved changes remain. Reconnect to check both devices.",
+  "@lanReportUnconfirmed": {
+    "description": "A canceled or interrupted LAN round did not finish its final handshake."
+  },
+  "lanReportPending": "Rows sent without a receipt",
+  "@lanReportPending": {
+    "description": "Unacknowledged rows in the active outgoing page."
+  },
+  "lanReportRetention": "Only recent activity from this session is kept. Chat names reflect local changes.",
+  "@lanReportRetention": {
+    "description": "Explains the volatile receipt history and local-only lookup of names."
+  },
+  "lanReportUnknown": "Unavailable local chat",
+  "@lanReportUnknown": {
+    "description": "Safe title placeholder for an unavailable, archived or hidden chat."
+  },
+  "lanReportSent": "Confirmed by peer",
+  "@lanReportSent": {
+    "description": "Header for confirmed outgoing changes."
+  },
+  "lanReportReceived": "Saved here",
+  "@lanReportReceived": {
+    "description": "Header for committed incoming changes."
+  },
+  "lanReportMessages": "New messages",
+  "@lanReportMessages": {
+    "description": "Count of new logical message groups."
+  },
+  "lanReportVersions": "New versions",
+  "@lanReportVersions": {
+    "description": "Count of additional revisions of existing or newly introduced groups."
+  },
+  "lanReportEdits": "Updated versions",
+  "@lanReportEdits": {
+    "description": "Count of in-place row edits after agreement."
+  },
+  "lanReportRepairs": "Attachment repairs",
+  "@lanReportRepairs": {
+    "description": "Count of attachment-only repair rows."
+  },
+  "lanReportCreated": "New chat",
+  "@lanReportCreated": {
+    "description": "An independently identified chat was created."
+  },
+  "lanReportRenamed": "Title updated",
+  "@lanReportRenamed": {
+    "description": "The conversation title changed on the indicated device."
+  },
+  "lanReportHistory": "Context history updated",
+  "@lanReportHistory": {
+    "description": "A context operation chain was saved, including summary-only rounds."
+  },
+  "lanReportAssigned": "Folder assignment updated",
+  "@lanReportAssigned": {
+    "description": "A conversation folder assignment was committed locally."
+  },
+  "lanReportOrder": "Message order updated",
+  "@lanReportOrder": {
+    "description": "Local message order actually changed."
+  },
+  "lanReportBytes": "Attachment traffic",
+  "@lanReportBytes": {
+    "description": "Actual bytes in each direction, including incomplete transfers."
+  },
+  "lanReportReview": "Needs review",
+  "@lanReportReview": {
+    "description": "Short badge indicating a deferred or partly merged chat."
+  },
+  "lanReportCompare": "Comparing changes…",
+  "@lanReportCompare": {
+    "description": "LAN comparison stage."
+  },
+  "lanReportSend": "Sending changes…",
+  "@lanReportSend": {
+    "description": "LAN outgoing stage."
+  },
+  "lanReportReceive": "Receiving changes…",
+  "@lanReportReceive": {
+    "description": "LAN incoming stage."
+  },
+  "lanReportSave": "Saving on this device…",
+  "@lanReportSave": {
+    "description": "LAN database write stage."
+  },
+  "lanReportViewVersions": "View local versions",
+  "@lanReportViewVersions": {
+    "description": "Open a read-only local sample of a version group involved in this round."
+  },
+  "lanReportViewHistory": "View local summaries",
+  "@lanReportViewHistory": {
+    "description": "Inspect local saved summaries without modifying history."
+  },
+  "lanReasonBusy": "Generation is active. Retry when it finishes.",
+  "@lanReasonBusy": {
+    "description": "The local database shows an active generation."
+  },
+  "lanReasonSubtask": "Subtask chats are excluded.",
+  "@lanReasonSubtask": {
+    "description": "A local subagent conversation was excluded."
+  },
+  "lanReasonChanged": "The chat changed during transfer. Check it again next round.",
+  "@lanReasonChanged": {
+    "description": "A local precondition changed during scan or transfer."
+  },
+  "lanReasonArchived": "Archived here. Restore it locally to resume syncing.",
+  "@lanReasonArchived": {
+    "description": "The conversation is archived locally. Never infer the remote archive state."
+  },
+  "lanReasonPeerPaused": "The other device paused this chat. Check it there.",
+  "@lanReasonPeerPaused": {
+    "description": "Remote peer sent only a generic pause token."
+  },
+  "lanReasonPeerSkipped": "The other device skipped this chat without giving a reason. Check its details.",
+  "@lanReasonPeerSkipped": {
+    "description": "The peer supplied an opaque skip token. No inference about a conflict."
+  },
+  "lanReasonDeleted": "Protected by a local deletion. Recovery requires confirmation.",
+  "@lanReasonDeleted": {
+    "description": "A chat previously removed locally is blocked from automatic re-import."
+  },
+  "lanReasonFilesDisabled": "Both devices must allow attachments. Check the pairing settings.",
+  "@lanReasonFilesDisabled": {
+    "description": "Attachment transfer was not negotiated on both devices."
+  },
+  "lanReasonFileUnavailable": "Attachment unavailable. Check the original file and its size.",
+  "@lanReasonFileUnavailable": {
+    "description": "A file cannot be read, projected or repaired. Does not assume it was deleted."
+  },
+  "lanReasonUnsupported": "A message format is unsupported. Check both app versions.",
+  "@lanReasonUnsupported": {
+    "description": "An unknown or malformed message cannot be safely transferred."
+  },
+  "lanReasonOversized": "A single record exceeds the transfer limit.",
+  "@lanReasonOversized": {
+    "description": "A row or manifest header exceeds the frame limit."
+  },
+  "lanReasonPeerVersion": "The other device lacks a required feature. Update it and retry.",
+  "@lanReasonPeerVersion": {
+    "description": "The peer did not negotiate a needed compatibility feature."
+  },
+  "lanReasonHistoryMismatch": "Shared history could not be verified. Check both originals.",
+  "@lanReasonHistoryMismatch": {
+    "description": "The common history check failed, so nothing was merged."
+  },
+  "lanReasonRevisionMismatch": "A revision belongs to a different chat or group. Check both sources.",
+  "@lanReasonRevisionMismatch": {
+    "description": "A revision identifier conflicts with a different owner, group or slot."
+  },
+  "lanReasonDeletionProtected": "Deleted messages were not restored. Other messages sync separately.",
+  "@lanReasonDeletionProtected": {
+    "description": "A message-level deletion was protected."
+  },
+  "lanReasonRevisionHeld": "A revision could not be safely replaced. Compare it on both devices.",
+  "@lanReasonRevisionHeld": {
+    "description": "A revision was held back while unrelated messages can still merge."
+  },
+  "lanReasonContextInvalid": "Context records could not be validated. Check local summaries.",
+  "@lanReasonContextInvalid": {
+    "description": "Compression history could not be validated or bounded for transfer."
+  },
+  "lanReasonContextHeld": "Summaries or their sources differ. Each device keeps its history. See message counts separately.",
+  "@lanReasonContextHeld": {
+    "description": "An operation history could not be reconciled. Independent messages may have committed."
+  },
+  "lanReasonAssistantUnavailable": "The owning assistant could not be verified. Check its configuration.",
+  "@lanReasonAssistantUnavailable": {
+    "description": "An assistant needed to create a chat could not be safely resolved."
+  },
+  "lanReasonInterrupted": "The chat was interrupted. Check it again after reconnecting.",
+  "@lanReasonInterrupted": {
+    "description": "The active chat was interrupted before processing finished."
+  },
+  "lanReasonLocalTitle": "Each device kept its own title.",
+  "@lanReasonLocalTitle": {
+    "description": "Verified common history allowed local titles to be retained."
+  },
+  "lanReasonLocalOwner": "Each device kept its assistant assignment.",
+  "@lanReasonLocalOwner": {
+    "description": "Existing assistant assignments remain device-local."
+  },
+  "lanReasonLocalSelection": "This device kept its selected version.",
+  "@lanReasonLocalSelection": {
+    "description": "An existing version selection was preserved while merging revisions."
+  },
+  "lanSettingsRule": "The first sync combines model lists and keeps other conflicting values on each device. Later changes sync both ways.",
+  "@lanSettingsRule": {
+    "description": "Pre-pairing explanation of first-contact conflict handling and subsequent bidirectional changes."
+  },
+  "lanSettingsTotals": "Settings · {sent} confirmed by peer · {received} saved here",
+  "@lanSettingsTotals": {
+    "description": "Settings receipt in the LAN report. Sent counts records acknowledged by the peer and received counts records committed locally.",
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "received": {
+        "type": "int"
+      }
+    }
+  },
+  "lanSettingsHeld": "Kept local values for {count} conflicting settings. Other changes can still sync.",
+  "@lanSettingsHeld": {
+    "description": "LAN report. Count is the number of settings records with conflicting values retained by both devices.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lanSettingsUnsupported": "The other device cannot sync settings yet. Update it to sync settings too.",
+  "@lanSettingsUnsupported": {
+    "description": "LAN report warning for a peer without the settings capability. Chats can still sync."
+  },
+  "lanSettingsDeferred": "Settings sync is incomplete. Retry after both devices finish saving changes.",
+  "@lanSettingsDeferred": {
+    "description": "Warning when a settings snapshot, validation, write, refresh, or receipt was incomplete. No credential details appear here."
+  },
+  "lanSettingsChecked": "Settings checked · no pending changes",
+  "@lanSettingsChecked": {
+    "description": "LAN receipt after both devices checked settings and found no new changes to transfer."
+  },
+  "lanSettingsUnavailable": "Could not read settings on one of the devices. Check that both apps have finished starting.",
+  "@lanSettingsUnavailable": {
+    "description": "LAN report when a settings snapshot is unavailable or the live database is not ready."
+  },
+  "lanSettingsTooLarge": "This settings update exceeds 64 MiB. Transfer it using an encrypted backup.",
+  "@lanSettingsTooLarge": {
+    "description": "LAN report when the in-memory settings packet exceeds the 64 MiB limit. Chats may still continue."
+  },
+  "lanSettingsInvalid": "Settings did not pass validation. No settings were replaced in this round. Check both app versions.",
+  "@lanSettingsInvalid": {
+    "description": "LAN report after failing to validate or prepare a portable settings plan before writes."
+  },
+  "lanSettingsWriteFailed": "One device could not save the settings. Check storage and retry.",
+  "@lanSettingsWriteFailed": {
+    "description": "LAN report after a settings transaction could not complete. Do not reveal database errors or data."
+  },
+  "lanSettingsRefreshFailed": "Settings were saved, but one app could not refresh them. Sync again or restart the app.",
+  "@lanSettingsRefreshFailed": {
+    "description": "LAN report after settings committed but a running provider failed to reload. No live credentials are included."
+  },
+  "lanSettingsReceiptFailed": "Settings were saved, but confirmation is incomplete. Sync again to verify both copies.",
+  "@lanSettingsReceiptFailed": {
+    "description": "LAN report after a failure to persist a peer agreement despite successful settings commits."
   }
 }

@@ -1421,8 +1421,13 @@ void main() {
       final corrupt = sqlite.sqlite3.open(databasePath);
       late final String originalAssetId;
       const secret = '/private/attachment-metadata';
-      final malformedPayload =
-          '{"uri":"${upload.path}","name":"live.txt","mime":["$secret"]}';
+      // Windows paths contain backslashes. Keep the JSON valid so this
+      // still exercises a malformed MIME value on every platform.
+      final malformedPayload = jsonEncode({
+        'uri': upload.path,
+        'name': 'live.txt',
+        'mime': [secret],
+      });
       try {
         originalAssetId =
             corrupt.select(

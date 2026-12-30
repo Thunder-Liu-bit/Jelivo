@@ -49,6 +49,41 @@ class AssistantProvider extends ChangeNotifier {
   late final Future<void> loaded;
   bool get isLoaded => _isLoaded;
 
+  /// Refresh a committed sync without writing defaults back to the peer or
+  /// letting a still-open prompt editor overwrite a newer received prompt.
+  Future<void> reloadFromLan() async {
+    await loaded;
+    await preferences.runExclusiveMutation(() async {
+      final raw = preferences.getString(_assistantsKey) ?? '[]';
+      final decoded = raw.length >= businessJsonWorkerThreshold
+          ? await compute(_decodeAssistants, raw)
+          : _decodeAssistants(raw);
+      final old = {for (final a in _assistants) a.id: a};
+      _assistants
+        ..clear()
+        ..addAll(
+          decoded.map((a) {
+            final before = old[a.id];
+            if (before == null) return a;
+            return a.copyWith(
+              systemPromptRevision:
+                  before.systemPromptRevision +
+                  (a.systemPrompt == before.systemPrompt ? 0 : 1),
+            );
+          }),
+        );
+      String? resolve(String key) {
+        final id = preferences.get(key);
+        return (id is String ? getById(id)?.id : null) ??
+            _assistants.firstOrNull?.id;
+      }
+
+      _currentAssistantId = resolve(_currentAssistantKey);
+      _orphanedAssistantId = resolve(_orphanedAssistantKey);
+      notifyListeners();
+    });
+  }
+
   Future<void> _load() async {
     if (!preferences.isLoaded) {
       await preferences.load();
@@ -343,6 +378,20 @@ class AssistantProvider extends ChangeNotifier {
     return [
       for (final m in a.presetMessages) {'role': m.role, 'content': m.content},
     ];
+  }
+
+  /// Only create missing owners. Do not select them or replace local settings.
+  Future<void> importLanAssistant(Assistant owner) async {
+    await loaded;
+    await preferences.runExclusiveMutation(() async {
+      if (getById(owner.id) != null) return;
+      await preferences.setString(
+        _assistantsKey,
+        await _encodeAssistants([..._assistants, owner]),
+      );
+      _assistants.add(owner);
+      notifyListeners();
+    });
   }
 
   Future<String> addAssistant({String? name, dynamic context}) async {

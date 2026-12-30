@@ -165,6 +165,12 @@ final class LocalSnapshotService {
         );
       }
 
+      // A foreground backup can start during the asynchronous preflight.
+      final busyNow = isBusy?.call();
+      if (busyNow != null) {
+        await preferences.recordSkip(busyNow);
+        return LocalSnapshotSkipped(busyNow);
+      }
       final entry = await take(origin: LocalSnapshotOrigin.automatic, now: now);
       final pruned = await store.prune(settings.retention, now: now);
       // Deliberately the fingerprint from before the copy, not after: the copy

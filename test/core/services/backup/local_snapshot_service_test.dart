@@ -93,6 +93,25 @@ void main() {
     }
 
     test(
+      'defers a snapshot when foreground work starts during preflight',
+      () async {
+        var busy = false;
+        final service = build(
+          isBusy: () => busy ? LocalSnapshotSkipReason.busy : null,
+          flushPendingState: () async {
+            busy = true;
+          },
+        );
+        final result = await service.runIfDue(now: DateTime.utc(2026, 5, 1));
+        expect(
+          (result as LocalSnapshotSkipped).reason,
+          LocalSnapshotSkipReason.busy,
+        );
+        expect(packCount, 0);
+      },
+    );
+
+    test(
       'flushes pending UI changes before the unchanged fingerprint gate',
       () async {
         var flushes = 0;

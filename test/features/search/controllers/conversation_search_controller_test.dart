@@ -6,6 +6,7 @@ import 'package:Kelivo/core/database/business_preferences.dart';
 import 'package:Kelivo/core/database/chat_database_repository.dart';
 import 'package:Kelivo/core/database/message_search_index.dart';
 import 'package:Kelivo/core/models/chat_message.dart';
+import 'package:Kelivo/core/models/conversation_folder.dart';
 import 'package:Kelivo/core/models/conversation.dart';
 import 'package:Kelivo/core/providers/assistant_provider.dart';
 import 'package:Kelivo/core/services/chat/chat_service.dart';
@@ -20,6 +21,11 @@ class _SearchChatService extends ChatService {
   final ChatDatabaseRepository repository;
   final conversations = <Conversation>[];
   int searches = 0;
+  @override
+  ConversationFolders folders = const ConversationFolders();
+  final archivedChats = <Conversation>[];
+  @override
+  List<Conversation> getArchivedConversations() => archivedChats;
 
   @override
   List<Conversation> getAllConversations() =>
@@ -29,12 +35,16 @@ class _SearchChatService extends ChatService {
   Future<List<MessageSearchHit>> searchMessages({
     required List<String> tokens,
     Set<String>? assistantIds,
+    Set<String>? conversationIds,
+    bool? archived = false,
     int limit = 2000,
   }) {
     searches++;
     return repository.searchMessages(
       tokens: tokens,
       assistantIds: assistantIds,
+      conversationIds: conversationIds,
+      archived: archived,
       limit: limit,
     );
   }
@@ -132,6 +142,72 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 10));
     }
   }
+
+  test(
+    'folder, archive and owner filters apply to titles and messages before LIMIT',
+    () async {
+      await seed(
+        'old',
+        title: 'needle A',
+        assistantId: first,
+        messages: ['needle'],
+        hour: 1,
+      );
+      await seed(
+        'new',
+        title: 'needle B',
+        assistantId: first,
+        messages: ['needle'],
+        hour: 2,
+      );
+      await seed(
+        'other',
+        title: 'needle C',
+        assistantId: second,
+        messages: ['needle'],
+        hour: 3,
+      );
+      final folder = await repository.editFolder(first, 'shared');
+      await repository.editFolder(second, 'shared');
+      await repository.moveToFolder(first, {'old'}, folder);
+      chat.folders = await repository.readFolders();
+      await repository.messageSearch.catchUp();
+      final hits = await repository.searchMessages(
+        tokens: ['needle'],
+        conversationIds: {'old'},
+        limit: 1,
+      );
+      expect(hits.single.conversationId, 'old');
+      await repository.setConversationArchive({
+        'old',
+      }, day.millisecondsSinceEpoch);
+      chat.conversations.removeWhere((c) => c.id == 'old');
+      chat.archivedChats.add((await repository.getConversation('old'))!);
+      controller.setQuery('needle');
+      controller.selectAssistant(null);
+      await settle();
+      expect(controller.groups.map((g) => g.conversation.id), ['other', 'new']);
+      controller.selectArchive(null);
+      await settle();
+      expect(controller.messageCount, 3);
+      controller.selectFolder(folder);
+      await settle();
+      expect(controller.groups.single.conversation.id, 'old');
+      expect(controller.topics.single.id, 'old');
+      controller.selectArchive(true);
+      await settle();
+      expect(controller.groups.single.conversation.id, 'old');
+      controller.selectAssistant(second);
+      await settle();
+      expect(controller.groups, isEmpty);
+      expect(controller.topics, isEmpty);
+      controller.selectArchive(false);
+      await settle();
+      expect(controller.groups.single.conversation.id, 'other');
+      expect(controller.topics.single.id, 'other');
+      expect(controller.folderId, isNull);
+    },
+  );
 
   test('titles answer at once and messages are grouped by topic', () async {
     await seed(

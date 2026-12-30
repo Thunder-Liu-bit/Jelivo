@@ -236,6 +236,13 @@ class EnvironmentProvider extends ChangeNotifier {
     return bytes;
   }
 
+  Future<void> reloadFromLan() async {
+    await loaded;
+    _variables = [];
+    _mirrors = {};
+    await _load();
+  }
+
   Future<void> _load() async {
     if (!preferences.isLoaded) {
       await preferences.load();

@@ -25,13 +25,19 @@ class UserProvider extends ChangeNotifier {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> reloadFromLan() async {
+    _name = 'User';
+    _hasSavedName = false;
+    await _load(sync: true);
+  }
+
+  Future<void> _load({bool sync = false}) async {
     await preferences.load();
     final n = preferences.getString(_prefsUserNameKey);
     if (n != null && n.isNotEmpty) {
       _name = n;
       _hasSavedName = true;
-      notifyListeners();
+      if (!sync) notifyListeners();
     }
     _avatarType = preferences.getString(_prefsAvatarTypeKey);
     final rawAvatar = preferences.getString(_prefsAvatarValueKey);
@@ -39,7 +45,8 @@ class UserProvider extends ChangeNotifier {
         ? null
         : SandboxPathResolver.fix(rawAvatar);
     // Persist the fixed path back if it changed (helps desktop after imports)
-    if (rawAvatar != null &&
+    if (!sync &&
+        rawAvatar != null &&
         _avatarValue != null &&
         rawAvatar != _avatarValue) {
       try {
@@ -47,7 +54,7 @@ class UserProvider extends ChangeNotifier {
       } catch (_) {}
     }
     // Only notify if avatar exists; otherwise rely on name notify above
-    if (_avatarType != null && _avatarValue != null) {
+    if (sync || _avatarType != null && _avatarValue != null) {
       notifyListeners();
     }
   }

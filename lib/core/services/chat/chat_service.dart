@@ -40,6 +40,7 @@ import '../../database/business_repository.dart';
 import '../../database/business_settings_router.dart';
 import '../../database/chat_database_gateway.dart';
 import '../../database/chat_database_repository.dart';
+import '../../models/conversation_folder.dart';
 import '../../database/usage_ledger_repository.dart';
 import '../../database/message_search_index.dart';
 import '../backup/backup_cancel_token.dart';
@@ -63,6 +64,7 @@ import '../api/providers/google_gemini.dart';
 import '../api/providers/openai/responses_history.dart';
 import '../../models/message_part.dart';
 import '../../models/conversation.dart';
+import '../../models/conversation_location.dart';
 import '../../models/conversation_mcp_settings.dart';
 import '../../models/workspace_binding.dart';
 import '../../../utils/sandbox_path_resolver.dart';
@@ -698,7 +700,65 @@ class ChatService extends ChangeNotifier {
     );
   }
 
+  List<Conversation> getArchivedConversations() =>
+      _conversationsCache.values
+          .where(
+            (c) =>
+                c.archivedAtMillis != null &&
+                c.subagent == null &&
+                !_unpublishedForks.contains(c.id),
+          )
+          .toList()
+        ..sort((a, b) => b.archivedAtMillis!.compareTo(a.archivedAtMillis!));
+
+  Set<String> _foldedFolders = {};
+  bool folderFolded(String id) => _foldedFolders.contains(id);
+
+  Future<void> toggleFolder(String id) async {
+    if (!_foldedFolders.add(id)) _foldedFolders.remove(id);
+    _foldedFolders.removeWhere(
+      (key) => _folders.definitions[key]?.value == null,
+    );
+    _bumpConversationListRevision();
+    notifyListeners();
+    try {
+      await _repo.saveFoldedFolders(_foldedFolders);
+    } catch (_) {
+      // A presentation preference is best effort, keep this session usable.
+    }
+  }
+
+  ConversationFolders _folders = const ConversationFolders();
+  ConversationFolders get folders => _folders;
+  Future<void> _publishFolders() async {
+    _folders = await _repo.readFolders();
+    if (_closing) return;
+    _bumpConversationListRevision();
+    notifyListeners();
+  }
+
+  Future<String> editFolder(
+    String assistant,
+    String? name, {
+    String? id,
+  }) async {
+    final key = await _repo.editFolder(assistant, name, id: id);
+    await _publishFolders();
+    return key;
+  }
+
+  Future<void> moveToFolder(
+    String assistant,
+    Set<String> ids,
+    String? folder,
+  ) async {
+    await _repo.moveToFolder(assistant, ids, folder);
+    await _publishFolders();
+  }
+
   Future<void> _loadConversationsCache() async {
+    _folders = await _repo.readFolders();
+    _foldedFolders = await _repo.readFoldedFolders();
     _contextOperations.clear();
     _contextStartIndices.clear();
     _contextStateVersions.clear();
@@ -1431,6 +1491,32 @@ class ChatService extends ChangeNotifier {
       conversation.archivedAtMillis == null &&
       conversation.subagent == null;
 
+  /// Only top-level, saved conversations are linkable. Check the pair of
+  /// IDs in storage without fetching text or attachments, including archives.
+  Future<bool> hasLocation(
+    ConversationLocation location, {
+    bool allowArchived = false,
+  }) async {
+    final id = location.conversationId;
+    bool visible() {
+      final chat = _conversationsCache[id];
+      return _initialized &&
+          !_closing &&
+          chat != null &&
+          chat.subagent == null &&
+          !_unpublishedForks.contains(id) &&
+          !isTemporaryConversation(id) &&
+          (allowArchived || chat.archivedAtMillis == null);
+    }
+
+    if (!visible()) return false;
+    final revision = location.messageId;
+    if (revision == null) return true;
+    final group = await loadVersionHeadersForRevisions(id, {revision});
+    return visible() &&
+        group.any((m) => m.id == revision && m.conversationId == id);
+  }
+
   /// Same scope as [getAllConversations], without copying or sorting the list.
   Conversation? getListedConversation(String id) {
     final conversation = _conversationsCache[id];
@@ -1698,12 +1784,16 @@ class ChatService extends ChangeNotifier {
   Future<List<MessageSearchHit>> searchMessages({
     required List<String> tokens,
     Set<String>? assistantIds,
+    Set<String>? conversationIds,
+    bool? archived = false,
     int limit = 2000,
   }) async {
     if (!_initialized) return const <MessageSearchHit>[];
     return _repo.searchMessages(
       tokens: tokens,
       assistantIds: assistantIds,
+      conversationIds: conversationIds,
+      archived: archived,
       excludedConversationIds: {
         ..._unpublishedForks,
         ..._temporaryConversationIds,
@@ -2467,12 +2557,85 @@ class ChatService extends ChangeNotifier {
     String? assistantId,
     bool temporary = false,
     bool reuseNewEntry = false,
+  }) => _createDraftConversation(
+    title: title,
+    assistantId: assistantId,
+    temporary: temporary,
+    reuseNewEntry: reuseNewEntry,
+  );
+
+  // Include drafts whose folder disappeared. They are still user data and
+  // can be resumed unfiled without overwriting the assistant's normal draft.
+  List<Conversation> folderDraftsFor(String assistant) => [
+    for (final entry
+        in composerDrafts?.folderDrafts(assistant) ?? const <Conversation>[])
+      if (!_conversationsCache.containsKey(entry.id)) entry,
+  ];
+
+  String? pendingFolder(String id) => _draftConversations.containsKey(id)
+      ? composerDrafts?.folderTarget(id)
+      : null;
+
+  Future<Conversation?> startFolderChat(
+    FolderStart start, {
+    String? title,
+  }) async {
+    if (!_initialized) await init();
+    final assistant = start.assistantId;
+    if (start.draftId != null) {
+      final existing = folderDraftsFor(
+        assistant,
+      ).where((item) => item.id == start.draftId).firstOrNull;
+      if (existing == null) return null;
+      return _createDraftConversation(
+        assistantId: assistant,
+        title: title,
+        resume: existing,
+      );
+    }
+    final target = _folders.definitions[start.folderId];
+    if (target == null ||
+        target.assistant != assistant ||
+        target.value == null) {
+      return null;
+    }
+    // Reuse only untouched blank slots. A chat with input, an attachment
+    // import, a submission or a pending first write must remain independent.
+    final store = _repo.composerDrafts;
+    for (final draft in _draftConversations.values) {
+      if (draft.assistantId == assistant &&
+          store.folderTarget(draft.id) == target.id &&
+          store.isBlankEntry(draft.id) &&
+          !_conversationPublications.containsKey(draft.id)) {
+        return _createDraftConversation(
+          assistantId: assistant,
+          title: title,
+          resume: draft,
+        );
+      }
+    }
+    return _createDraftConversation(
+      assistantId: assistant,
+      title: title,
+      folderId: target.id,
+    );
+  }
+
+  Future<Conversation> _createDraftConversation({
+    String? title,
+    String? assistantId,
+    bool temporary = false,
+    bool reuseNewEntry = false,
+    String? folderId,
+    Conversation? resume,
   }) async {
     if (!_initialized) await init();
     _discardTemporaryConversation(_currentConversationId);
-    final existing = temporary || !reuseNewEntry
-        ? null
-        : _repo.composerDrafts.newEntry(assistantId);
+    final existing =
+        resume ??
+        (temporary || !reuseNewEntry
+            ? null
+            : _repo.composerDrafts.newEntry(assistantId));
     // Preset messages can persist a new entry before its first user send.
     // Keep its draft with the archived chat, not with the next blank chat.
     if (existing != null && !isArchived(existing.id)) {
@@ -2490,8 +2653,8 @@ class ChatService extends ChangeNotifier {
       extras: _extrasForNewConversation(assistantId),
     );
     _draftConversations[conversation.id] = conversation;
-    if (!temporary && reuseNewEntry) {
-      _repo.composerDrafts.registerNewEntry(conversation);
+    if (!temporary && (reuseNewEntry || folderId != null)) {
+      _repo.composerDrafts.registerNewEntry(conversation, folderId: folderId);
     }
     if (temporary) {
       _temporaryConversationIds.add(conversation.id);
@@ -2581,6 +2744,7 @@ class ChatService extends ChangeNotifier {
     final duplicate = await _repo.duplicateConversation(id);
     if (duplicate == null) return null;
 
+    await _refreshNewFolder(duplicate.id);
     _conversationsCache[duplicate.id] = duplicate;
     _messageOrderIds[duplicate.id] = List<String>.of(duplicate.messageIds);
     _messageCounts[duplicate.id] = duplicate.messageIds.length;
@@ -3573,6 +3737,51 @@ class ChatService extends ChangeNotifier {
     }
   }
 
+  Set<String> _publishingLanChanges = const {};
+
+  bool isPublishingLanChange(String id) => _publishingLanChanges.contains(id);
+
+  /// Refresh only committed chats, including pages received before a dropped
+  /// connection. Leave temporary chats, drafts and other live windows alone.
+  Future<void> refreshLanChats(Set<String> ids) async {
+    if (ids.isEmpty) return _publishFolders();
+    _folders = await _repo.readFolders();
+    for (final id in ids) {
+      // Publish in the same queue as archive, restore and deletion. A late
+      // read from a completed LAN page must not resurrect an older snapshot.
+      await _serializeConversationPublication(id, () async {
+        if (_closing || isTemporaryConversation(id)) return;
+        final chat = await _repo.getConversation(id, includeMessageIds: false);
+        if (chat == null || _closing) return;
+        _conversationsCache[id] = chat;
+        for (final message
+            in _messagesCache.remove(id) ?? const <ChatMessage>[]) {
+          _evictMessageCaches(message.id);
+        }
+        _messageCounts.remove(id);
+        _messageOrderIds.remove(id);
+        _firstGroupIndicesCache.remove(id);
+        final hadTimeline = _contextOperations.remove(id) != null;
+        _contextStartIndices.remove(id);
+        _contextStateVersions.remove(id);
+        _bumpContextRevision(id);
+        // The timeline selects its markers synchronously on notification.
+        // Reload previously opened histories before publishing the change.
+        if (hadTimeline) await loadContextOperations(id, refresh: true);
+      });
+    }
+    if (_closing) return;
+    _invalidateSubtaskIndex();
+    _bumpConversationListRevision();
+    _publishingLanChanges = ids;
+    try {
+      notifyListeners();
+    } finally {
+      _publishingLanChanges = const {};
+    }
+    await _backfillAssetReferencesForCurrentRoot();
+  }
+
   Future<BackupMergeReport> mergeDatabaseSnapshot(File snapshotFile) async {
     if (!_initialized) await init();
     final report = await _repo.mergeBackupSnapshot(snapshotFile);
@@ -4119,7 +4328,7 @@ class ChatService extends ChangeNotifier {
       if (_messageCanOwnAssets(message)) {
         await _synchronizeMessageAssetsBestEffort(message);
       }
-      _draftConversations.remove(conversationId);
+      await _promoteDraft(conversationId);
       _conversationsCache[conversationId] = persisted.conversation;
       conversation = persisted.conversation;
       _messageCounts[conversationId] = await _repo.getMessageCount(
@@ -4310,9 +4519,31 @@ class ChatService extends ChangeNotifier {
     }
   }
 
+  // The conversation has already committed. An unavailable presentation
+  // cache must never turn a successful send or copy into a retry.
+  Future<void> _refreshNewFolder(String id) async {
+    try {
+      final state = await _repo.readFolders(chatIds: {id});
+      if (_closing) return;
+      _folders = ConversationFolders(
+        state.definitions,
+        Map.unmodifiable({..._folders.links, ...state.links}),
+      );
+    } catch (_) {
+      // The next full conversation refresh reloads the authoritative links.
+    }
+  }
+
+  Future<void> _promoteDraft(String id) async {
+    if (pendingFolder(id)?.isNotEmpty == true) {
+      await _refreshNewFolder(id);
+    }
+    _draftConversations.remove(id);
+  }
+
   Future<void> _publishGenerationBegin(GenerationBeginResult result) async {
     final conversationId = result.conversation.id;
-    _draftConversations.remove(conversationId);
+    await _promoteDraft(conversationId);
     _conversationsCache[conversationId] = result.conversation;
     final messages = [
       if (result.userMessage case final userMessage?) userMessage,
@@ -5043,9 +5274,21 @@ class ChatService extends ChangeNotifier {
     }
   }
 
+  Future<SummaryForkOption?> summaryForkOption(
+    String id,
+    String revision,
+  ) async {
+    if (!_conversationsCache.containsKey(id)) return null;
+    if (isArchived(id) || _contextCompression?.taskFor(id)?.active == true) {
+      throw StateError('context_changed');
+    }
+    return _repo.summaryForkOption(id, revision);
+  }
+
   Future<Conversation> forkConversationAtRevision({
     required String sourceConversationId,
     required String sourceRevisionId,
+    String? summaryStamp,
     bool preserveVersions = false,
   }) async {
     if (!_initialized) await init();
@@ -5053,17 +5296,26 @@ class ChatService extends ChangeNotifier {
     await loadContextOperations(sourceConversationId);
     final source = _conversationsCache[sourceConversationId];
     if (source == null) throw StateError('conversation_missing');
+    if (summaryStamp != null &&
+        (_contextCompression?.taskFor(sourceConversationId)?.active == true ||
+            isArchived(sourceConversationId))) {
+      throw StateError('context_changed');
+    }
     final forked = await _repo.forkConversationWithVersions(
       sourceId: sourceConversationId,
+      summaryStamp: summaryStamp,
       preserveVersions: preserveVersions,
       targetRevisionId: sourceRevisionId,
       assistantId: source.assistantId,
     );
     if (forked == null) throw StateError('linear_fork_target_missing');
+    await _refreshNewFolder(forked.id);
     _conversationsCache[forked.id] = forked;
     _messageOrderIds[forked.id] = List<String>.of(forked.messageIds);
     _messageCounts[forked.id] = forked.messageIds.length;
-    if (!preserveVersions) await loadMessages(forked.id);
+    if (!preserveVersions && summaryStamp == null) {
+      await loadMessages(forked.id);
+    }
     _bumpConversationListRevision();
     _activateForkIfCurrent(forked.id, activationOwner);
     notifyListeners();
@@ -5167,7 +5419,14 @@ class ChatService extends ChangeNotifier {
         if (temporary) {
           await _saveConversation(persisted);
         } else {
-          await _repo.putForkConversation(persisted);
+          final owner =
+              sourceMessages.every(
+                (message) => message.conversationId == sourceId,
+              )
+              ? sourceId
+              : null;
+          await _repo.putForkConversation(persisted, sourceId: owner);
+          if (owner != null) await _refreshNewFolder(persisted.id);
           _conversationsCache[persisted.id] = persisted;
         }
         await _copyConversationSettingsFrom(persisted.id, sourceExtras);
@@ -6134,6 +6393,8 @@ class ChatService extends ChangeNotifier {
         _messagesCache.clear();
         _invalidateSubtaskIndex();
         _conversationsCache.clear();
+        _folders = const ConversationFolders();
+        _foldedFolders.clear();
         _draftConversations.clear();
         _temporaryConversationIds.clear();
         _temporaryImageSettings.clear();

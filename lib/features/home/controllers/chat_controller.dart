@@ -126,9 +126,29 @@ class ChatController extends ChangeNotifier {
   void _syncCurrentConversationWithService() {
     final conversation = _currentConversation;
     if (conversation == null) return;
-    if (_chatService.getCompleteConversation(conversation.id) != null) return;
+    final latest = _chatService.getCompleteConversation(conversation.id);
+    if (latest != null) {
+      if (_chatService.isPublishingLanChange(conversation.id)) {
+        unawaited(_refreshSyncedWindow(latest));
+      }
+      return;
+    }
     _clearCurrentConversationState();
     notifyListeners();
+  }
+
+  Future<void> _refreshSyncedWindow(Conversation chat) async {
+    final serial = _windowLoadSerial;
+    try {
+      final fetched = await fetchConversationWindow(chat);
+      if (_windowLoadSerial == serial &&
+          _currentConversation?.id == chat.id &&
+          _chatService.getCompleteConversation(chat.id) != null) {
+        commitConversationWindow(fetched);
+      }
+    } catch (_) {
+      // Keep the open window intact if the navigation reader was closed.
+    }
   }
 
   // ============================================================================

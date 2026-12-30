@@ -18,6 +18,7 @@ import '../widgets/side_drawer.dart';
 import '../widgets/conversation_title_builder.dart';
 import '../../../icons/lucide_adapter.dart';
 import '../../../core/models/assistant.dart';
+import '../../../core/models/conversation_folder.dart';
 import '../../../core/providers/user_provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/providers/assistant_provider.dart';
@@ -56,6 +57,7 @@ class HomeDesktopScaffold extends StatelessWidget {
     required this.onToggleSidebar,
     required this.onSelectConversation,
     required this.onNewConversation,
+    this.onFolderStart,
     required this.onCreateNewConversation,
     required this.onToggleTemporaryConversation,
     required this.onSelectModel,
@@ -91,6 +93,7 @@ class HomeDesktopScaffold extends StatelessWidget {
   final VoidCallback onToggleSidebar;
   final void Function(String id) onSelectConversation;
   final VoidCallback onNewConversation;
+  final Future<void> Function(FolderStart start)? onFolderStart;
   final Future<void> Function() onCreateNewConversation;
   final Future<void> Function() onToggleTemporaryConversation;
   final VoidCallback onSelectModel;
@@ -256,6 +259,7 @@ class HomeDesktopScaffold extends StatelessWidget {
       desktopAssistantsOnly: _isDesktop && topicsOnRight,
       onOpenSearchResult: onOpenSearchResult,
       onNewConversation: ({closeDrawer = true}) => onNewConversation(),
+      onFolderStart: onFolderStart,
       onSelectConversation: (id, {closeDrawer = true}) =>
           onSelectConversation(id),
     );
@@ -276,6 +280,7 @@ class HomeDesktopScaffold extends StatelessWidget {
     onSelectConversation: (id, {closeDrawer = true}) =>
         onSelectConversation(id),
     onNewConversation: ({closeDrawer = true}) => onNewConversation(),
+    onFolderStart: onFolderStart,
   );
 
   String _getAssistantName(BuildContext context) {

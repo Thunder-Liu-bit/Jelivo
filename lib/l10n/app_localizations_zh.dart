@@ -2262,6 +2262,201 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupPageBackupNow => '立即备份';
 
   @override
+  String get lanTitle => '局域网同步';
+
+  @override
+  String get lanAuto => '前台自动同步';
+
+  @override
+  String get lanAutoHint =>
+      '仅与自己信任的设备配对，两端应用都要保持在前台。加密同步聊天和备份中的设置，包括 API 密钥、自定义请求头和请求体。删除聊天仅在本机生效。配对码 2 分钟内有效，创建配对码的设备更换地址后需重新配对。';
+
+  @override
+  String get lanAutoConnecting => '正在连接…';
+
+  @override
+  String get lanAutoOnline => '已连接，等待聊天或设置更新';
+
+  @override
+  String get lanAutoRetry => '连接已断开，正在自动重试…';
+
+  @override
+  String get lanAutoPaused => '自动同步已暂停';
+
+  @override
+  String get lanAutoForget => '解除配对';
+
+  @override
+  String get lanAutoReset => '聊天数据库已更换。请解除配对，再重新配对。';
+
+  @override
+  String get lanAutoStorage => '无法访问系统安全存储，配对更改可能未保存。';
+
+  @override
+  String get lanAutoNow => '立即同步';
+
+  @override
+  String get lanAutoOnceError => '本次同步未完成，已保存的聊天会保留。请确认另一台设备已开启同步后重试。';
+
+  @override
+  String get lanAutoWait => '正在等待其他任务结束…';
+
+  @override
+  String get lanAutoFilesOff => '附件同步已关闭，含附件的聊天将跳过';
+
+  @override
+  String get lanAutoFilesOn => '已开启聊天附件同步';
+
+  @override
+  String get lanAutoRecover => '已在本机删除，配对设备仍有副本';
+
+  @override
+  String get lanAutoRecoverConfirm => '从配对设备恢复这段聊天的最新副本吗？恢复后，这段聊天将重新参与同步。';
+
+  @override
+  String get lanAutoConflicts => '以下对话未能合并，请核对两端的历史记录和助手归属。';
+
+  @override
+  String get lanPartial => '部分消息或摘要保留在本机，其他变更已合并。';
+
+  @override
+  String get chatFolderShort => '文件夹';
+
+  @override
+  String get chatMoveToAssistant => '移动到助手';
+
+  @override
+  String get chatFolderCreate => '新建文件夹';
+
+  @override
+  String get chatFolderName => '文件夹名称';
+
+  @override
+  String get chatFolderMove => '移动到文件夹';
+
+  @override
+  String get chatFolderRemove => '移出文件夹';
+
+  @override
+  String get chatFolderInvalid => '请输入不重复的名称，最多 80 个字符。';
+
+  @override
+  String get chatFolderDelete => '删除文件夹';
+
+  @override
+  String get chatFolderDeleteHint => '同步设备上的对话将回到未分组，已归档的对话仍保持归档。';
+
+  @override
+  String get chatFolderFailed => '无法更新文件夹，请重试。';
+
+  @override
+  String get chatFolderOwner => '请先将这些对话移至当前助手。';
+
+  @override
+  String get chatFolderAll => '全部文件夹';
+
+  @override
+  String get chatSearchActive => '未归档';
+
+  @override
+  String get chatSearchArchived => '已归档';
+
+  @override
+  String get chatSearchBoth => '全部对话';
+
+  @override
+  String get chatSearchRestore => '在本机恢复并打开此对话？两端均未归档时将恢复同步。';
+
+  @override
+  String get lanDelta => '增量同步聊天和设置（预览）';
+
+  @override
+  String get lanDeltaHint =>
+      '请在两端开启，仅与信任的设备配对。配对码 2 分钟内有效。加密同步聊天和备份中的设置，包括 API 密钥、自定义请求头和请求体。删除聊天仅在本机生效。含未选附件或暂不支持内容的会话会跳过。';
+
+  @override
+  String get lanDeltaFiles => '两端均勾选以同步聊天附件';
+
+  @override
+  String get lanDeltaScan => '正在核对已保存的更改…';
+
+  @override
+  String get lanDeltaTransfer => '正在同步变更和缺少的附件…';
+
+  @override
+  String get lanDeltaConfirm => '正在等待另一台设备确认…';
+
+  @override
+  String get lanDeltaInterrupted => '同步中断或未收到确认。已保存的内容会保留，重新配对后可核对双方进度并继续。';
+
+  @override
+  String lanDeltaResult(int sent, int received, int skipped) {
+    return '同步结束。发送 $sent 条消息，接收 $received 条消息。跳过或有冲突的会话共 $skipped 个。';
+  }
+
+  @override
+  String get lanHint =>
+      '请连接同一可信局域网。两端将按各自的备份范围交换加密备份并合并，可能包含密钥。只与自己的设备配对，配对码 2 分钟内有效。';
+
+  @override
+  String get lanHost => '创建配对码';
+
+  @override
+  String get lanJoin => '加入并同步';
+
+  @override
+  String get lanCode => '配对码';
+
+  @override
+  String get lanPack => '正在准备加密备份…';
+
+  @override
+  String get lanSend => '正在双向传输备份…';
+
+  @override
+  String get lanStayOpen => '传输期间请勿切换到其他应用，以免中断同步。';
+
+  @override
+  String get lanWaiting => '正在等待另一台设备准备好备份…';
+
+  @override
+  String get lanConfirm => '正在确认两端已收到备份…';
+
+  @override
+  String get lanMerge => '正在本机合并备份…';
+
+  @override
+  String get lanAwaitMerge => '本机已合并，正在等待另一台设备完成…';
+
+  @override
+  String get lanError => '配对失败或已超时。请检查网络和防火墙，重新创建配对码。';
+
+  @override
+  String get lanTimeout => '同步等待超时，尚未合并。请检查两端网络并重新配对。';
+
+  @override
+  String get lanDisconnected => '传输中断，尚未合并。请检查网络并重新配对。';
+
+  @override
+  String get lanInvalidArchive => '备份大小无效或在传输中发生了变化。请重新准备备份后再试。';
+
+  @override
+  String get lanFileError => '无法读写备份文件。请检查本机存储空间和文件权限。';
+
+  @override
+  String get lanExportFailed => '本机无法准备加密备份。请检查备份设置后重试。';
+
+  @override
+  String get lanReceiptLost => '未能确认双方收到备份。本机尚未合并，请先核对另一台设备的数据再重试。';
+
+  @override
+  String get lanMergeFailed => '本机合并未能完成。请先核对两端数据，再决定是否重新同步。';
+
+  @override
+  String get lanLocalMerged =>
+      '本机已合并，但未收到另一台设备的完成确认。请重启 Kelivo 并核对两端数据，避免重复同步。';
+
+  @override
   String get backupPageLocalBackup => '本地备份';
 
   @override
@@ -20506,6 +20701,260 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get keyGroupKeep => '先不分';
+
+  @override
+  String get chatFolderNew => '在此新建对话';
+
+  @override
+  String get chatFolderDrafts => '文件夹草稿';
+
+  @override
+  String get chatFolderUnfiled => '未分组';
+
+  @override
+  String get chatFolderUnavailable => '文件夹已失效，将保存到未分组';
+
+  @override
+  String get chatForkRange => '选择分支范围';
+
+  @override
+  String get chatForkAll => '从开头到此消息';
+
+  @override
+  String get chatForkSummary => '从最近的摘要开始';
+
+  @override
+  String get chatForkSummaryHint => '带上这份摘要，以及摘要之后到所选消息为止的全部版本。';
+
+  @override
+  String get chatForkFailed => '无法创建分支，请等待生成结束后重新选择消息。';
+
+  @override
+  String get chatLinkCopy => '复制定位链接';
+
+  @override
+  String get chatLinkCopied => '已复制链接，请在已有此记录的设备上粘贴到搜索框。';
+
+  @override
+  String get chatLinkMissing => '本机找不到这条记录，请检查链接或先同步会话。';
+
+  @override
+  String get chatLinkInvalid => '定位链接格式不正确';
+
+  @override
+  String get chatLinkCopyError => '无法复制定位链接。';
+
+  @override
+  String get chatLinkOpen => '打开链接指向的会话';
+
+  @override
+  String get chatLinkMessage => '定位到这条消息的指定版本';
+
+  @override
+  String get chatLinkVersion => '预览其他版本';
+
+  @override
+  String get chatLinkSelect => '仅在本机切换';
+
+  @override
+  String get chatLinkEmpty => '此版本没有可预览的文字。';
+
+  @override
+  String get chatLinkScope => '定位链接不受搜索范围限制，仅打开本机已有记录。';
+
+  @override
+  String get lanReportTitle => '同步明细';
+
+  @override
+  String lanReportSummary(int changed, int pending) {
+    return '$changed 个会话有变化 · $pending 个待处理';
+  }
+
+  @override
+  String lanReportTotals(int sent, int received) {
+    return '对端已确认 $sent 条 · 本机已写入 $received 条';
+  }
+
+  @override
+  String get lanReportFolders => '本机已写入的文件夹变更';
+
+  @override
+  String get lanReportUnconfirmed => '未收到最终确认。已写入的内容会保留，请重连核对。';
+
+  @override
+  String get lanReportPending => '尚未收到确认的记录';
+
+  @override
+  String get lanReportRetention => '仅保留本次运行中最近的同步明细，名称以本机当前记录为准。';
+
+  @override
+  String get lanReportUnknown => '本机暂无可显示的会话';
+
+  @override
+  String get lanReportSent => '对端已确认';
+
+  @override
+  String get lanReportReceived => '本机已写入';
+
+  @override
+  String get lanReportMessages => '新增消息';
+
+  @override
+  String get lanReportVersions => '新增版本';
+
+  @override
+  String get lanReportEdits => '更新原版本';
+
+  @override
+  String get lanReportRepairs => '附件补传';
+
+  @override
+  String get lanReportCreated => '新建会话';
+
+  @override
+  String get lanReportRenamed => '标题已更新';
+
+  @override
+  String get lanReportHistory => '压缩与清空记录已更新';
+
+  @override
+  String get lanReportAssigned => '文件夹归属已更新';
+
+  @override
+  String get lanReportOrder => '消息顺序已更新';
+
+  @override
+  String get lanReportBytes => '附件传输量';
+
+  @override
+  String get lanReportReview => '待处理';
+
+  @override
+  String get lanReportCompare => '正在比对差异…';
+
+  @override
+  String get lanReportSend => '正在发送变更…';
+
+  @override
+  String get lanReportReceive => '正在接收变更…';
+
+  @override
+  String get lanReportSave => '正在写入本机…';
+
+  @override
+  String get lanReportViewVersions => '查看本机的消息版本';
+
+  @override
+  String get lanReportViewHistory => '查看本机压缩摘要';
+
+  @override
+  String get lanReasonBusy => '本机仍在生成回复，结束后再同步。';
+
+  @override
+  String get lanReasonSubtask => '子任务会话不参与同步。';
+
+  @override
+  String get lanReasonChanged => '扫描或传输期间会话状态发生变化，下一轮再核对。';
+
+  @override
+  String get lanReasonArchived => '本机已归档，取消归档后再同步。';
+
+  @override
+  String get lanReasonPeerPaused => '对端暂缓了此会话，请在对端核对。';
+
+  @override
+  String get lanReasonPeerSkipped => '对端跳过此会话，未说明原因。请查看对端的同步明细。';
+
+  @override
+  String get lanReasonDeleted => '本机有删除保护记录，未经确认不会找回。';
+
+  @override
+  String get lanReasonFilesDisabled => '两端都需允许同步附件，请检查配对设置。';
+
+  @override
+  String get lanReasonFileUnavailable => '附件不可用，请检查原文件是否存在及大小是否超限。';
+
+  @override
+  String get lanReasonUnsupported => '含暂不支持的消息格式，请检查两端应用版本。';
+
+  @override
+  String get lanReasonOversized => '单条记录超过传输上限。';
+
+  @override
+  String get lanReasonPeerVersion => '对端版本不支持此项，请更新后再试。';
+
+  @override
+  String get lanReasonHistoryMismatch => '无法确认共同历史，未合并此会话。请核对两端原文。';
+
+  @override
+  String get lanReasonRevisionMismatch => '消息归属或版本组不一致，请核对两端来源。';
+
+  @override
+  String get lanReasonDeletionProtected => '已删除的消息不会自动恢复，其他消息单独合并。';
+
+  @override
+  String get lanReasonRevisionHeld => '有版本无法安全覆盖，请核对两端内容。其他消息单独合并。';
+
+  @override
+  String get lanReasonContextInvalid => '压缩或清空记录未通过校验，请核对本机记录。';
+
+  @override
+  String get lanReasonContextHeld => '摘要或来源不一致，保留各自的压缩记录。消息合并情况见本轮计数。';
+
+  @override
+  String get lanReasonAssistantUnavailable => '无法确认所属助手，请检查助手配置。';
+
+  @override
+  String get lanReasonInterrupted => '传输中途结束，请重连核对该会话。';
+
+  @override
+  String get lanReasonLocalTitle => '双方各自保留标题。';
+
+  @override
+  String get lanReasonLocalOwner => '双方各自保留助手归属。';
+
+  @override
+  String get lanReasonLocalSelection => '本机保留了原先选中的版本。';
+
+  @override
+  String get lanSettingsRule => '首次同步会合并模型列表，其他已有且不同的设置各自保留。之后的改动会双向同步。';
+
+  @override
+  String lanSettingsTotals(int sent, int received) {
+    return '设置 · 对端已确认 $sent 项 · 本机已写入 $received 项';
+  }
+
+  @override
+  String lanSettingsHeld(int count) {
+    return '有 $count 项设置存在差异，已保留各自的值，不影响其他改动同步。';
+  }
+
+  @override
+  String get lanSettingsUnsupported => '对端版本暂不支持设置同步，请更新对端后再试。';
+
+  @override
+  String get lanSettingsDeferred => '设置未同步完成，请等两端保存完改动后重试。';
+
+  @override
+  String get lanSettingsChecked => '已核对设置，没有待同步的改动';
+
+  @override
+  String get lanSettingsUnavailable => '未能读取其中一端的设置，请确认两端应用都已启动完成。';
+
+  @override
+  String get lanSettingsTooLarge => '本次设置更新超过 64 MiB，请改用加密备份迁移。';
+
+  @override
+  String get lanSettingsInvalid => '设置校验未通过，本轮未替换设置。请检查两端的应用版本。';
+
+  @override
+  String get lanSettingsWriteFailed => '其中一端未能保存设置，请检查存储空间后重试。';
+
+  @override
+  String get lanSettingsRefreshFailed => '设置已保存，但有一端未能刷新。请再次同步或重启应用。';
+
+  @override
+  String get lanSettingsReceiptFailed => '设置已保存，但未完成双方确认。请再次同步以核对两端。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -22766,6 +23215,201 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get backupPageBackupNow => '立即备份';
 
   @override
+  String get lanTitle => '局域网同步';
+
+  @override
+  String get lanAuto => '前台自动同步';
+
+  @override
+  String get lanAutoHint =>
+      '仅与自己信任的设备配对，两端应用都要保持在前台。加密同步聊天和备份中的设置，包括 API 密钥、自定义请求头和请求体。删除聊天仅在本机生效。配对码 2 分钟内有效，创建配对码的设备更换地址后需重新配对。';
+
+  @override
+  String get lanAutoConnecting => '正在连接…';
+
+  @override
+  String get lanAutoOnline => '已连接，等待聊天或设置更新';
+
+  @override
+  String get lanAutoRetry => '连接已断开，正在自动重试…';
+
+  @override
+  String get lanAutoPaused => '自动同步已暂停';
+
+  @override
+  String get lanAutoForget => '解除配对';
+
+  @override
+  String get lanAutoReset => '聊天数据库已更换。请解除配对，再重新配对。';
+
+  @override
+  String get lanAutoStorage => '无法访问系统安全存储，配对更改可能未保存。';
+
+  @override
+  String get lanAutoNow => '立即同步';
+
+  @override
+  String get lanAutoOnceError => '本次同步未完成，已保存的聊天会保留。请确认另一台设备已开启同步后重试。';
+
+  @override
+  String get lanAutoWait => '正在等待其他任务结束…';
+
+  @override
+  String get lanAutoFilesOff => '附件同步已关闭，含附件的聊天将跳过';
+
+  @override
+  String get lanAutoFilesOn => '已开启聊天附件同步';
+
+  @override
+  String get lanAutoRecover => '已在本机删除，配对设备仍有副本';
+
+  @override
+  String get lanAutoRecoverConfirm => '从配对设备恢复这段聊天的最新副本吗？恢复后，这段聊天将重新参与同步。';
+
+  @override
+  String get lanAutoConflicts => '以下对话未能合并，请核对两端的历史记录和助手归属。';
+
+  @override
+  String get lanPartial => '部分消息或摘要保留在本机，其他变更已合并。';
+
+  @override
+  String get chatFolderShort => '文件夹';
+
+  @override
+  String get chatMoveToAssistant => '移动到助手';
+
+  @override
+  String get chatFolderCreate => '新建文件夹';
+
+  @override
+  String get chatFolderName => '文件夹名称';
+
+  @override
+  String get chatFolderMove => '移动到文件夹';
+
+  @override
+  String get chatFolderRemove => '移出文件夹';
+
+  @override
+  String get chatFolderInvalid => '请输入不重复的名称，最多 80 个字符。';
+
+  @override
+  String get chatFolderDelete => '删除文件夹';
+
+  @override
+  String get chatFolderDeleteHint => '同步设备上的对话将回到未分组，已归档的对话仍保持归档。';
+
+  @override
+  String get chatFolderFailed => '无法更新文件夹，请重试。';
+
+  @override
+  String get chatFolderOwner => '请先将这些对话移至当前助手。';
+
+  @override
+  String get chatFolderAll => '全部文件夹';
+
+  @override
+  String get chatSearchActive => '未归档';
+
+  @override
+  String get chatSearchArchived => '已归档';
+
+  @override
+  String get chatSearchBoth => '全部对话';
+
+  @override
+  String get chatSearchRestore => '在本机恢复并打开此对话？两端均未归档时将恢复同步。';
+
+  @override
+  String get lanDelta => '增量同步聊天和设置（预览）';
+
+  @override
+  String get lanDeltaHint =>
+      '请在两端开启，仅与信任的设备配对。配对码 2 分钟内有效。加密同步聊天和备份中的设置，包括 API 密钥、自定义请求头和请求体。删除聊天仅在本机生效。含未选附件或暂不支持内容的会话会跳过。';
+
+  @override
+  String get lanDeltaFiles => '两端均勾选以同步聊天附件';
+
+  @override
+  String get lanDeltaScan => '正在核对已保存的更改…';
+
+  @override
+  String get lanDeltaTransfer => '正在同步变更和缺少的附件…';
+
+  @override
+  String get lanDeltaConfirm => '正在等待另一台设备确认…';
+
+  @override
+  String get lanDeltaInterrupted => '同步中断或未收到确认。已保存的内容会保留，重新配对后可核对双方进度并继续。';
+
+  @override
+  String lanDeltaResult(int sent, int received, int skipped) {
+    return '同步结束。发送 $sent 条消息，接收 $received 条消息。跳过或有冲突的会话共 $skipped 个。';
+  }
+
+  @override
+  String get lanHint =>
+      '请连接同一可信局域网。两端将按各自的备份范围交换加密备份并合并，可能包含密钥。只与自己的设备配对，配对码 2 分钟内有效。';
+
+  @override
+  String get lanHost => '创建配对码';
+
+  @override
+  String get lanJoin => '加入并同步';
+
+  @override
+  String get lanCode => '配对码';
+
+  @override
+  String get lanPack => '正在准备加密备份…';
+
+  @override
+  String get lanSend => '正在双向传输备份…';
+
+  @override
+  String get lanStayOpen => '传输期间请勿切换到其他应用，以免中断同步。';
+
+  @override
+  String get lanWaiting => '正在等待另一台设备准备好备份…';
+
+  @override
+  String get lanConfirm => '正在确认两端已收到备份…';
+
+  @override
+  String get lanMerge => '正在本机合并备份…';
+
+  @override
+  String get lanAwaitMerge => '本机已合并，正在等待另一台设备完成…';
+
+  @override
+  String get lanError => '配对失败或已超时。请检查网络和防火墙，重新创建配对码。';
+
+  @override
+  String get lanTimeout => '同步等待超时，尚未合并。请检查两端网络并重新配对。';
+
+  @override
+  String get lanDisconnected => '传输中断，尚未合并。请检查网络并重新配对。';
+
+  @override
+  String get lanInvalidArchive => '备份大小无效或在传输中发生了变化。请重新准备备份后再试。';
+
+  @override
+  String get lanFileError => '无法读写备份文件。请检查本机存储空间和文件权限。';
+
+  @override
+  String get lanExportFailed => '本机无法准备加密备份。请检查备份设置后重试。';
+
+  @override
+  String get lanReceiptLost => '未能确认双方收到备份。本机尚未合并，请先核对另一台设备的数据再重试。';
+
+  @override
+  String get lanMergeFailed => '本机合并未能完成。请先核对两端数据，再决定是否重新同步。';
+
+  @override
+  String get lanLocalMerged =>
+      '本机已合并，但未收到另一台设备的完成确认。请重启 Kelivo 并核对两端数据，避免重复同步。';
+
+  @override
   String get backupPageLocalBackup => '本地备份';
 
   @override
@@ -41010,6 +41654,260 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get keyGroupKeep => '先不分';
+
+  @override
+  String get chatFolderNew => '在此新建对话';
+
+  @override
+  String get chatFolderDrafts => '文件夹草稿';
+
+  @override
+  String get chatFolderUnfiled => '未分组';
+
+  @override
+  String get chatFolderUnavailable => '文件夹已失效，将保存到未分组';
+
+  @override
+  String get chatForkRange => '选择分支范围';
+
+  @override
+  String get chatForkAll => '从开头到此消息';
+
+  @override
+  String get chatForkSummary => '从最近的摘要开始';
+
+  @override
+  String get chatForkSummaryHint => '带上这份摘要，以及摘要之后到所选消息为止的全部版本。';
+
+  @override
+  String get chatForkFailed => '无法创建分支，请等待生成结束后重新选择消息。';
+
+  @override
+  String get chatLinkCopy => '复制定位链接';
+
+  @override
+  String get chatLinkCopied => '已复制链接，请在已有此记录的设备上粘贴到搜索框。';
+
+  @override
+  String get chatLinkMissing => '本机找不到这条记录，请检查链接或先同步会话。';
+
+  @override
+  String get chatLinkInvalid => '定位链接格式不正确';
+
+  @override
+  String get chatLinkCopyError => '无法复制定位链接。';
+
+  @override
+  String get chatLinkOpen => '打开链接指向的会话';
+
+  @override
+  String get chatLinkMessage => '定位到这条消息的指定版本';
+
+  @override
+  String get chatLinkVersion => '预览其他版本';
+
+  @override
+  String get chatLinkSelect => '仅在本机切换';
+
+  @override
+  String get chatLinkEmpty => '此版本没有可预览的文字。';
+
+  @override
+  String get chatLinkScope => '定位链接不受搜索范围限制，仅打开本机已有记录。';
+
+  @override
+  String get lanReportTitle => '同步明细';
+
+  @override
+  String lanReportSummary(int changed, int pending) {
+    return '$changed 个会话有变化 · $pending 个待处理';
+  }
+
+  @override
+  String lanReportTotals(int sent, int received) {
+    return '对端已确认 $sent 条 · 本机已写入 $received 条';
+  }
+
+  @override
+  String get lanReportFolders => '本机已写入的文件夹变更';
+
+  @override
+  String get lanReportUnconfirmed => '未收到最终确认。已写入的内容会保留，请重连核对。';
+
+  @override
+  String get lanReportPending => '尚未收到确认的记录';
+
+  @override
+  String get lanReportRetention => '仅保留本次运行中最近的同步明细，名称以本机当前记录为准。';
+
+  @override
+  String get lanReportUnknown => '本机暂无可显示的会话';
+
+  @override
+  String get lanReportSent => '对端已确认';
+
+  @override
+  String get lanReportReceived => '本机已写入';
+
+  @override
+  String get lanReportMessages => '新增消息';
+
+  @override
+  String get lanReportVersions => '新增版本';
+
+  @override
+  String get lanReportEdits => '更新原版本';
+
+  @override
+  String get lanReportRepairs => '附件补传';
+
+  @override
+  String get lanReportCreated => '新建会话';
+
+  @override
+  String get lanReportRenamed => '标题已更新';
+
+  @override
+  String get lanReportHistory => '压缩与清空记录已更新';
+
+  @override
+  String get lanReportAssigned => '文件夹归属已更新';
+
+  @override
+  String get lanReportOrder => '消息顺序已更新';
+
+  @override
+  String get lanReportBytes => '附件传输量';
+
+  @override
+  String get lanReportReview => '待处理';
+
+  @override
+  String get lanReportCompare => '正在比对差异…';
+
+  @override
+  String get lanReportSend => '正在发送变更…';
+
+  @override
+  String get lanReportReceive => '正在接收变更…';
+
+  @override
+  String get lanReportSave => '正在写入本机…';
+
+  @override
+  String get lanReportViewVersions => '查看本机的消息版本';
+
+  @override
+  String get lanReportViewHistory => '查看本机压缩摘要';
+
+  @override
+  String get lanReasonBusy => '本机仍在生成回复，结束后再同步。';
+
+  @override
+  String get lanReasonSubtask => '子任务会话不参与同步。';
+
+  @override
+  String get lanReasonChanged => '扫描或传输期间会话状态发生变化，下一轮再核对。';
+
+  @override
+  String get lanReasonArchived => '本机已归档，取消归档后再同步。';
+
+  @override
+  String get lanReasonPeerPaused => '对端暂缓了此会话，请在对端核对。';
+
+  @override
+  String get lanReasonPeerSkipped => '对端跳过此会话，未说明原因。请查看对端的同步明细。';
+
+  @override
+  String get lanReasonDeleted => '本机有删除保护记录，未经确认不会找回。';
+
+  @override
+  String get lanReasonFilesDisabled => '两端都需允许同步附件，请检查配对设置。';
+
+  @override
+  String get lanReasonFileUnavailable => '附件不可用，请检查原文件是否存在及大小是否超限。';
+
+  @override
+  String get lanReasonUnsupported => '含暂不支持的消息格式，请检查两端应用版本。';
+
+  @override
+  String get lanReasonOversized => '单条记录超过传输上限。';
+
+  @override
+  String get lanReasonPeerVersion => '对端版本不支持此项，请更新后再试。';
+
+  @override
+  String get lanReasonHistoryMismatch => '无法确认共同历史，未合并此会话。请核对两端原文。';
+
+  @override
+  String get lanReasonRevisionMismatch => '消息归属或版本组不一致，请核对两端来源。';
+
+  @override
+  String get lanReasonDeletionProtected => '已删除的消息不会自动恢复，其他消息单独合并。';
+
+  @override
+  String get lanReasonRevisionHeld => '有版本无法安全覆盖，请核对两端内容。其他消息单独合并。';
+
+  @override
+  String get lanReasonContextInvalid => '压缩或清空记录未通过校验，请核对本机记录。';
+
+  @override
+  String get lanReasonContextHeld => '摘要或来源不一致，保留各自的压缩记录。消息合并情况见本轮计数。';
+
+  @override
+  String get lanReasonAssistantUnavailable => '无法确认所属助手，请检查助手配置。';
+
+  @override
+  String get lanReasonInterrupted => '传输中途结束，请重连核对该会话。';
+
+  @override
+  String get lanReasonLocalTitle => '双方各自保留标题。';
+
+  @override
+  String get lanReasonLocalOwner => '双方各自保留助手归属。';
+
+  @override
+  String get lanReasonLocalSelection => '本机保留了原先选中的版本。';
+
+  @override
+  String get lanSettingsRule => '首次同步会合并模型列表，其他已有且不同的设置各自保留。之后的改动会双向同步。';
+
+  @override
+  String lanSettingsTotals(int sent, int received) {
+    return '设置 · 对端已确认 $sent 项 · 本机已写入 $received 项';
+  }
+
+  @override
+  String lanSettingsHeld(int count) {
+    return '有 $count 项设置存在差异，已保留各自的值，不影响其他改动同步。';
+  }
+
+  @override
+  String get lanSettingsUnsupported => '对端版本暂不支持设置同步，请更新对端后再试。';
+
+  @override
+  String get lanSettingsDeferred => '设置未同步完成，请等两端保存完改动后重试。';
+
+  @override
+  String get lanSettingsChecked => '已核对设置，没有待同步的改动';
+
+  @override
+  String get lanSettingsUnavailable => '未能读取其中一端的设置，请确认两端应用都已启动完成。';
+
+  @override
+  String get lanSettingsTooLarge => '本次设置更新超过 64 MiB，请改用加密备份迁移。';
+
+  @override
+  String get lanSettingsInvalid => '设置校验未通过，本轮未替换设置。请检查两端的应用版本。';
+
+  @override
+  String get lanSettingsWriteFailed => '其中一端未能保存设置，请检查存储空间后重试。';
+
+  @override
+  String get lanSettingsRefreshFailed => '设置已保存，但有一端未能刷新。请再次同步或重启应用。';
+
+  @override
+  String get lanSettingsReceiptFailed => '设置已保存，但未完成双方确认。请再次同步以核对两端。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -43284,6 +44182,201 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get backupPageBackupNow => '立即備份';
+
+  @override
+  String get lanTitle => '區域網路同步';
+
+  @override
+  String get lanAuto => '前景自動同步';
+
+  @override
+  String get lanAutoHint =>
+      '只與自己信任的裝置配對，兩端應用程式都要保持在前景。加密同步聊天和備份中的設定，包括 API 金鑰、自訂請求標頭和請求本文。刪除聊天只在本機生效。配對碼 2 分鐘內有效，建立配對碼的裝置變更位址後需重新配對。';
+
+  @override
+  String get lanAutoConnecting => '正在連線…';
+
+  @override
+  String get lanAutoOnline => '已連線，等待聊天或設定更新';
+
+  @override
+  String get lanAutoRetry => '連線已中斷，正在自動重試…';
+
+  @override
+  String get lanAutoPaused => '自動同步已暫停';
+
+  @override
+  String get lanAutoForget => '解除配對';
+
+  @override
+  String get lanAutoReset => '對話資料庫已更換。請解除配對，再重新配對。';
+
+  @override
+  String get lanAutoStorage => '無法存取系統安全儲存空間，配對變更可能未儲存。';
+
+  @override
+  String get lanAutoNow => '立即同步';
+
+  @override
+  String get lanAutoOnceError => '本次同步未完成，已儲存的對話會保留。請確認另一部裝置已開啟同步後再試。';
+
+  @override
+  String get lanAutoWait => '正在等待其他工作結束…';
+
+  @override
+  String get lanAutoFilesOff => '附件同步已關閉，含附件的對話將略過';
+
+  @override
+  String get lanAutoFilesOn => '已開啟對話附件同步';
+
+  @override
+  String get lanAutoRecover => '已在本機刪除，配對裝置仍有副本';
+
+  @override
+  String get lanAutoRecoverConfirm => '要從配對裝置還原這段對話的最新副本嗎？還原後這段對話會重新同步。';
+
+  @override
+  String get lanAutoConflicts => '以下對話無法合併，請核對兩端的歷史記錄和助理歸屬。';
+
+  @override
+  String get lanPartial => '部分訊息或摘要保留在本機，其他變更已合併。';
+
+  @override
+  String get chatFolderShort => '資料夾';
+
+  @override
+  String get chatMoveToAssistant => '移至助理';
+
+  @override
+  String get chatFolderCreate => '新增資料夾';
+
+  @override
+  String get chatFolderName => '資料夾名稱';
+
+  @override
+  String get chatFolderMove => '移至資料夾';
+
+  @override
+  String get chatFolderRemove => '移出資料夾';
+
+  @override
+  String get chatFolderInvalid => '請輸入不重複的名稱，最多 80 個字元。';
+
+  @override
+  String get chatFolderDelete => '刪除資料夾';
+
+  @override
+  String get chatFolderDeleteHint => '同步裝置上的對話將回到未分組，已封存的對話仍保持封存。';
+
+  @override
+  String get chatFolderFailed => '無法更新資料夾，請重試。';
+
+  @override
+  String get chatFolderOwner => '請先將這些對話移至目前的助理。';
+
+  @override
+  String get chatFolderAll => '所有資料夾';
+
+  @override
+  String get chatSearchActive => '未封存';
+
+  @override
+  String get chatSearchArchived => '已封存';
+
+  @override
+  String get chatSearchBoth => '所有對話';
+
+  @override
+  String get chatSearchRestore => '要在本機還原並開啟此對話嗎？兩端均未封存時將恢復同步。';
+
+  @override
+  String get lanDelta => '增量同步聊天和設定（預覽）';
+
+  @override
+  String get lanDeltaHint =>
+      '請在兩端開啟，只與信任的裝置配對。配對碼 2 分鐘內有效。加密同步聊天和備份中的設定，包括 API 金鑰、自訂請求標頭和請求本文。刪除聊天只在本機生效。含未選附件或暫不支援內容的對話會略過。';
+
+  @override
+  String get lanDeltaFiles => '兩端均勾選以同步對話附件';
+
+  @override
+  String get lanDeltaScan => '正在核對已儲存的變更…';
+
+  @override
+  String get lanDeltaTransfer => '正在同步變更和缺少的附件…';
+
+  @override
+  String get lanDeltaConfirm => '正在等待另一台裝置確認…';
+
+  @override
+  String get lanDeltaInterrupted => '同步中斷或未收到確認。已儲存的內容會保留，重新配對後可核對雙方進度並繼續。';
+
+  @override
+  String lanDeltaResult(int sent, int received, int skipped) {
+    return '同步結束。傳送 $sent 則訊息，接收 $received 則訊息。略過或有衝突的對話共 $skipped 個。';
+  }
+
+  @override
+  String get lanHint =>
+      '請連線至同一個可信任的區域網路。兩端會依各自的備份範圍交換並合併加密備份，其中可能包含金鑰。只與自己的裝置配對，配對碼 2 分鐘內有效。';
+
+  @override
+  String get lanHost => '建立配對碼';
+
+  @override
+  String get lanJoin => '加入並同步';
+
+  @override
+  String get lanCode => '配對碼';
+
+  @override
+  String get lanPack => '正在準備加密備份…';
+
+  @override
+  String get lanSend => '正在雙向傳輸備份…';
+
+  @override
+  String get lanStayOpen => '請勿在傳輸期間切換到其他 App，以免中斷同步。';
+
+  @override
+  String get lanWaiting => '正在等候另一部裝置準備好備份…';
+
+  @override
+  String get lanConfirm => '正在確認兩部裝置均已收到備份…';
+
+  @override
+  String get lanMerge => '正在此裝置上合併備份…';
+
+  @override
+  String get lanAwaitMerge => '此裝置已合併，正在等候另一部裝置完成…';
+
+  @override
+  String get lanError => '配對失敗或已逾時。請檢查網路和防火牆，重新建立配對碼。';
+
+  @override
+  String get lanTimeout => '同步等候逾時，尚未合併。請檢查兩端網路並重新配對。';
+
+  @override
+  String get lanDisconnected => '傳輸中斷，尚未合併。請檢查網路並重新配對。';
+
+  @override
+  String get lanInvalidArchive => '備份大小無效或在傳輸期間發生變化。請重新準備備份後再試。';
+
+  @override
+  String get lanFileError => '無法讀寫備份檔案。請檢查此裝置的儲存空間與檔案權限。';
+
+  @override
+  String get lanExportFailed => '此裝置無法準備加密備份。請檢查備份設定後再試。';
+
+  @override
+  String get lanReceiptLost => '未能確認雙方收到備份。此裝置尚未合併，請先核對另一部裝置的資料再試。';
+
+  @override
+  String get lanMergeFailed => '此裝置未能完成合併。請先核對兩部裝置的資料，再決定是否重新同步。';
+
+  @override
+  String get lanLocalMerged =>
+      '此裝置已合併，但未收到另一部裝置的完成確認。請重新啟動 Kelivo 並核對兩部裝置的資料，避免重複同步。';
 
   @override
   String get backupPageLocalBackup => '本機備份';
@@ -61703,4 +62796,258 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get keyGroupKeep => '先不分';
+
+  @override
+  String get chatFolderNew => '在此建立對話';
+
+  @override
+  String get chatFolderDrafts => '資料夾草稿';
+
+  @override
+  String get chatFolderUnfiled => '未分組';
+
+  @override
+  String get chatFolderUnavailable => '資料夾已失效，對話將不分組儲存';
+
+  @override
+  String get chatForkRange => '選擇分支範圍';
+
+  @override
+  String get chatForkAll => '從開頭到這則訊息';
+
+  @override
+  String get chatForkSummary => '從最近的摘要開始';
+
+  @override
+  String get chatForkSummaryHint => '保留此摘要，以及摘要後至所選訊息的所有版本。';
+
+  @override
+  String get chatForkFailed => '無法建立分支，請等候生成結束後重新選擇訊息。';
+
+  @override
+  String get chatLinkCopy => '複製定位連結';
+
+  @override
+  String get chatLinkCopied => '已複製連結，請在已有此記錄的裝置上貼入搜尋框。';
+
+  @override
+  String get chatLinkMissing => '本機找不到這筆記錄，請檢查連結或先同步對話。';
+
+  @override
+  String get chatLinkInvalid => '定位連結格式不正確';
+
+  @override
+  String get chatLinkCopyError => '無法複製定位連結。';
+
+  @override
+  String get chatLinkOpen => '開啟連結指向的對話';
+
+  @override
+  String get chatLinkMessage => '前往這則訊息的指定版本';
+
+  @override
+  String get chatLinkVersion => '預覽其他版本';
+
+  @override
+  String get chatLinkSelect => '僅在本機切換';
+
+  @override
+  String get chatLinkEmpty => '此版本沒有可預覽的文字。';
+
+  @override
+  String get chatLinkScope => '定位連結不受搜尋範圍限制，只會開啟本機已有的記錄。';
+
+  @override
+  String get lanReportTitle => '同步明細';
+
+  @override
+  String lanReportSummary(int changed, int pending) {
+    return '$changed 個對話有變更 · $pending 個待處理';
+  }
+
+  @override
+  String lanReportTotals(int sent, int received) {
+    return '對端已確認 $sent 筆 · 本機已寫入 $received 筆';
+  }
+
+  @override
+  String get lanReportFolders => '本機已儲存的資料夾變更';
+
+  @override
+  String get lanReportUnconfirmed => '未收到最終確認。已儲存的內容會保留，請重新連線核對。';
+
+  @override
+  String get lanReportPending => '尚未收到確認的記錄';
+
+  @override
+  String get lanReportRetention => '只保留本次執行期間最近的同步明細，名稱以本機目前記錄為準。';
+
+  @override
+  String get lanReportUnknown => '本機無可顯示的對話';
+
+  @override
+  String get lanReportSent => '對端已確認';
+
+  @override
+  String get lanReportReceived => '本機已儲存';
+
+  @override
+  String get lanReportMessages => '新增訊息';
+
+  @override
+  String get lanReportVersions => '新增版本';
+
+  @override
+  String get lanReportEdits => '更新原版本';
+
+  @override
+  String get lanReportRepairs => '附件補傳';
+
+  @override
+  String get lanReportCreated => '新建對話';
+
+  @override
+  String get lanReportRenamed => '標題已更新';
+
+  @override
+  String get lanReportHistory => '壓縮與清空記錄已更新';
+
+  @override
+  String get lanReportAssigned => '資料夾歸屬已更新';
+
+  @override
+  String get lanReportOrder => '訊息順序已更新';
+
+  @override
+  String get lanReportBytes => '附件傳輸量';
+
+  @override
+  String get lanReportReview => '待處理';
+
+  @override
+  String get lanReportCompare => '正在比對差異…';
+
+  @override
+  String get lanReportSend => '正在傳送變更…';
+
+  @override
+  String get lanReportReceive => '正在接收變更…';
+
+  @override
+  String get lanReportSave => '正在儲存到本機…';
+
+  @override
+  String get lanReportViewVersions => '查看本機的訊息版本';
+
+  @override
+  String get lanReportViewHistory => '查看本機壓縮摘要';
+
+  @override
+  String get lanReasonBusy => '本機仍在生成回覆，完成後再同步。';
+
+  @override
+  String get lanReasonSubtask => '子任務對話不參與同步。';
+
+  @override
+  String get lanReasonChanged => '掃描或傳輸時對話狀態有變，下一輪再核對。';
+
+  @override
+  String get lanReasonArchived => '本機已封存，解除封存後再同步。';
+
+  @override
+  String get lanReasonPeerPaused => '對端暫緩此對話，請在對端核對。';
+
+  @override
+  String get lanReasonPeerSkipped => '對端跳過此對話，未提供原因。請查看對端同步明細。';
+
+  @override
+  String get lanReasonDeleted => '本機有刪除保護記錄，未經確認不會復原。';
+
+  @override
+  String get lanReasonFilesDisabled => '兩端都須允許同步附件，請檢查配對設定。';
+
+  @override
+  String get lanReasonFileUnavailable => '附件無法使用，請檢查原檔及大小限制。';
+
+  @override
+  String get lanReasonUnsupported => '含暫不支援的訊息格式，請檢查兩端應用程式版本。';
+
+  @override
+  String get lanReasonOversized => '單筆記錄超過傳輸上限。';
+
+  @override
+  String get lanReasonPeerVersion => '對端版本不支援此項，請更新後再試。';
+
+  @override
+  String get lanReasonHistoryMismatch => '無法確認共同歷史，未合併此對話。請核對兩端原文。';
+
+  @override
+  String get lanReasonRevisionMismatch => '訊息歸屬或版本群組不一致，請核對兩端來源。';
+
+  @override
+  String get lanReasonDeletionProtected => '已刪除的訊息不會自動復原，其他訊息個別合併。';
+
+  @override
+  String get lanReasonRevisionHeld => '有版本無法安全覆寫，請核對兩端內容。其他訊息個別合併。';
+
+  @override
+  String get lanReasonContextInvalid => '壓縮或清空記錄未通過驗證，請核對本機記錄。';
+
+  @override
+  String get lanReasonContextHeld => '摘要或來源不一致，保留各自的壓縮記錄。訊息合併情況見本輪計數。';
+
+  @override
+  String get lanReasonAssistantUnavailable => '無法確認所屬助手，請檢查助手設定。';
+
+  @override
+  String get lanReasonInterrupted => '傳輸中途結束，請重新連線核對該對話。';
+
+  @override
+  String get lanReasonLocalTitle => '雙方各自保留標題。';
+
+  @override
+  String get lanReasonLocalOwner => '雙方各自保留助手歸屬。';
+
+  @override
+  String get lanReasonLocalSelection => '本機保留了原先選取的版本。';
+
+  @override
+  String get lanSettingsRule => '首次同步會合併模型清單，其他已有且不同的設定各自保留。之後的變更會雙向同步。';
+
+  @override
+  String lanSettingsTotals(int sent, int received) {
+    return '設定 · 對方已確認 $sent 項 · 本機已寫入 $received 項';
+  }
+
+  @override
+  String lanSettingsHeld(int count) {
+    return '有 $count 項設定存在差異，已保留各自的值，不影響其他變更同步。';
+  }
+
+  @override
+  String get lanSettingsUnsupported => '對方版本暫不支援設定同步，請更新對方裝置後再試。';
+
+  @override
+  String get lanSettingsDeferred => '設定尚未同步完成，請等兩端儲存完變更後重試。';
+
+  @override
+  String get lanSettingsChecked => '已核對設定，沒有待同步的變更';
+
+  @override
+  String get lanSettingsUnavailable => '無法讀取其中一端的設定，請確認兩端應用程式都已完成啟動。';
+
+  @override
+  String get lanSettingsTooLarge => '這次設定更新超過 64 MiB，請改用加密備份移轉。';
+
+  @override
+  String get lanSettingsInvalid => '設定驗證未通過，這一輪未取代設定。請檢查兩端的應用程式版本。';
+
+  @override
+  String get lanSettingsWriteFailed => '其中一端未能儲存設定，請檢查儲存空間後重試。';
+
+  @override
+  String get lanSettingsRefreshFailed => '設定已儲存，但有一端未能重新整理。請再次同步或重新啟動應用程式。';
+
+  @override
+  String get lanSettingsReceiptFailed => '設定已儲存，但未完成雙方確認。請再次同步以核對兩端。';
 }

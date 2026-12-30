@@ -179,6 +179,62 @@ void formTest(String description, WidgetTesterCallback callback) {
 }
 
 void main() {
+  formTest(
+    'mobile keeps remote path and protocol updates when saving another field',
+    (tester) async {
+      final settings = await mount(tester, false);
+      final updated = settings
+          .getProviderConfig('Relay')
+          .copyWith(chatPath: '/new/chat', promptCacheKeyEnabled: true);
+      await settings.setProviderConfig('Relay', updated);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<TextField>(providerField('API Path')).controller!.text,
+        '/new/chat',
+      );
+      await settings.setProviderConfig(
+        'Relay',
+        updated.copyWith(useResponseApi: true),
+      );
+      await tester.pumpAndSettle();
+      expect(providerField('API Path'), findsNothing);
+      final key = find.descendant(
+        of: find.byKey(const ValueKey('provider-key')),
+        matching: find.byType(TextField),
+      );
+      await tester.ensureVisible(key);
+      await tester.enterText(key, 'synthetic-next');
+      await tester.pumpAndSettle();
+      final saved = settings.getProviderConfig('Relay');
+      expect(saved.apiKey, 'synthetic-next');
+      expect(saved.promptCacheKeyEnabled, isTrue);
+      expect(saved.useResponseApi, isTrue);
+      expect(saved.chatPath, '/new/chat');
+    },
+  );
+
+  formTest(
+    'incoming provider change preserves an uncommitted mobile URL draft',
+    (tester) async {
+      final settings = await mount(tester, false);
+      await edit(tester, 'https://draft.invalid/v1');
+      await settings.setProviderConfig(
+        'Relay',
+        settings
+            .getProviderConfig('Relay')
+            .copyWith(baseUrl: 'https://other.invalid/v1', models: ['new']),
+      );
+      await tester.pumpAndSettle();
+      expect(value(tester), 'https://draft.invalid/v1');
+      await blur(tester);
+      expect(
+        settings.getProviderConfig('Relay').baseUrl,
+        'https://draft.invalid/v1',
+      );
+      expect(settings.getProviderConfig('Relay').models, ['new']);
+    },
+  );
+
   formTest('mobile ordinary provider fields use normal input', (tester) async {
     await mount(tester, false);
     expect(

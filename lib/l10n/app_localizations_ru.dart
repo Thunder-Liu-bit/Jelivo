@@ -2411,6 +2411,230 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupPageBackupNow => 'Создать резервную копию';
 
   @override
+  String get lanTitle => 'Синхронизация по локальной сети';
+
+  @override
+  String get lanAuto => 'Автосинхронизация на переднем плане';
+
+  @override
+  String get lanAutoHint =>
+      'Связывайте только свои доверенные устройства. Держите оба приложения на переднем плане. Чаты и настройки из резервной копии, включая ключи API, заголовки и тела запросов, передаются в зашифрованном виде. Удаление чатов действует только локально. Код действителен 2 минуты. При смене адреса узла повторите сопряжение.';
+
+  @override
+  String get lanAutoConnecting => 'Подключение…';
+
+  @override
+  String get lanAutoOnline =>
+      'Подключено · отслеживаются изменения чатов и настроек';
+
+  @override
+  String get lanAutoRetry => 'Нет соединения. Повторная попытка…';
+
+  @override
+  String get lanAutoPaused => 'Автосинхронизация приостановлена';
+
+  @override
+  String get lanAutoForget => 'Забыть устройство';
+
+  @override
+  String get lanAutoReset =>
+      'База чатов изменилась. Удалите сопряжение и подключите устройство заново.';
+
+  @override
+  String get lanAutoStorage =>
+      'Защищённое хранилище недоступно. Изменения сопряжения могли не сохраниться.';
+
+  @override
+  String get lanAutoNow => 'Синхронизировать сейчас';
+
+  @override
+  String get lanAutoOnceError =>
+      'Синхронизация не завершена. Сохранённые чаты остались на устройстве. Проверьте, что синхронизация на другом устройстве включена, и повторите попытку.';
+
+  @override
+  String get lanAutoWait => 'Ожидание завершения другой задачи…';
+
+  @override
+  String get lanAutoFilesOff =>
+      'Вложения отключены · чаты с файлами пропускаются';
+
+  @override
+  String get lanAutoFilesOn => 'Вложения чатов включены';
+
+  @override
+  String get lanAutoRecover =>
+      'Удалены здесь, но сохранились на связанном устройстве';
+
+  @override
+  String get lanAutoRecoverConfirm =>
+      'Восстановить последнюю копию этого чата со связанного устройства? Синхронизация чата возобновится.';
+
+  @override
+  String get lanAutoConflicts =>
+      'Не удалось объединить эти чаты. Проверьте историю и ассистента на обоих устройствах.';
+
+  @override
+  String get lanPartial =>
+      'Некоторые сообщения или сводки остались на устройстве. Остальные изменения объединены.';
+
+  @override
+  String get chatFolderShort => 'Папка';
+
+  @override
+  String get chatMoveToAssistant => 'Переместить к ассистенту';
+
+  @override
+  String get chatFolderCreate => 'Новая папка';
+
+  @override
+  String get chatFolderName => 'Имя папки';
+
+  @override
+  String get chatFolderMove => 'Переместить в папку';
+
+  @override
+  String get chatFolderRemove => 'Убрать из папки';
+
+  @override
+  String get chatFolderInvalid =>
+      'Введите уникальное имя длиной до 80 символов.';
+
+  @override
+  String get chatFolderDelete => 'Удалить папку';
+
+  @override
+  String get chatFolderDeleteHint =>
+      'Чаты на синхронизированных устройствах останутся без папки. Архивные чаты останутся в архиве.';
+
+  @override
+  String get chatFolderFailed =>
+      'Не удалось обновить папку. Повторите попытку.';
+
+  @override
+  String get chatFolderOwner =>
+      'Сначала переместите эти чаты к текущему ассистенту.';
+
+  @override
+  String get chatFolderAll => 'Все папки';
+
+  @override
+  String get chatSearchActive => 'Вне архива';
+
+  @override
+  String get chatSearchArchived => 'В архиве';
+
+  @override
+  String get chatSearchBoth => 'Все чаты';
+
+  @override
+  String get chatSearchRestore =>
+      'Восстановить и открыть чат на этом устройстве? Синхронизация возобновится после восстановления на обоих устройствах.';
+
+  @override
+  String get lanDelta =>
+      'Синхронизация изменений чатов и настроек (предварительная версия)';
+
+  @override
+  String get lanDeltaHint =>
+      'Включите на обоих устройствах. Связывайте только доверенные устройства. Код действителен 2 минуты. Чаты и настройки из резервной копии, включая ключи API, заголовки и тела запросов, передаются в зашифрованном виде. Удаление чатов действует только локально. Чаты с исключёнными файлами или неподдерживаемым содержимым пропускаются.';
+
+  @override
+  String get lanDeltaFiles =>
+      'Включите на обоих устройствах для передачи вложений';
+
+  @override
+  String get lanDeltaScan => 'Проверка сохранённых изменений…';
+
+  @override
+  String get lanDeltaTransfer =>
+      'Синхронизация изменений и недостающих файлов…';
+
+  @override
+  String get lanDeltaConfirm => 'Ожидание подтверждения с другого устройства…';
+
+  @override
+  String get lanDeltaInterrupted =>
+      'Синхронизация прервана или не подтверждена. Сохранённые изменения не потеряны. Повторите сопряжение для сверки и продолжения.';
+
+  @override
+  String lanDeltaResult(int sent, int received, int skipped) {
+    return 'Синхронизация завершена. Сообщений отправлено — $sent, получено — $received. Пропущенных или конфликтующих чатов — $skipped.';
+  }
+
+  @override
+  String get lanHint =>
+      'Используйте одну и ту же доверенную сеть. Оба устройства объединяют зашифрованные резервные копии в соответствии с их собственными областями резервного копирования; в них могут быть ключи. Подключайте только собственные устройства. Коды действуют 2 минуты.';
+
+  @override
+  String get lanHost => 'Создать код';
+
+  @override
+  String get lanJoin => 'Подключиться и синхронизировать';
+
+  @override
+  String get lanCode => 'Код сопряжения';
+
+  @override
+  String get lanPack => 'Подготовка зашифрованной резервной копии…';
+
+  @override
+  String get lanSend => 'Обмен резервными копиями…';
+
+  @override
+  String get lanStayOpen =>
+      'Во время передачи не переключайтесь на другие приложения, чтобы не прервать синхронизацию.';
+
+  @override
+  String get lanWaiting =>
+      'Ждём, пока другое устройство подготовит резервную копию…';
+
+  @override
+  String get lanConfirm => 'Подтверждаем получение копий на обоих устройствах…';
+
+  @override
+  String get lanMerge => 'Объединяем данные на этом устройстве…';
+
+  @override
+  String get lanAwaitMerge =>
+      'Данные на этом устройстве объединены. Ждём завершения на другом устройстве…';
+
+  @override
+  String get lanError =>
+      'Не удалось выполнить сопряжение. Проверьте сеть и брандмауэр, затем создайте новый код.';
+
+  @override
+  String get lanTimeout =>
+      'Время ожидания истекло до объединения данных. Проверьте сеть на обоих устройствах и повторите сопряжение.';
+
+  @override
+  String get lanDisconnected =>
+      'Передача прервана до объединения данных. Проверьте соединение и повторите сопряжение.';
+
+  @override
+  String get lanInvalidArchive =>
+      'Недопустимый размер копии или размер изменился при передаче. Создайте новую копию и повторите попытку.';
+
+  @override
+  String get lanFileError =>
+      'Не удалось прочитать или сохранить копию. Проверьте свободное место и права доступа.';
+
+  @override
+  String get lanExportFailed =>
+      'Не удалось подготовить зашифрованную копию на этом устройстве. Проверьте настройки резервного копирования и повторите попытку.';
+
+  @override
+  String get lanReceiptLost =>
+      'Не удалось подтвердить получение. На этом устройстве объединение не началось. Перед повтором проверьте данные на другом устройстве.';
+
+  @override
+  String get lanMergeFailed =>
+      'Не удалось завершить объединение на этом устройстве. Перед повтором проверьте данные на обоих устройствах.';
+
+  @override
+  String get lanLocalMerged =>
+      'Данные на этом устройстве объединены. Другое устройство не подтвердило завершение. Перезапустите Kelivo и проверьте данные на обоих устройствах перед повторной синхронизацией.';
+
+  @override
   String get backupPageLocalBackup => 'Локальная резервная копия';
 
   @override
@@ -22355,4 +22579,295 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get keyGroupKeep => 'Оставить вместе';
+
+  @override
+  String get chatFolderNew => 'Новый чат в этой папке';
+
+  @override
+  String get chatFolderDrafts => 'Черновики из папок';
+
+  @override
+  String get chatFolderUnfiled => 'Без папки';
+
+  @override
+  String get chatFolderUnavailable =>
+      'Папка недоступна. Чат сохранится без папки.';
+
+  @override
+  String get chatForkRange => 'Выберите историю ветки';
+
+  @override
+  String get chatForkAll => 'С начала до этого сообщения';
+
+  @override
+  String get chatForkSummary => 'С последней сводки';
+
+  @override
+  String get chatForkSummaryHint =>
+      'Включить сводку и все версии последующих сообщений до выбранного включительно.';
+
+  @override
+  String get chatForkFailed =>
+      'Не удалось создать ветку. Дождитесь конца генерации и выберите сообщение снова.';
+
+  @override
+  String get chatLinkCopy => 'Скопировать ссылку на место в чате';
+
+  @override
+  String get chatLinkCopied =>
+      'Ссылка скопирована. Вставьте её в поиск на устройстве, где уже есть эта запись.';
+
+  @override
+  String get chatLinkMissing =>
+      'Запись недоступна. Проверьте ссылку или синхронизируйте чат.';
+
+  @override
+  String get chatLinkInvalid => 'Неверная ссылка на чат';
+
+  @override
+  String get chatLinkCopyError => 'Не удалось скопировать ссылку.';
+
+  @override
+  String get chatLinkOpen => 'Открыть чат по ссылке';
+
+  @override
+  String get chatLinkMessage => 'Перейти к этой версии сообщения';
+
+  @override
+  String get chatLinkVersion => 'Просмотр другой версии';
+
+  @override
+  String get chatLinkSelect => 'Сменить на этом устройстве';
+
+  @override
+  String get chatLinkEmpty => 'В этой версии нет текста для просмотра.';
+
+  @override
+  String get chatLinkScope =>
+      'Фильтры поиска не применяются. По ссылке открываются только записи, уже имеющиеся на этом устройстве.';
+
+  @override
+  String get lanReportTitle => 'Подробности синхронизации';
+
+  @override
+  String lanReportSummary(int changed, int pending) {
+    return 'Изменено чатов: $changed · Требуют внимания: $pending';
+  }
+
+  @override
+  String lanReportTotals(int sent, int received) {
+    return 'Подтверждено другой стороной: $sent · Сохранено здесь: $received';
+  }
+
+  @override
+  String get lanReportFolders => 'Изменения папок на этом устройстве';
+
+  @override
+  String get lanReportUnconfirmed =>
+      'Нет итогового подтверждения. Записанные изменения сохранены. Подключитесь снова для сверки.';
+
+  @override
+  String get lanReportPending => 'Записи без подтверждения';
+
+  @override
+  String get lanReportRetention =>
+      'Доступны только недавние операции текущего сеанса. Названия чатов взяты с этого устройства.';
+
+  @override
+  String get lanReportUnknown => 'Чат недоступен на устройстве';
+
+  @override
+  String get lanReportSent => 'Подтверждено другой стороной';
+
+  @override
+  String get lanReportReceived => 'Сохранено здесь';
+
+  @override
+  String get lanReportMessages => 'Новые сообщения';
+
+  @override
+  String get lanReportVersions => 'Новые версии';
+
+  @override
+  String get lanReportEdits => 'Обновлённые версии';
+
+  @override
+  String get lanReportRepairs => 'Восстановленные вложения';
+
+  @override
+  String get lanReportCreated => 'Новый чат';
+
+  @override
+  String get lanReportRenamed => 'Название обновлено';
+
+  @override
+  String get lanReportHistory => 'История контекста обновлена';
+
+  @override
+  String get lanReportAssigned => 'Папка чата обновлена';
+
+  @override
+  String get lanReportOrder => 'Порядок сообщений обновлён';
+
+  @override
+  String get lanReportBytes => 'Передано вложений';
+
+  @override
+  String get lanReportReview => 'Требует внимания';
+
+  @override
+  String get lanReportCompare => 'Сравнение изменений…';
+
+  @override
+  String get lanReportSend => 'Отправка изменений…';
+
+  @override
+  String get lanReportReceive => 'Получение изменений…';
+
+  @override
+  String get lanReportSave => 'Сохранение на устройстве…';
+
+  @override
+  String get lanReportViewVersions => 'Посмотреть версии на устройстве';
+
+  @override
+  String get lanReportViewHistory => 'Посмотреть локальные сводки';
+
+  @override
+  String get lanReasonBusy =>
+      'Дождитесь завершения генерации на этом устройстве.';
+
+  @override
+  String get lanReasonSubtask => 'Чаты подзадач исключены.';
+
+  @override
+  String get lanReasonChanged =>
+      'Чат изменился во время передачи. Проверьте его при следующей синхронизации.';
+
+  @override
+  String get lanReasonArchived =>
+      'Чат в местном архиве. Восстановите его для синхронизации.';
+
+  @override
+  String get lanReasonPeerPaused =>
+      'Другое устройство приостановило чат. Проверьте его там.';
+
+  @override
+  String get lanReasonPeerSkipped =>
+      'Другое устройство пропустило чат без указания причины. Посмотрите сведения на нём.';
+
+  @override
+  String get lanReasonDeleted =>
+      'Защита после удаления. Восстановление требует подтверждения.';
+
+  @override
+  String get lanReasonFilesDisabled =>
+      'Включите передачу вложений на обоих устройствах.';
+
+  @override
+  String get lanReasonFileUnavailable =>
+      'Вложение недоступно. Проверьте файл и его размер.';
+
+  @override
+  String get lanReasonUnsupported =>
+      'Формат сообщения не поддерживается. Проверьте версии приложений.';
+
+  @override
+  String get lanReasonOversized => 'Запись превышает лимит передачи.';
+
+  @override
+  String get lanReasonPeerVersion =>
+      'Обновите приложение на другом устройстве и повторите попытку.';
+
+  @override
+  String get lanReasonHistoryMismatch =>
+      'Общая история не подтверждена. Сверьте оба чата.';
+
+  @override
+  String get lanReasonRevisionMismatch =>
+      'Версия относится к другому чату или группе. Проверьте источники.';
+
+  @override
+  String get lanReasonDeletionProtected =>
+      'Удалённые сообщения не восстановлены. Остальные синхронизируются отдельно.';
+
+  @override
+  String get lanReasonRevisionHeld =>
+      'Нельзя безопасно заменить версию. Сравните обе копии.';
+
+  @override
+  String get lanReasonContextInvalid =>
+      'Не удалось проверить историю контекста. Проверьте локальные сводки.';
+
+  @override
+  String get lanReasonContextHeld =>
+      'Сводки или источники различаются. Истории сохранены отдельно. Смотрите счётчики сообщений.';
+
+  @override
+  String get lanReasonAssistantUnavailable =>
+      'Не удалось проверить ассистента. Проверьте настройки.';
+
+  @override
+  String get lanReasonInterrupted =>
+      'Передача чата прервана. Проверьте после подключения.';
+
+  @override
+  String get lanReasonLocalTitle => 'На устройствах сохранены свои названия.';
+
+  @override
+  String get lanReasonLocalOwner => 'На устройствах сохранены свои ассистенты.';
+
+  @override
+  String get lanReasonLocalSelection =>
+      'На этом устройстве сохранена выбранная версия.';
+
+  @override
+  String get lanSettingsRule =>
+      'При первой синхронизации списки моделей объединяются, а различающиеся настройки сохраняются на каждом устройстве. Дальнейшие изменения передаются в обе стороны.';
+
+  @override
+  String lanSettingsTotals(int sent, int received) {
+    return 'Настройки · подтверждено на другом устройстве $sent · сохранено здесь $received';
+  }
+
+  @override
+  String lanSettingsHeld(int count) {
+    return 'При расхождениях сохранены местные значения настроек ($count). Остальные изменения можно синхронизировать.';
+  }
+
+  @override
+  String get lanSettingsUnsupported =>
+      'Другое устройство пока не поддерживает синхронизацию настроек. Обновите приложение на нём.';
+
+  @override
+  String get lanSettingsDeferred =>
+      'Синхронизация настроек не завершена. Повторите после сохранения изменений на обоих устройствах.';
+
+  @override
+  String get lanSettingsChecked =>
+      'Настройки проверены · нет изменений для синхронизации';
+
+  @override
+  String get lanSettingsUnavailable =>
+      'Не удалось прочитать настройки одного из устройств. Дождитесь запуска обоих приложений.';
+
+  @override
+  String get lanSettingsTooLarge =>
+      'Изменения настроек превышают 64 МиБ. Перенесите их с помощью зашифрованной резервной копии.';
+
+  @override
+  String get lanSettingsInvalid =>
+      'Настройки не прошли проверку и не были заменены. Проверьте версии обоих приложений.';
+
+  @override
+  String get lanSettingsWriteFailed =>
+      'Одному устройству не удалось сохранить настройки. Проверьте свободное место и повторите попытку.';
+
+  @override
+  String get lanSettingsRefreshFailed =>
+      'Настройки сохранены, но не применились в одном из приложений. Повторите синхронизацию или перезапустите приложение.';
+
+  @override
+  String get lanSettingsReceiptFailed =>
+      'Настройки сохранены, но подтверждение не завершено. Повторите синхронизацию для проверки обеих копий.';
 }

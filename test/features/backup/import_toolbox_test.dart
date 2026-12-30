@@ -79,6 +79,7 @@ class _RecordingBackup extends BackupProvider {
     File file,
     WebDavConfig cfg, {
     RestoreMode mode = RestoreMode.overwrite,
+    Future<void> Function()? beforeMerge,
     BackupProgressSink? onProgress,
     BackupCancelToken? cancelToken,
     bool allowUnverifiedForwardCompatible = false,

@@ -27,6 +27,14 @@ class TagProvider extends ChangeNotifier {
 
   late final Future<void> loaded;
 
+  Future<void> reloadFromLan() async {
+    await loaded;
+    _tags.clear();
+    _assignment.clear();
+    _collapsed.clear();
+    await _load();
+  }
+
   Future<void> _load() async {
     await preferences.load();
     final rawTags = preferences.getString(_tagsKey);

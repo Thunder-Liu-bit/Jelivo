@@ -643,8 +643,29 @@ class McpProvider extends ChangeNotifier {
   bool isOAuthAuthorized(String id) =>
       getById(id)?.oauth?.accessToken.isNotEmpty == true;
 
-  Future<void> _load() async {
-    await preferences.load();
+  Future<void> reloadFromLan() => _serializeServerMutation(() async {
+    final previous = _servers;
+    _presentation = McpPresentation();
+    _requestTimeout = const Duration(seconds: 30);
+    _readPreferences();
+    final next = {for (final s in _servers) s.id: s};
+    for (final old in previous) {
+      final current = next[old.id];
+      if (current != null &&
+          jsonEncode(current.toJson()) == jsonEncode(old.toJson())) {
+        continue;
+      }
+      final detached = _detachConnection(old.id);
+      if (current == null) _connections.remove(old.id);
+      unawaited(_finishDisconnect(detached, terminateSession: true));
+    }
+    for (final server in _servers) {
+      _connections.putIfAbsent(server.id, _ServerConnection.new);
+    }
+    _notify();
+  });
+
+  void _readPreferences() {
     final timeoutMs = preferences.getInt(_prefsTimeoutKey);
     if (timeoutMs != null && timeoutMs > 0) {
       _requestTimeout = Duration(milliseconds: timeoutMs);
@@ -673,6 +694,11 @@ class McpProvider extends ChangeNotifier {
         _servers = list;
       } catch (_) {}
     }
+  }
+
+  Future<void> _load() async {
+    await preferences.load();
+    _readPreferences();
     // Ensure built-in @kelivo/fetch is present by default
     final builtin = _builtinFetchServerIfMissing();
     if (builtin != null) {

@@ -21,6 +21,7 @@ import '../../../core/models/reasoning_request.dart';
 import '../../../core/models/chat_message.dart';
 import '../../../core/models/compress_context_options.dart';
 import '../../../core/models/conversation.dart';
+import '../../../core/models/conversation_folder.dart';
 import '../../../core/services/chat/context_compression_service.dart';
 import '../../../core/providers/assistant_provider.dart';
 import '../../../core/providers/settings_provider.dart';
@@ -1228,6 +1229,7 @@ class HomeViewModel extends ChangeNotifier {
   /// Returns this request's new or reused entry even if navigation changes
   /// while its preset messages are being persisted.
   Future<Conversation?> createNewConversation({
+    FolderStart? folder,
     String? assistantId,
     bool fresh = false,
   }) async {
@@ -1249,13 +1251,21 @@ class HomeViewModel extends ChangeNotifier {
     final targetAssistantId = assistantId ?? ap.currentAssistantId;
     final a = ap.getById(targetAssistantId ?? '');
 
-    final existingEntryId = _chatService.composerDrafts
-        ?.newEntry(targetAssistantId)
-        ?.id;
+    if (folder != null &&
+        (targetAssistantId != folder.assistantId ||
+            ap.currentAssistantId != folder.assistantId ||
+            a == null)) {
+      return null;
+    }
+    final existingEntryId =
+        folder?.draftId ??
+        _chatService.composerDrafts?.newEntry(targetAssistantId)?.id;
     final title = getTitleForLocale(_contextProvider);
     // A safe launch owns a new history entry, so both its draft and the
     // assistant's previous unsent draft remain reachable.
-    final conversation = fresh
+    final conversation = folder != null
+        ? await _chatService.startFolderChat(folder, title: title)
+        : fresh
         ? await _chatService.createConversation(
             title: title,
             assistantId: targetAssistantId,
@@ -1266,6 +1276,7 @@ class HomeViewModel extends ChangeNotifier {
             reuseNewEntry: true,
           );
 
+    if (conversation == null) return null;
     final restoringEntry = existingEntryId == conversation.id;
     if (restoringEntry) {
       // Presets can already have persisted messages in an unsent new entry.
@@ -1349,15 +1360,19 @@ class HomeViewModel extends ChangeNotifier {
   }
 
   /// Fork conversation at a specific message.
-  Future<void> forkConversation(ChatMessage message) async {
+  Future<void> forkConversation(
+    ChatMessage message, {
+    String? summaryStamp,
+  }) async {
     final sourceConversation = currentConversation;
     if (sourceConversation == null) return;
     final newConvo = await _chatService.forkConversationAtRevision(
       sourceConversationId: sourceConversation.id,
       sourceRevisionId: message.id,
-      preserveVersions: _contextProvider
-          .read<SettingsProvider>()
-          .forkKeepMessageVersions,
+      summaryStamp: summaryStamp,
+      preserveVersions:
+          summaryStamp != null ||
+          _contextProvider.read<SettingsProvider>().forkKeepMessageVersions,
     );
 
     // Navigation during the copy owns the current page. The service activates

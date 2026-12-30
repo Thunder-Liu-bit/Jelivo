@@ -181,26 +181,35 @@ class TtsProvider extends ChangeNotifier {
     _init();
   }
 
+  void _readPreferences() {
+    _speechRate = (preferences.getDouble(_rateKey) ?? 0.5)
+        .clamp(0.1, 1.0)
+        .toDouble();
+    _pitch = (preferences.getDouble(_pitchKey) ?? 1.0)
+        .clamp(0.5, 2.0)
+        .toDouble();
+    _cacheNetworkAudioForReplay =
+        preferences.getBool(_cacheNetworkAudioForReplayKey) ?? false;
+    _showRegenerateSpeech =
+        preferences.getBool(_showRegenerateSpeechKey) ?? false;
+    _engineId = preferences.getString(_engineKey);
+    _languageTag = preferences.getString(_langKey);
+    _preferredPlaybackSpeed = TtsPlaybackSpeed.normalize(
+      preferences.getDouble(_playbackSpeedKey) ?? _speechRate * 2,
+    );
+    _playbackState = _playbackState.copyWith(speed: _preferredPlaybackSpeed);
+  }
+
+  void reloadFromLan() {
+    _readPreferences();
+    notifyListeners();
+  }
+
   Future<void> _init() async {
     try {
       _tts = FlutterTts();
       await preferences.load();
-      _speechRate = (preferences.getDouble(_rateKey) ?? 0.5)
-          .clamp(0.1, 1.0)
-          .toDouble();
-      _pitch = (preferences.getDouble(_pitchKey) ?? 1.0)
-          .clamp(0.5, 2.0)
-          .toDouble();
-      _cacheNetworkAudioForReplay =
-          preferences.getBool(_cacheNetworkAudioForReplayKey) ?? false;
-      _showRegenerateSpeech =
-          preferences.getBool(_showRegenerateSpeechKey) ?? false;
-      _engineId = preferences.getString(_engineKey);
-      _languageTag = preferences.getString(_langKey);
-      _preferredPlaybackSpeed = TtsPlaybackSpeed.normalize(
-        preferences.getDouble(_playbackSpeedKey) ?? _speechRate * 2,
-      );
-      _playbackState = _playbackState.copyWith(speed: _preferredPlaybackSpeed);
+      _readPreferences();
 
       _bindTtsHandlers();
       _bindAudioPlayerHandlers();

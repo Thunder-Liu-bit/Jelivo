@@ -753,7 +753,8 @@ class SettingsProvider extends ChangeNotifier {
   }
 
   // Search service settings
-  List<SearchServiceOptions> _searchServices = [
+  List<SearchServiceOptions> _searchServices = _defaultSearchServices();
+  static List<SearchServiceOptions> _defaultSearchServices() => [
     SearchServiceOptions.defaultOption,
     ExaMcpOptions(id: 'default-exa-mcp'),
     DuckDuckGoOptions(id: 'default-duckduckgo'),
@@ -849,12 +850,43 @@ class SettingsProvider extends ChangeNotifier {
   late final Future<void> _loaded;
   Future<void> get loaded => _loaded;
 
-  Future<void> _load() async {
+  /// Read the committed projection without running first-launch migrations,
+  /// recreating deleted providers, writing defaults or testing connections.
+  Future<void> reloadFromLan(Set<String> keys) async {
+    await loaded;
+    await _preferences.flushPendingWrites();
+    await _load(synced: keys);
+  }
+
+  Future<void> _load({Set<String>? synced}) async {
+    final startup = synced == null;
     final prefs = _preferences;
     await prefs.load();
     final localPreferences = await SharedPreferences.getInstance();
-    await OllamaModelService.instance.ensureLoaded();
-    await ModelListMetadataCache.instance.ensureLoaded();
+    if (startup) {
+      await OllamaModelService.instance.ensureLoaded();
+      await ModelListMetadataCache.instance.ensureLoaded();
+    } else {
+      // These optional keys are assigned only when present during startup.
+      // A deletion on the peer must also clear the running selection.
+      _currentModelProvider = _currentModelId = null;
+      _titleModelProvider = _titleModelId = null;
+      _translateModelProvider = _translateModelId = null;
+      _summaryModelProvider = _summaryModelId = null;
+      _ocrModelProvider = _ocrModelId = null;
+      _memoryModelProvider = _memoryModelId = null;
+      _suggestionModelProvider = _suggestionModelId = null;
+      _compressModelProvider = _compressModelId = null;
+      _creationModelKeys.clear();
+      _nativeCompression = const NativeCompressionPreferences();
+      _collapsedModelSelectorGroups = const {};
+      _chatBubbleStyleOverrides = const ChatBubbleStyleOverrides();
+      _userChatBubbleStyleOverrides = null;
+      _mobileBackground = const MobileBackgroundSettings();
+      _searchServiceAvatars.clear();
+      _searchServices = _defaultSearchServices();
+      _searchCommonOptions = const SearchCommonOptions();
+    }
     _providersOrder = prefs.getStringList(_providersOrderKey) ?? [];
     final m = prefs.getString(_themeModeKey);
     switch (m) {
@@ -869,7 +901,7 @@ class SettingsProvider extends ChangeNotifier {
     }
     _themePaletteId = prefs.getString(_themePaletteKey) ?? 'default';
     _useDynamicColor = prefs.getBool(_useDynamicColorKey) ?? true;
-    _loadCustomThemes(prefs);
+    _loadCustomThemes(prefs, migrate: startup);
     final cfgStr = prefs.getString(_providerConfigsKey);
     _quotaRemaining =
         prefs.getBool(BusinessKeyRegistry.quotaRemainingKey) ?? false;
@@ -878,16 +910,20 @@ class SettingsProvider extends ChangeNotifier {
     _balanceRefreshOnReply =
         prefs.getBool(BusinessKeyRegistry.balanceRefreshOnReplyKey) ??
         _defaultBalanceRefreshOnReply;
-    if (cfgStr != null && cfgStr.isNotEmpty) {
+    if ((startup ||
+            synced.contains(_providerConfigsKey) &&
+                _pendingProviderSaves == 0) &&
+        cfgStr != null &&
+        cfgStr.isNotEmpty) {
       try {
         final raw = jsonDecode(cfgStr) as Map<String, dynamic>;
         _providerConfigs = raw.map(
           (k, v) =>
               MapEntry(k, ProviderConfig.fromJson(v as Map<String, dynamic>)),
         );
-      } catch (e, st) {
+      } catch (_, st) {
         assert(() {
-          debugPrint('[SettingsProvider] providerConfigs decode failed: $e');
+          debugPrint('[SettingsProvider] providerConfigs decode failed');
           debugPrint('$st');
           return true;
         }());
@@ -944,7 +980,7 @@ class SettingsProvider extends ChangeNotifier {
             .map((id) => id.isEmpty ? null : id)
             .where(_isModelSelectorGroup),
       );
-      if (_collapsedModelSelectorGroups.length != folded.length) {
+      if (startup && _collapsedModelSelectorGroups.length != folded.length) {
         await _persistCollapsedModelSelectorGroups();
       }
     }
@@ -1002,7 +1038,8 @@ class SettingsProvider extends ChangeNotifier {
         ? defaultTranslatePrompt
         : transp;
     // load translate target language
-    if (_translateTargetRevision == 0) {
+    if (_translateTargetRevision == 0 ||
+        synced?.contains(_translateTargetLangKey) == true) {
       _translateTargetLang = _savedTranslateTargetLang;
     }
     _customTranslationLanguages = _decodeCustomTranslationLanguages(
@@ -1113,10 +1150,12 @@ class SettingsProvider extends ChangeNotifier {
         providerId: _compressModelProvider,
         modelId: _compressModelId,
       );
-      await prefs.setString(
-        _compressionDefaultsKey,
-        jsonEncode(_compressionDefaults.toJson(includeMode: false)),
-      );
+      if (startup) {
+        await prefs.setString(
+          _compressionDefaultsKey,
+          jsonEncode(_compressionDefaults.toJson(includeMode: false)),
+        );
+      }
     }
     // learning mode
     _learningModeEnabled = prefs.getBool(_learningModeEnabledKey) ?? false;
@@ -1376,12 +1415,18 @@ class SettingsProvider extends ChangeNotifier {
         prefs.getBool(_displayKeepAssistantListExpandedOnSidebarCloseKey) ??
         false;
     _requestLogEnabled = prefs.getBool(_requestLogEnabledKey) ?? true;
-    await RequestLogger.setEnabled(_requestLogEnabled);
+    if (startup || synced.contains(_requestLogEnabledKey)) {
+      await RequestLogger.setEnabled(_requestLogEnabled);
+    }
     _contextLogEnabled = prefs.getBool(_contextLogEnabledKey) ?? true;
-    await ContextLogger.setEnabled(_contextLogEnabled);
+    if (startup || synced.contains(_contextLogEnabledKey)) {
+      await ContextLogger.setEnabled(_contextLogEnabled);
+    }
     _flutterLogEnabled =
         localPreferences.getBool(_flutterLogEnabledKey) ?? false;
-    await FlutterLogger.setEnabled(_flutterLogEnabled);
+    if (startup || synced.contains(_flutterLogEnabledKey)) {
+      await FlutterLogger.setEnabled(_flutterLogEnabled);
+    }
     _logSaveOutput = prefs.getBool(_logSaveOutputKey) ?? false;
     RequestLogger.saveOutput = _logSaveOutput;
     _logElideLargePayloads = prefs.getBool(_logElideLargePayloadsKey) ?? true;
@@ -1393,10 +1438,12 @@ class SettingsProvider extends ChangeNotifier {
     _logMaxSizeMB = prefs.getInt(_logMaxSizeMBKey) ?? 50;
     _appLaunchCount = prefs.getInt(_appLaunchCountKey) ?? 0;
     // Run log cleanup based on current settings
-    RequestLogger.cleanupLogs(
-      autoDeleteDays: _logAutoDeleteDays,
-      maxSizeMB: _logMaxSizeMB,
-    );
+    if (startup) {
+      RequestLogger.cleanupLogs(
+        autoDeleteDays: _logAutoDeleteDays,
+        maxSizeMB: _logMaxSizeMB,
+      );
+    }
     _newChatOnLaunch = prefs.getBool(_displayNewChatOnLaunchKey) ?? true;
     _newChatOnAssistantSwitch =
         prefs.getBool(_displayNewChatOnAssistantSwitchKey) ?? false;
@@ -1405,7 +1452,12 @@ class SettingsProvider extends ChangeNotifier {
     final enterToSendPref = prefs.getBool(_displayEnterToSendOnMobileKey);
     if (enterToSendPref == null) {
       _enterToSendOnMobile = Platform.isIOS;
-      await prefs.setBool(_displayEnterToSendOnMobileKey, _enterToSendOnMobile);
+      if (startup) {
+        await prefs.setBool(
+          _displayEnterToSendOnMobileKey,
+          _enterToSendOnMobile,
+        );
+      }
     } else {
       _enterToSendOnMobile = enterToSendPref;
     }
@@ -1453,7 +1505,9 @@ class SettingsProvider extends ChangeNotifier {
       final isDesktop =
           Platform.isMacOS || Platform.isWindows || Platform.isLinux;
       _usePureBackground = isDesktop;
-      await prefs.setBool(_displayUsePureBackgroundKey, _usePureBackground);
+      if (startup) {
+        await prefs.setBool(_displayUsePureBackgroundKey, _usePureBackground);
+      }
     } else {
       _usePureBackground = pureBgPref;
     }
@@ -1470,8 +1524,13 @@ class SettingsProvider extends ChangeNotifier {
     _enableDollarLatex = prefs.getBool(_displayEnableDollarLatexKey) ?? true;
     _enableMathRendering =
         prefs.getBool(_displayEnableMathRenderingKey) ?? true;
-    if (prefs.get(_chatMathFontKey) == ChatMathFont.stixTwo.name) {
-      await _setChatMathFont(ChatMathFont.stixTwo, persist: false);
+    if (startup || synced.contains(_chatMathFontKey)) {
+      await _setChatMathFont(
+        prefs.get(_chatMathFontKey) == ChatMathFont.stixTwo.name
+            ? ChatMathFont.stixTwo
+            : ChatMathFont.standard,
+        persist: false,
+      );
     }
     _useLegacyInlineCodeStyle =
         prefs.getBool(_displayUseLegacyInlineCodeStyleKey) ?? false;
@@ -1534,7 +1593,9 @@ class SettingsProvider extends ChangeNotifier {
         ) ??
         false;
 
-    _desktopAutostartHidden = await DesktopStartupService.readHidden();
+    if (startup) {
+      _desktopAutostartHidden = await DesktopStartupService.readHidden();
+    }
 
     // Desktop: tray settings (default enabled on desktop platforms)
     final trayPref = prefs.getBool(_displayDesktopShowTrayKey);
@@ -1542,7 +1603,9 @@ class SettingsProvider extends ChangeNotifier {
       final isDesktop =
           Platform.isMacOS || Platform.isWindows || Platform.isLinux;
       _desktopShowTray = isDesktop;
-      await prefs.setBool(_displayDesktopShowTrayKey, _desktopShowTray);
+      if (startup) {
+        await prefs.setBool(_displayDesktopShowTrayKey, _desktopShowTray);
+      }
     } else {
       _desktopShowTray = trayPref;
     }
@@ -1551,18 +1614,22 @@ class SettingsProvider extends ChangeNotifier {
     );
     if (minimizeTrayPref == null) {
       _desktopMinimizeToTrayOnClose = _desktopShowTray;
-      await prefs.setBool(
-        _displayDesktopMinimizeToTrayOnCloseKey,
-        _desktopMinimizeToTrayOnClose,
-      );
-    } else {
-      // Enforce invariant: cannot minimize to tray if tray is hidden.
-      _desktopMinimizeToTrayOnClose = minimizeTrayPref && _desktopShowTray;
-      if (minimizeTrayPref && !_desktopShowTray) {
+      if (startup) {
         await prefs.setBool(
           _displayDesktopMinimizeToTrayOnCloseKey,
           _desktopMinimizeToTrayOnClose,
         );
+      }
+    } else {
+      // Enforce invariant: cannot minimize to tray if tray is hidden.
+      _desktopMinimizeToTrayOnClose = minimizeTrayPref && _desktopShowTray;
+      if (minimizeTrayPref && !_desktopShowTray) {
+        if (startup) {
+          await prefs.setBool(
+            _displayDesktopMinimizeToTrayOnCloseKey,
+            _desktopMinimizeToTrayOnClose,
+          );
+        }
       }
     }
     // desktop: topic panel placement + right sidebar open state
@@ -1658,7 +1725,7 @@ class SettingsProvider extends ChangeNotifier {
     // Load app locale; default to follow system on first launch
     final storedAppLocale = prefs.get(_appLocaleKey);
     _appLocaleTag = _readAppLocaleTag(prefs);
-    if (storedAppLocale != _appLocaleTag) {
+    if (startup && storedAppLocale != _appLocaleTag) {
       await prefs.setString(_appLocaleKey, 'system');
     }
 
@@ -1716,7 +1783,9 @@ class SettingsProvider extends ChangeNotifier {
     final bypass = prefs.getString(_globalProxyBypassKey);
     if (bypass == null) {
       _globalProxyBypass = _defaultGlobalProxyBypassRules;
-      await prefs.setString(_globalProxyBypassKey, _globalProxyBypass);
+      if (startup) {
+        await prefs.setString(_globalProxyBypassKey, _globalProxyBypass);
+      }
     } else {
       _globalProxyBypass = bypass;
     }
@@ -1761,7 +1830,7 @@ class SettingsProvider extends ChangeNotifier {
     } catch (_) {
       _ttsServices = const <TtsServiceOptions>[];
     }
-    if (migratedTtsServices != null) {
+    if (startup && migratedTtsServices != null) {
       await prefs.setString(_ttsServicesKey, migratedTtsServices);
     }
     final storedTtsId = prefs.getString(_ttsSelectedServiceIdKey);
@@ -1777,8 +1846,10 @@ class SettingsProvider extends ChangeNotifier {
           ? _ttsServices[legacyIndex].id
           : null;
     }
-    await _persistSelectedTtsServiceId(prefs);
-    await prefs.remove(_ttsSelectedKey);
+    if (startup) {
+      await _persistSelectedTtsServiceId(prefs);
+      await prefs.remove(_ttsSelectedKey);
+    }
     _ttsAutoPlayAssistantReplies =
         prefs.getBool(_ttsAutoPlayAssistantRepliesKey) ?? false;
     _ttsTextSelectionMode = TtsTextSelectionModeStorage.fromStorageValue(
@@ -1809,7 +1880,7 @@ class SettingsProvider extends ChangeNotifier {
         decodedAsrServices.any((service) => service.id == storedAsrId)
         ? storedAsrId
         : (decodedAsrServices.isEmpty ? null : decodedAsrServices.first.id);
-    if (_selectedAsrServiceId != storedAsrId) {
+    if (startup && _selectedAsrServiceId != storedAsrId) {
       if (_selectedAsrServiceId == null) {
         await prefs.remove(_asrSelectedServiceIdKey);
       } else {
@@ -1818,6 +1889,10 @@ class SettingsProvider extends ChangeNotifier {
     }
     _backupEncryptionEnabled =
         prefs.getBool(_backupEncryptionEnabledKey) ?? false;
+    if (!startup) {
+      notifyListeners();
+      return;
+    }
     if (_providerConfigs.isEmpty) {
       // Seed a couple of sensible defaults on first launch, but do not recreate
       // providers implicitly during later reads (e.g., when switching chats).
@@ -3481,7 +3556,7 @@ class SettingsProvider extends ChangeNotifier {
     await prefs.setBool(_displayUseLayeredSheetTilesKey, v);
   }
 
-  void _loadCustomThemes(BusinessPreferences prefs) {
+  void _loadCustomThemes(BusinessPreferences prefs, {required bool migrate}) {
     final raw = prefs.getStringList(_customThemesKey) ?? const <String>[];
     final themes = <CustomTheme>[];
     for (final s in raw) {
@@ -3495,6 +3570,7 @@ class SettingsProvider extends ChangeNotifier {
         !_customThemes.any((t) => t.id == _selectedCustomThemeId)) {
       _selectedCustomThemeId = null;
     }
+    if (!migrate) return;
     // One-time migration from the legacy single seed/primary palette.
     final legacyArgb =
         prefs.getInt(_legacyCustomPrimaryOverrideKey) ??

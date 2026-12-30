@@ -501,16 +501,41 @@ void main() {
           final asset = File('${root.path}/upload/merge-sentinel.txt');
           await asset.writeAsString('live-asset');
 
-          await DataSync(
+          final sync = DataSync(
             chatService: ChatService(),
             businessRepository: targetRepository,
-          ).restoreFromLocalFile(
-            backup,
-            const WebDavConfig(
-              scope: BackupScope(excluded: {BackupCategory.chats}),
-            ),
-            mode: RestoreMode.merge,
           );
+          const config = WebDavConfig(
+            scope: BackupScope(excluded: {BackupCategory.chats}),
+          );
+          final before = await BusinessRestoreService(
+            targetRepository,
+          ).exportSettings();
+          final refusal = StateError('peer did not confirm receipt');
+          await expectLater(
+            sync.restoreFromLocalFile(
+              backup,
+              config,
+              mode: RestoreMode.merge,
+              beforeMerge: () async => throw refusal,
+            ),
+            throwsA(same(refusal)),
+          );
+          expect(
+            await BusinessRestoreService(targetRepository).exportSettings(),
+            before,
+          );
+          expect(await asset.readAsString(), 'live-asset');
+          var confirmations = 0;
+          await sync.restoreFromLocalFile(
+            backup,
+            config,
+            mode: RestoreMode.merge,
+            beforeMerge: () async {
+              confirmations++;
+            },
+          );
+          expect(confirmations, 1);
 
           final restored = await BusinessRestoreService(
             targetRepository,

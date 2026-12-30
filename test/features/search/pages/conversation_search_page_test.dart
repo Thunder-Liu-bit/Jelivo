@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -100,6 +101,52 @@ void main() {
     );
     await tester.pump();
     return gesture;
+  }
+
+  for (final locale in [const Locale('en'), const Locale('zh')]) {
+    testWidgets(
+      'compact search filters keep folder and archive labels readable in $locale',
+      (tester) async {
+        await pumpSidebar(tester, locale: locale);
+        tester.view.physicalSize = const Size(360, 740);
+        await tester.pump();
+        await tester.tap(entry);
+        await tester.pumpAndSettle();
+        final l = AppLocalizations.of(tester.element(page))!;
+        for (final label in [l.chatFolderAll, l.chatSearchActive]) {
+          final text = find.text(label);
+          expect(text, findsOneWidget);
+          expect(
+            tester.renderObject<RenderParagraph>(text).didExceedMaxLines,
+            isFalse,
+          );
+        }
+        await tester.tap(find.text(l.chatSearchActive));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.widgetWithText(
+            CheckedPopupMenuItem<String>,
+            l.chatSearchArchived,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(search.archived, true);
+        await tester.tap(find.text(l.chatSearchArchived));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.widgetWithText(CheckedPopupMenuItem<String>, l.chatSearchBoth),
+        );
+        await tester.pumpAndSettle();
+        expect(search.archived, isNull);
+        tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        tester.view.physicalSize = const Size(320, 640);
+        await tester.pumpAndSettle();
+        expect(find.text(l.chatSearchBoth), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.android),
+    );
   }
 
   for (final centered in [false, true]) {

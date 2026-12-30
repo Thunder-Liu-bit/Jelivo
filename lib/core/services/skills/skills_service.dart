@@ -263,6 +263,19 @@ class SkillsService extends ChangeNotifier {
     return dir;
   }
 
+  // Sync changes the metadata of installed skills. A peer's database row
+  // alone cannot install executable files or justify pruning a local folder.
+  Future<void> reloadFromLan() => _serializeMutation(() async {
+    final rows = await store.listByKind(ExtensionEntityStore.kindSkill);
+    final byId = {for (final row in rows) row.id: row.payload};
+    for (final skill in _skills) {
+      final value = byId[skill.record.id];
+      if (value == null) continue;
+      _replace(skill, record: SkillRecord.fromJson(value));
+    }
+    notifyListeners();
+  });
+
   Future<void> rescan() => _serializeMutation(_rescan);
 
   Future<void> _rescan() async {

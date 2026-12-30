@@ -8,6 +8,8 @@ import 'package:provider/provider.dart';
 import '../../../core/database/message_search_index.dart';
 import '../../../core/models/assistant.dart';
 import '../../../core/models/conversation.dart';
+import '../../../core/models/conversation_location.dart';
+import '../../../shared/widgets/snackbar.dart';
 import '../../../core/providers/assistant_provider.dart';
 import '../../../icons/lucide_adapter.dart';
 import '../../../l10n/app_localizations.dart';
@@ -233,8 +235,55 @@ class ConversationSearchListState extends State<ConversationSearchList> {
     ),
   );
 
+  bool _checkingLocation = false;
+
+  Future<void> _openLocation(ConversationLocation address) async {
+    if (_checkingLocation || _search.query.trim() != address.address) return;
+    _checkingLocation = true;
+    final revision = _search.resultsRevision;
+    try {
+      var found = false;
+      try {
+        found = await _search.canOpenLocation(address);
+      } catch (_) {
+        // A reset or an interrupted restore can close the local store.
+      }
+      if (!mounted ||
+          _search.resultsRevision != revision ||
+          _search.query.trim() != address.address) {
+        return;
+      }
+      if (!found) {
+        showAppSnackBar(
+          context,
+          message: AppLocalizations.of(context)!.chatLinkMissing,
+        );
+        return;
+      }
+      widget.onOpen(
+        ConversationSearchTarget(
+          address.conversationId,
+          messageId: address.messageId,
+        ),
+      );
+    } finally {
+      _checkingLocation = false;
+    }
+  }
+
   List<_Entry> _buildEntries(AppLocalizations l10n) {
     final search = _search;
+    if (search.isLocation) {
+      final address = search.location;
+      if (address == null) return [_Note(l10n.chatLinkInvalid)];
+      return [
+        _Action(
+          address.messageId == null ? l10n.chatLinkOpen : l10n.chatLinkMessage,
+          () => _openLocation(address),
+        ),
+        _Note(l10n.chatLinkScope),
+      ];
+    }
     if (!search.hasQuery) {
       final topics = search.scopedConversations().take(8);
       return [
@@ -740,6 +789,11 @@ class _TopicContent extends StatelessWidget {
     );
     return Row(
       children: [
+        if (conversation.archivedAtMillis != null)
+          const Padding(
+            padding: EdgeInsetsDirectional.only(end: 6),
+            child: Icon(Icons.archive_outlined, size: 16),
+          ),
         Expanded(
           child: Text.rich(
             TextSpan(
@@ -826,6 +880,11 @@ class _GroupContent extends StatelessWidget {
       children: [
         Row(
           children: [
+            if (group.conversation.archivedAtMillis != null)
+              const Padding(
+                padding: EdgeInsetsDirectional.only(end: 6),
+                child: Icon(Icons.archive_outlined, size: 16),
+              ),
             Expanded(
               child: Text(
                 group.conversation.title,
@@ -1071,7 +1130,7 @@ class _NoResults extends StatelessWidget {
           Text(
             scoped
                 ? l10n.conversationSearchNoResultsInAssistant(
-                    assistants.currentAssistant?.name ??
+                    assistants.getById(controller.assistantId ?? '')?.name ??
                         l10n.homePageDefaultAssistant,
                   )
                 : l10n.conversationSearchNoResultsAnywhere,

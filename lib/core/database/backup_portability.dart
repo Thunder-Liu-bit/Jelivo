@@ -112,7 +112,7 @@ final class BackupPortability {
     await database.customStatement('PRAGMA secure_delete = ON;');
     await database.transaction(() async {
       await database.customStatement(
-        'DELETE FROM chat_storage_meta_rows WHERE key IN (?,?)',
+        "DELETE FROM chat_storage_meta_rows WHERE key IN (?,?,'ui:foldedConversationFolders') OR key LIKE 'lan2:%'",
         [
           ChatStorageMetaKeys.pendingImageRemoval,
           ChatStorageMetaKeys.pendingImageCopies,

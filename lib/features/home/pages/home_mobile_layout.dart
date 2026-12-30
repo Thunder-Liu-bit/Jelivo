@@ -11,6 +11,7 @@ import '../../../shared/widgets/interactive_drawer.dart';
 import '../widgets/side_drawer.dart';
 import '../widgets/conversation_title_builder.dart';
 import '../../../icons/lucide_adapter.dart';
+import '../../../core/models/conversation_folder.dart';
 import '../../../core/providers/user_provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/providers/assistant_provider.dart';
@@ -40,6 +41,7 @@ class HomeMobileScaffold extends StatelessWidget {
     required this.onDismissKeyboard,
     required this.onSelectConversation,
     required this.onNewConversation,
+    this.onFolderStart,
     required this.onOpenMiniMap,
     required this.onCreateNewConversation,
     required this.onToggleTemporaryConversation,
@@ -64,6 +66,7 @@ class HomeMobileScaffold extends StatelessWidget {
   final VoidCallback onDismissKeyboard;
   final void Function(String id) onSelectConversation;
   final VoidCallback onNewConversation;
+  final Future<void> Function(FolderStart start)? onFolderStart;
   final VoidCallback onOpenMiniMap;
   final Future<void> Function() onCreateNewConversation;
   final Future<void> Function() onToggleTemporaryConversation;
@@ -109,6 +112,12 @@ class HomeMobileScaffold extends StatelessWidget {
           onSelectConversation(id);
           if (closeDrawer) drawerController.close();
         },
+        onFolderStart: onFolderStart == null
+            ? null
+            : (start) async {
+                drawerController.close();
+                await onFolderStart!(start);
+              },
         onNewConversation: ({closeDrawer = true}) async {
           await onCreateNewConversation();
           if (closeDrawer) drawerController.close();

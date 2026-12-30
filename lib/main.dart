@@ -95,6 +95,9 @@ import 'core/database/business_repository.dart';
 import 'core/database/business_startup_gate.dart';
 import 'core/database/chat_database_gateway.dart';
 import 'core/services/backup/backup_activity.dart';
+import 'core/providers/auto_lan_provider.dart';
+import 'core/providers/lan_settings_binding.dart';
+import 'core/services/lan/lan_settings.dart';
 import 'core/services/backup/local_snapshot_schedule.dart';
 import 'core/services/chat/chat_service.dart';
 import 'features/home/services/context_usage_service.dart';
@@ -1207,6 +1210,24 @@ class MyApp extends StatelessWidget {
             businessPreferences: businessPreferences,
           ),
         ),
+        Provider<LanSettingsSync>(create: createLanSettingsSync),
+        if ((Platform.isWindows || Platform.isAndroid) &&
+            !chatService.safeLaunch)
+          ChangeNotifierProvider<AutoLanProvider>(
+            lazy: false,
+            create: (ctx) {
+              final backup = ctx.read<BackupProvider>();
+              final s3 = ctx.read<S3BackupProvider>();
+              final sync = AutoLanProvider(
+                chatService,
+                settings: ctx.read<LanSettingsSync>(),
+                assistants: ctx.read<AssistantProvider>(),
+                busy: () => backup.busy || s3.busy,
+              );
+              unawaited(sync.initialize());
+              return sync;
+            },
+          ),
         ChangeNotifierProvider(
           create: (ctx) => ExternalBackupAutoProvider(
             preferences: businessPreferences,

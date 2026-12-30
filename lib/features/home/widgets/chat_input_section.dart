@@ -24,6 +24,7 @@ import '../../../core/providers/quick_phrase_provider.dart';
 import '../../../core/providers/world_book_provider.dart';
 import '../../../core/providers/instruction_injection_provider.dart';
 import '../../../core/services/chat/chat_service.dart';
+import 'conversation_folder_actions.dart';
 import '../../../core/services/skills/skills_service.dart';
 import '../../../features/workspace/widgets/environment/environment_status_chip.dart';
 import '../../../features/workspace/workspace_navigation.dart';
@@ -321,6 +322,8 @@ class ChatInputSection extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (conversationId != null)
+          PendingFolderChip(conversationId: conversationId!),
         if (showTask)
           ContextTaskBar(
             conversationId: conversationId!,

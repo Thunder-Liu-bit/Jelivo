@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import 'package:Kelivo/core/database/message_search_index.dart';
 import 'package:Kelivo/core/models/conversation.dart';
+import 'package:Kelivo/core/models/conversation_location.dart';
 import 'package:Kelivo/core/providers/assistant_provider.dart';
 import 'package:Kelivo/core/services/chat/chat_service.dart';
 import 'package:Kelivo/features/search/controllers/conversation_search_controller.dart';
@@ -19,6 +20,14 @@ import '../../../support/business_test_harness.dart';
 /// Canned answers in place of the database, so pumps drive every step.
 class _FakeChat extends ChatService {
   final conversations = <Conversation>[];
+  @override
+  Future<bool> hasLocation(
+    ConversationLocation link, {
+    bool allowArchived = false,
+  }) async =>
+      link.conversationId == 'code' &&
+      link.messageId == 'code-1' &&
+      allowArchived;
   final hits = <MessageSearchHit>[];
   final snippets = <String, MessageSearchSnippet>{};
   final scopes = <Set<String>?>[];
@@ -33,6 +42,8 @@ class _FakeChat extends ChatService {
   Future<List<MessageSearchHit>> searchMessages({
     required List<String> tokens,
     Set<String>? assistantIds,
+    Set<String>? conversationIds,
+    bool? archived = false,
     int limit = 2000,
   }) async {
     scopes.add(assistantIds);
@@ -177,6 +188,32 @@ void main() {
       AppLocalizations.of(tester.element(find.byType(ConversationSearchList)))!;
 
   Finder rich(String text) => find.textContaining(text, findRichText: true);
+
+  testWidgets(
+    'an exact link crosses filters without fuzzy matches or search history',
+    (tester) async {
+      await start(tester);
+      final l = l10n(tester);
+      await type(tester, 'jelivo://conversation/code?message=code-1');
+      expect(find.text(l.chatLinkMessage), findsOneWidget);
+      await search.rememberQuery();
+      expect(search.recentQueries, isEmpty);
+      _list.currentState!.activateSelection();
+      await tester.pump();
+      expect(opened.single.conversationId, 'code');
+      expect(opened.single.messageId, 'code-1');
+      expect(chat.scopes, isEmpty);
+      await type(
+        tester,
+        'jelivo://conversation/code?message=code-1&message=bad',
+      );
+      expect(find.text(l.chatLinkInvalid), findsOneWidget);
+      expect(find.text(l.chatLinkMessage), findsNothing);
+      expect(chat.scopes, isEmpty);
+      await type(tester, 'vector');
+      expect(chat.scopes, isNotEmpty);
+    },
+  );
 
   testWidgets('without a query it offers recent searches and topics in scope', (
     tester,

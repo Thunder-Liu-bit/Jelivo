@@ -4360,6 +4360,384 @@ abstract class AppLocalizations {
   /// **'Backup Now'**
   String get backupPageBackupNow;
 
+  /// Backup page entry and title for direct local network sync.
+  ///
+  /// In en, this message translates to:
+  /// **'LAN sync'**
+  String get lanTitle;
+
+  /// Button and title for the opt-in two-device LAN chat sync panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Foreground auto-sync'**
+  String get lanAuto;
+
+  /// Foreground pairing instructions. Explain that trusted devices exchange portable settings including credentials. Only chat deletion is device-local. Include code expiry and host address change.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair only your own trusted devices. Keep both apps in the foreground. Encrypted sync includes chats and backup settings, including API keys and custom request headers and bodies. Chat deletions stay local. Codes expire in 2 minutes. Pair again if the host address changes.'**
+  String get lanAutoHint;
+
+  /// Waiting for the trusted peer to connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get lanAutoConnecting;
+
+  /// Status between foreground rounds when listening for both chat and settings changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected · watching for chat and settings changes'**
+  String get lanAutoOnline;
+
+  /// Transient disconnect with automatic reconnect scheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected. Retrying automatically…'**
+  String get lanAutoRetry;
+
+  /// Automatic chat syncing is disabled but still paired.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-sync paused'**
+  String get lanAutoPaused;
+
+  /// Action to remove the local device pairing and its credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget device'**
+  String get lanAutoForget;
+
+  /// Automatic sync requires consent after database replacement.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat storage changed. Forget this device and pair again to resume.'**
+  String get lanAutoReset;
+
+  /// Warning if a pairing change cannot be stored or the vault cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to access secure storage. Pairing changes may not have been saved.'**
+  String get lanAutoStorage;
+
+  /// Manually reconcile all chats on a paired connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get lanAutoNow;
+
+  /// A single manual round failed while automatic background retries were disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync did not finish. Saved chats are safe. Check that sync is active on the other device and try again.'**
+  String get lanAutoOnceError;
+
+  /// Auto-sync deferred by backup, restore or other protected operation.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for another task to finish…'**
+  String get lanAutoWait;
+
+  /// Both peers must opt in. This state refers to the effective shared scope.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments off · chats with files are skipped'**
+  String get lanAutoFilesOff;
+
+  /// Paired peers agreed to transfer managed chat attachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat attachments included'**
+  String get lanAutoFilesOn;
+
+  /// Heading for a list of previously synced chats the user can restore locally.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted here and still available on the paired device'**
+  String get lanAutoRecover;
+
+  /// Confirmation before importing one locally deleted chat and resuming its automatic sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the latest copy of this chat from the paired device? This will also resume syncing this chat.'**
+  String get lanAutoRecoverConfirm;
+
+  /// LAN sync report for chats that could not be merged.
+  ///
+  /// In en, this message translates to:
+  /// **'These chats could not be merged. Check the history and assistant on both devices.'**
+  String get lanAutoConflicts;
+
+  /// LAN report heading for partially merged chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Some messages or summaries stayed local. Other changes were merged.'**
+  String get lanPartial;
+
+  /// Short label under the folder icon in the sidebar selection bar. Opens the folder picker for the selected chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get chatFolderShort;
+
+  /// Tooltip for the sidebar selection action that moves the selected chats to another assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to assistant'**
+  String get chatMoveToAssistant;
+
+  /// Sidebar action to create a conversation folder for the current assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'New folder'**
+  String get chatFolderCreate;
+
+  /// Name input and search filter for a conversation folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder name'**
+  String get chatFolderName;
+
+  /// Sidebar action to file one or more chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to folder'**
+  String get chatFolderMove;
+
+  /// Folder picker action to return chats to the ordinary list.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from folder'**
+  String get chatFolderRemove;
+
+  /// Folder editor validation within this assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a unique name with up to 80 characters.'**
+  String get chatFolderInvalid;
+
+  /// Sidebar menu item and confirmation title for removing a conversation folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete folder'**
+  String get chatFolderDelete;
+
+  /// Deletion dialog reminding people that chat content and local archives are kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats will be ungrouped on synced devices. Archived chats will stay archived.'**
+  String get chatFolderDeleteHint;
+
+  /// Sidebar notification after a failed folder change.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the folder. Try again.'**
+  String get chatFolderFailed;
+
+  /// Sidebar warning for legacy chats without a matching assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Move these chats to the current assistant first.'**
+  String get chatFolderOwner;
+
+  /// Search without a folder restriction, including ungrouped chats.
+  ///
+  /// In en, this message translates to:
+  /// **'All folders'**
+  String get chatFolderAll;
+
+  /// Search filter for active chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchived'**
+  String get chatSearchActive;
+
+  /// Search filter for archived chats only.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get chatSearchArchived;
+
+  /// Search filter for both active and archived chats.
+  ///
+  /// In en, this message translates to:
+  /// **'All chats'**
+  String get chatSearchBoth;
+
+  /// Confirmation before opening an archived search result.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this chat on this device and open it? Sync can resume once both devices have restored it.'**
+  String get chatSearchRestore;
+
+  /// Manual LAN mode switch for incremental chat and settings exchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Incremental chat and settings sync (preview)'**
+  String get lanDelta;
+
+  /// Manual LAN pairing scope, credential warning, expiry and chat-only deletion and skip rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable on both devices and pair only with a trusted device. Codes expire in 2 minutes. Encrypted sync includes chats and backup settings, including API keys and custom request headers and bodies. Chat deletions stay local. Chats with excluded files or unsupported content are skipped.'**
+  String get lanDeltaHint;
+
+  /// Checkbox requiring opt-in from both peers for managed chat images and files.
+  ///
+  /// In en, this message translates to:
+  /// **'Include chat attachments on both devices'**
+  String get lanDeltaFiles;
+
+  /// Progress while scanning a full or partial sync, which may include just settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking saved changes…'**
+  String get lanDeltaScan;
+
+  /// LAN progress while sending, receiving or saving a page of changes or a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing changes and missing files…'**
+  String get lanDeltaTransfer;
+
+  /// Last step of manual incremental LAN chat sync, after local writes.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the other device to confirm…'**
+  String get lanDeltaConfirm;
+
+  /// Recovery after failure during an authenticated incremental transfer. Never implies rollback.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync interrupted or unconfirmed. Saved changes are kept. Pair again to check both devices and continue.'**
+  String get lanDeltaInterrupted;
+
+  /// Incremental LAN result. sent and received count messages, skipped counts conversations skipped or with unresolved conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync finished. Messages sent: {sent} · received: {received}. Skipped or conflicting chats: {skipped}.'**
+  String lanDeltaResult(int sent, int received, int skipped);
+
+  /// LAN dialog notice about pairing, privacy and expiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the same trusted network. Both devices merge encrypted backups using their own scopes, which may include keys. Only pair your own devices. Codes expire after 2 minutes.'**
+  String get lanHint;
+
+  /// LAN dialog button to listen on a selected interface.
+  ///
+  /// In en, this message translates to:
+  /// **'Create code'**
+  String get lanHost;
+
+  /// LAN dialog button to accept a scanned or pasted invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Join and sync'**
+  String get lanJoin;
+
+  /// LAN dialog input label for a private invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing code'**
+  String get lanCode;
+
+  /// LAN progress during export.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing encrypted backup…'**
+  String get lanPack;
+
+  /// LAN progress during transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchanging backups…'**
+  String get lanSend;
+
+  /// Reminder in the LAN sync dialog to keep the app in the foreground during transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Kelivo in the foreground during the transfer.'**
+  String get lanStayOpen;
+
+  /// LAN progress after local export while waiting for the peer to announce its archive size.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the other device to prepare its backup…'**
+  String get lanWaiting;
+
+  /// LAN progress while exchanging receipt confirmations before merging.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming receipt on both devices…'**
+  String get lanConfirm;
+
+  /// LAN progress during local database import.
+  ///
+  /// In en, this message translates to:
+  /// **'Merging the backup on this device…'**
+  String get lanMerge;
+
+  /// LAN progress after local merge, pending final confirmation from the peer.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged on this device. Waiting for the other device to finish…'**
+  String get lanAwaitMerge;
+
+  /// LAN pairing error or expiry, before either device exports data.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not pair. Check the network and firewall, then create a new code.'**
+  String get lanError;
+
+  /// LAN sync timed out before the receipt exchange. Pairing again is safe.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync timed out before merging. Check both devices and pair again.'**
+  String get lanTimeout;
+
+  /// LAN transport failure before either device may merge.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer interrupted before merging. Check the connection and pair again.'**
+  String get lanDisconnected;
+
+  /// LAN transfer rejected an invalid or changed archive length.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup size is invalid or changed during transfer. Prepare a new backup and try again.'**
+  String get lanInvalidArchive;
+
+  /// Local file access error during LAN backup preparation or transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read or save the backup. Check storage space and file access.'**
+  String get lanFileError;
+
+  /// Local backup preparation failed before LAN exchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare an encrypted backup on this device. Check your backup settings and try again.'**
+  String get lanExportFailed;
+
+  /// LAN receipt exchange failed. The peer may already have begun merging.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt could not be confirmed. This device has not merged. Check the other device before retrying.'**
+  String get lanReceiptLost;
+
+  /// Local LAN restore failed after receipt, so manual verification is needed before another sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not finish merging on this device. Check the data on both devices before retrying.'**
+  String get lanMergeFailed;
+
+  /// Local LAN merge succeeded but the peer did not confirm. Keep the restart flow and avoid duplicate imports.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged on this device. The other device has not confirmed completion. Restart Kelivo and check both devices before syncing again.'**
+  String get lanLocalMerged;
+
   /// Section header for local backup options.
   ///
   /// In en, this message translates to:
@@ -37594,6 +37972,498 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep together'**
   String get keyGroupKeep;
+
+  /// Folder menu or add button that starts a chat in the selected assistant folder.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat here'**
+  String get chatFolderNew;
+
+  /// Sidebar entry for unsent drafts started in folders, including folders that have been removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder drafts'**
+  String get chatFolderDrafts;
+
+  /// Folder draft list label for a draft with no valid folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfiled'**
+  String get chatFolderUnfiled;
+
+  /// Composer notice if a draft lost its target folder. Sending will still save the chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder removed. This chat will be unfiled.'**
+  String get chatFolderUnavailable;
+
+  /// Title of the fork dialog shown only when a valid earlier summary can be used.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose branch history'**
+  String get chatForkRange;
+
+  /// Full fork option retaining the existing preference for message versions.
+  ///
+  /// In en, this message translates to:
+  /// **'From the beginning'**
+  String get chatForkAll;
+
+  /// Fork at a message using the latest applicable summary.
+  ///
+  /// In en, this message translates to:
+  /// **'From the latest summary'**
+  String get chatForkSummary;
+
+  /// Explanation of the compact fork option. The target is inclusive and versions are preserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Include this summary and all versions of the following messages up to the selected message.'**
+  String get chatForkSummaryHint;
+
+  /// A branch could not be created because its source is busy, changed or unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the branch. Wait for generation to finish and select the message again.'**
+  String get chatForkFailed;
+
+  /// Conversation and message menu action to copy an app-local address.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy location link'**
+  String get chatLinkCopy;
+
+  /// Clipboard success notice explaining that links work only with existing local data.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied. Paste in search on a device that already has this record.'**
+  String get chatLinkCopied;
+
+  /// The requested conversation or exact revision is absent or inaccessible locally.
+  ///
+  /// In en, this message translates to:
+  /// **'Record unavailable here. Check the link or sync this chat first.'**
+  String get chatLinkMissing;
+
+  /// Invalid Jelivo link shown instead of fuzzy search matches.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid location link'**
+  String get chatLinkInvalid;
+
+  /// Copying a local address failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t copy this link.'**
+  String get chatLinkCopyError;
+
+  /// Search action for an exact conversation ID independent of filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Open linked conversation'**
+  String get chatLinkOpen;
+
+  /// Search action for a link to one stable message revision.
+  ///
+  /// In en, this message translates to:
+  /// **'Locate this message version'**
+  String get chatLinkMessage;
+
+  /// Title of an inactive message revision preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview another version'**
+  String get chatLinkVersion;
+
+  /// Explicitly select the linked revision locally.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on this device'**
+  String get chatLinkSelect;
+
+  /// Empty preview for an attachment-only message.
+  ///
+  /// In en, this message translates to:
+  /// **'This version has no text preview.'**
+  String get chatLinkEmpty;
+
+  /// Explanation under a location link action in the search results.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact links ignore search filters and only open records already on this device.'**
+  String get chatLinkScope;
+
+  /// Entry point and heading for local per-round LAN receipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync details'**
+  String get lanReportTitle;
+
+  /// Round summary. changed and pending count conversations and can overlap.
+  ///
+  /// In en, this message translates to:
+  /// **'{changed} chats updated · {pending} need review'**
+  String lanReportSummary(int changed, int pending);
+
+  /// sent counts acknowledged message rows, received counts locally committed rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Peer confirmed {sent} rows · Saved {received} here'**
+  String lanReportTotals(int sent, int received);
+
+  /// Counter of committed folder definitions including removals.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder changes saved here'**
+  String get lanReportFolders;
+
+  /// A canceled or interrupted LAN round did not finish its final handshake.
+  ///
+  /// In en, this message translates to:
+  /// **'Final confirmation missing. Saved changes remain. Reconnect to check both devices.'**
+  String get lanReportUnconfirmed;
+
+  /// Unacknowledged rows in the active outgoing page.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows sent without a receipt'**
+  String get lanReportPending;
+
+  /// Explains the volatile receipt history and local-only lookup of names.
+  ///
+  /// In en, this message translates to:
+  /// **'Only recent activity from this session is kept. Chat names reflect local changes.'**
+  String get lanReportRetention;
+
+  /// Safe title placeholder for an unavailable, archived or hidden chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable local chat'**
+  String get lanReportUnknown;
+
+  /// Header for confirmed outgoing changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by peer'**
+  String get lanReportSent;
+
+  /// Header for committed incoming changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved here'**
+  String get lanReportReceived;
+
+  /// Count of new logical message groups.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages'**
+  String get lanReportMessages;
+
+  /// Count of additional revisions of existing or newly introduced groups.
+  ///
+  /// In en, this message translates to:
+  /// **'New versions'**
+  String get lanReportVersions;
+
+  /// Count of in-place row edits after agreement.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated versions'**
+  String get lanReportEdits;
+
+  /// Count of attachment-only repair rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment repairs'**
+  String get lanReportRepairs;
+
+  /// An independently identified chat was created.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get lanReportCreated;
+
+  /// The conversation title changed on the indicated device.
+  ///
+  /// In en, this message translates to:
+  /// **'Title updated'**
+  String get lanReportRenamed;
+
+  /// A context operation chain was saved, including summary-only rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Context history updated'**
+  String get lanReportHistory;
+
+  /// A conversation folder assignment was committed locally.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder assignment updated'**
+  String get lanReportAssigned;
+
+  /// Local message order actually changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Message order updated'**
+  String get lanReportOrder;
+
+  /// Actual bytes in each direction, including incomplete transfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment traffic'**
+  String get lanReportBytes;
+
+  /// Short badge indicating a deferred or partly merged chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get lanReportReview;
+
+  /// LAN comparison stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing changes…'**
+  String get lanReportCompare;
+
+  /// LAN outgoing stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending changes…'**
+  String get lanReportSend;
+
+  /// LAN incoming stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving changes…'**
+  String get lanReportReceive;
+
+  /// LAN database write stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving on this device…'**
+  String get lanReportSave;
+
+  /// Open a read-only local sample of a version group involved in this round.
+  ///
+  /// In en, this message translates to:
+  /// **'View local versions'**
+  String get lanReportViewVersions;
+
+  /// Inspect local saved summaries without modifying history.
+  ///
+  /// In en, this message translates to:
+  /// **'View local summaries'**
+  String get lanReportViewHistory;
+
+  /// The local database shows an active generation.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation is active. Retry when it finishes.'**
+  String get lanReasonBusy;
+
+  /// A local subagent conversation was excluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtask chats are excluded.'**
+  String get lanReasonSubtask;
+
+  /// A local precondition changed during scan or transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat changed during transfer. Check it again next round.'**
+  String get lanReasonChanged;
+
+  /// The conversation is archived locally. Never infer the remote archive state.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived here. Restore it locally to resume syncing.'**
+  String get lanReasonArchived;
+
+  /// Remote peer sent only a generic pause token.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device paused this chat. Check it there.'**
+  String get lanReasonPeerPaused;
+
+  /// The peer supplied an opaque skip token. No inference about a conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device skipped this chat without giving a reason. Check its details.'**
+  String get lanReasonPeerSkipped;
+
+  /// A chat previously removed locally is blocked from automatic re-import.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected by a local deletion. Recovery requires confirmation.'**
+  String get lanReasonDeleted;
+
+  /// Attachment transfer was not negotiated on both devices.
+  ///
+  /// In en, this message translates to:
+  /// **'Both devices must allow attachments. Check the pairing settings.'**
+  String get lanReasonFilesDisabled;
+
+  /// A file cannot be read, projected or repaired. Does not assume it was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment unavailable. Check the original file and its size.'**
+  String get lanReasonFileUnavailable;
+
+  /// An unknown or malformed message cannot be safely transferred.
+  ///
+  /// In en, this message translates to:
+  /// **'A message format is unsupported. Check both app versions.'**
+  String get lanReasonUnsupported;
+
+  /// A row or manifest header exceeds the frame limit.
+  ///
+  /// In en, this message translates to:
+  /// **'A single record exceeds the transfer limit.'**
+  String get lanReasonOversized;
+
+  /// The peer did not negotiate a needed compatibility feature.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device lacks a required feature. Update it and retry.'**
+  String get lanReasonPeerVersion;
+
+  /// The common history check failed, so nothing was merged.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared history could not be verified. Check both originals.'**
+  String get lanReasonHistoryMismatch;
+
+  /// A revision identifier conflicts with a different owner, group or slot.
+  ///
+  /// In en, this message translates to:
+  /// **'A revision belongs to a different chat or group. Check both sources.'**
+  String get lanReasonRevisionMismatch;
+
+  /// A message-level deletion was protected.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted messages were not restored. Other messages sync separately.'**
+  String get lanReasonDeletionProtected;
+
+  /// A revision was held back while unrelated messages can still merge.
+  ///
+  /// In en, this message translates to:
+  /// **'A revision could not be safely replaced. Compare it on both devices.'**
+  String get lanReasonRevisionHeld;
+
+  /// Compression history could not be validated or bounded for transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Context records could not be validated. Check local summaries.'**
+  String get lanReasonContextInvalid;
+
+  /// An operation history could not be reconciled. Independent messages may have committed.
+  ///
+  /// In en, this message translates to:
+  /// **'Summaries or their sources differ. Each device keeps its history. See message counts separately.'**
+  String get lanReasonContextHeld;
+
+  /// An assistant needed to create a chat could not be safely resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'The owning assistant could not be verified. Check its configuration.'**
+  String get lanReasonAssistantUnavailable;
+
+  /// The active chat was interrupted before processing finished.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat was interrupted. Check it again after reconnecting.'**
+  String get lanReasonInterrupted;
+
+  /// Verified common history allowed local titles to be retained.
+  ///
+  /// In en, this message translates to:
+  /// **'Each device kept its own title.'**
+  String get lanReasonLocalTitle;
+
+  /// Existing assistant assignments remain device-local.
+  ///
+  /// In en, this message translates to:
+  /// **'Each device kept its assistant assignment.'**
+  String get lanReasonLocalOwner;
+
+  /// An existing version selection was preserved while merging revisions.
+  ///
+  /// In en, this message translates to:
+  /// **'This device kept its selected version.'**
+  String get lanReasonLocalSelection;
+
+  /// Pre-pairing explanation of first-contact conflict handling and subsequent bidirectional changes.
+  ///
+  /// In en, this message translates to:
+  /// **'The first sync combines model lists and keeps other conflicting values on each device. Later changes sync both ways.'**
+  String get lanSettingsRule;
+
+  /// Settings receipt in the LAN report. Sent counts records acknowledged by the peer and received counts records committed locally.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings · {sent} confirmed by peer · {received} saved here'**
+  String lanSettingsTotals(int sent, int received);
+
+  /// LAN report. Count is the number of settings records with conflicting values retained by both devices.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept local values for {count} conflicting settings. Other changes can still sync.'**
+  String lanSettingsHeld(int count);
+
+  /// LAN report warning for a peer without the settings capability. Chats can still sync.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device cannot sync settings yet. Update it to sync settings too.'**
+  String get lanSettingsUnsupported;
+
+  /// Warning when a settings snapshot, validation, write, refresh, or receipt was incomplete. No credential details appear here.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings sync is incomplete. Retry after both devices finish saving changes.'**
+  String get lanSettingsDeferred;
+
+  /// LAN receipt after both devices checked settings and found no new changes to transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings checked · no pending changes'**
+  String get lanSettingsChecked;
+
+  /// LAN report when a settings snapshot is unavailable or the live database is not ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read settings on one of the devices. Check that both apps have finished starting.'**
+  String get lanSettingsUnavailable;
+
+  /// LAN report when the in-memory settings packet exceeds the 64 MiB limit. Chats may still continue.
+  ///
+  /// In en, this message translates to:
+  /// **'This settings update exceeds 64 MiB. Transfer it using an encrypted backup.'**
+  String get lanSettingsTooLarge;
+
+  /// LAN report after failing to validate or prepare a portable settings plan before writes.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings did not pass validation. No settings were replaced in this round. Check both app versions.'**
+  String get lanSettingsInvalid;
+
+  /// LAN report after a settings transaction could not complete. Do not reveal database errors or data.
+  ///
+  /// In en, this message translates to:
+  /// **'One device could not save the settings. Check storage and retry.'**
+  String get lanSettingsWriteFailed;
+
+  /// LAN report after settings committed but a running provider failed to reload. No live credentials are included.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings were saved, but one app could not refresh them. Sync again or restart the app.'**
+  String get lanSettingsRefreshFailed;
+
+  /// LAN report after a failure to persist a peer agreement despite successful settings commits.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings were saved, but confirmation is incomplete. Sync again to verify both copies.'**
+  String get lanSettingsReceiptFailed;
 }
 
 class _AppLocalizationsDelegate

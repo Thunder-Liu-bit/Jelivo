@@ -42,6 +42,7 @@ import 'package:flutter/foundation.dart'
     show compute, debugPrint, visibleForTesting, listEquals, mapEquals;
 import 'package:sqlite3/sqlite3.dart' as sqlite;
 import 'package:uuid/uuid.dart';
+import '../models/conversation_folder.dart';
 
 import '../models/chat_message.dart';
 import '../models/message_version_selection.dart';
@@ -68,6 +69,7 @@ import 'empty_database_permission.dart';
 import 'message_timeline_index.dart';
 import 'context_operation_index.dart';
 import 'business_data.dart';
+import 'business_preferences.dart';
 import 'business_repository.dart';
 import 'chat_database_observer.dart';
 import 'generation_run.dart';
@@ -85,6 +87,8 @@ import '../services/backup/restore_previous_plan.dart';
 part 'chat_context_repository.dart';
 part 'chat_image_context_repository.dart';
 part 'chat_compression_repository.dart';
+part 'lan_chat_repository.dart';
+part 'conversation_folder_repository.dart';
 
 // Read only the two identities needed for session links. Subtask metadata can
 // also contain large prompts and conclusions that file ownership never needs.
@@ -4538,6 +4542,8 @@ ORDER BY message_order
   Future<List<MessageSearchHit>> searchMessages({
     required List<String> tokens,
     Set<String>? assistantIds,
+    Set<String>? conversationIds,
+    bool? archived = false,
     Set<String> excludedConversationIds = const {},
     int limit = 2000,
   }) async {
@@ -4549,6 +4555,8 @@ ORDER BY message_order
         () => messageSearch.search(
           tokens: tokens,
           assistantIds: assistantIds,
+          conversationIds: conversationIds,
+          archived: archived,
           excludedConversationIds: excludedConversationIds,
           limit: limit,
         ),
@@ -5341,11 +5349,16 @@ ORDER BY message_order
   }
 
   /// Saves a newly constructed message-selection fork with an available title.
-  Future<void> putForkConversation(Conversation conversation) =>
-      _writeTransaction(() async {
-        conversation.title = await _nextForkTitle(conversation.title);
-        await putConversation(conversation);
-      });
+  Future<void> putForkConversation(
+    Conversation conversation, {
+    String? sourceId,
+  }) => _writeTransaction(() async {
+    conversation.title = await _nextForkTitle(conversation.title);
+    await putConversation(conversation);
+    if (sourceId != null) {
+      await _fileNewConversation(conversation, sourceId: sourceId);
+    }
+  });
 
   Future<Conversation?> _copyConversation(
     String sourceId,
@@ -5357,6 +5370,7 @@ ORDER BY message_order
     Future<Conversation?> write() => _writeTransaction(() async {
       final copied = await copyRows(targetId);
       if (copied != null) {
+        await _fileNewConversation(copied, sourceId: sourceId);
         await files?.copyReferencedFiles(_db);
         await _sealGenUiSearch(copied.messageIds);
       }
@@ -5601,9 +5615,11 @@ ORDER BY message_order
     required String targetRevisionId,
     String? assistantId,
     bool preserveVersions = true,
+    String? summaryStamp,
   }) {
     return _copyConversation(sourceId, (targetId) async {
-      await readContextOperations(sourceId);
+      final operations = await readContextOperations(sourceId);
+      final keepVersions = preserveVersions || summaryStamp != null;
       final sourceRow = await (_db.select(
         _db.conversationRows,
       )..where((row) => row.id.equals(sourceId))).getSingleOrNull();
@@ -5648,14 +5664,48 @@ ORDER BY message_order
 
       final selected = await _contextMetadata(sourceId);
       final selectedIds = {for (final m in selected) m.id};
-      if (!preserveVersions) {
+      _SummaryFork? compact;
+      ChatMessage? copiedSummary;
+      if (summaryStamp != null) {
+        compact = await _summaryForkPlan(
+          sourceId,
+          target,
+          selected,
+          operations,
+        );
+        if (compact == null ||
+            compact.stamp != summaryStamp ||
+            sourceRow.assistantId != assistantId) {
+          throw StateError('context_changed');
+        }
+        final groups = compact.groups;
+        kept = [
+          for (final row in kept)
+            if (groups.contains(row.groupId ?? row.id)) row,
+        ];
+        // Preserve the relative order of *all* versions. Reserve position
+        // zero for the branch-owned summary even when an anchor was removed.
+        kept = [
+          for (var i = 0; i < kept.length; i++)
+            kept[i].copyWith(messageOrder: i + 1),
+        ];
+        copiedSummary = ChatMessage(
+          role: 'user',
+          content: compact.operation.summary,
+          conversationId: targetId,
+          modelId: compact.operation.model,
+        );
+      }
+      if (!keepVersions) {
         // Revisions are appended in storage, but selected is in group order.
         // Once the other versions are removed, each copied row must carry its
         // logical position instead of the revision's original append order.
         final keptById = {for (final row in kept) row.id: row};
         kept = [];
         for (final message in selected) {
-          final row = keptById[message.id];
+          final row = message.groupId == targetGroupId
+              ? target
+              : keptById[message.id];
           if (row != null) {
             kept.add(row.copyWith(messageOrder: kept.length));
           }
@@ -5668,7 +5718,7 @@ ORDER BY message_order
         final groupId = message.groupId ?? message.id;
         groupIdMap.putIfAbsent(
           groupId,
-          () => !preserveVersions
+          () => !keepVersions
               ? messageIdMap[message.id]!
               : messageIdMap[groupId] ?? uuid.v4(),
         );
@@ -5700,7 +5750,7 @@ ORDER BY message_order
           if (keptSourceGroupIds.contains(entry.key))
             (groupIdMap[entry.key] ?? entry.key): entry.value,
       };
-      if (preserveVersions) {
+      if (keepVersions) {
         selections[groupIdMap[targetGroupId]!] = target.version;
       } else {
         selections.clear();
@@ -5724,6 +5774,7 @@ ORDER BY message_order
                 chatSuggestions: suggestions,
                 mcpServerIds: source.mcpServerIds,
                 messageIds: [
+                  if (copiedSummary != null) copiedSummary.id,
                   for (final message in kept) messageIdMap[message.id]!,
                 ],
                 extras: ToolPermissionMode.withoutGrant(source.extras)
@@ -5733,26 +5784,56 @@ ORDER BY message_order
             ),
           );
       await _replaceMcpServers(targetId, source.mcpServerIds);
+      if (copiedSummary != null) {
+        await _db
+            .into(_db.messageRows)
+            .insert(_messageCompanion(copiedSummary, 0));
+        await _replaceMessageParts(copiedSummary);
+      }
       await _copyMessageRowsInto(
         targetConversationId: targetId,
         messages: kept,
         messageIdMap: messageIdMap,
         groupIdMap: groupIdMap,
-        resetVersions: !preserveVersions,
+        resetVersions: !keepVersions,
       );
       await _copyImageContext(sourceId, targetId, messageIdMap);
       await compression.saveOverrides(
         targetId,
         await compression.overrides(sourceId),
       );
-      await _copyContextOperations(
-        sourceId: sourceId,
-        targetId: targetId,
-        groups: groupIdMap,
-        messages: messageIdMap,
-      );
-      if (preserveVersions && !selectedIds.contains(target.id)) {
-        await _revokeContextForGroups(targetId, {groupIdMap[targetGroupId]!});
+      if (compact != null) {
+        // A different revision of a user turn can be empty or attachment-only.
+        // Count the actual retained choices, with no body reads at preview time.
+        final users = [
+          for (final row in kept)
+            if (row.role == 'user' &&
+                ((row.groupId ?? row.id) == targetGroupId
+                    ? row.id == targetRevisionId
+                    : selectedIds.contains(row.id)))
+              row.id,
+        ];
+        var userCount = 0;
+        for (final batch in users.slices(64)) {
+          userCount += countUserMessages(await getMessagesByIds(batch));
+        }
+        await _writeContextOperations(targetId, [
+          compact.operation.copiedTo(
+            copiedSummary!,
+            sourceConversationId: sourceId,
+            keepUserMessages: userCount,
+          ),
+        ]);
+      } else {
+        await _copyContextOperations(
+          sourceId: sourceId,
+          targetId: targetId,
+          groups: groupIdMap,
+          messages: messageIdMap,
+        );
+        if (!selectedIds.contains(target.id)) {
+          await _revokeContextForGroups(targetId, {groupIdMap[targetGroupId]!});
+        }
       }
       final insertedRow = await (_db.select(
         _db.conversationRows,
@@ -6148,6 +6229,10 @@ WHERE g.conversation_id=? AND g.anchor_order>?
           .into(_db.conversationRows)
           .insertOnConflictUpdate(_conversationCompanion(persisted));
       if (existingRow == null) {
+        await _fileNewConversation(
+          persisted,
+          folder: composerDrafts.folderTarget(persisted.id),
+        );
         await _replaceMcpServers(persisted.id, persisted.mcpServerIds);
       }
 
@@ -6714,7 +6799,7 @@ WHERE g.conversation_id=? AND g.anchor_order>?
           "INSERT OR IGNORE INTO extension_entity_rows "
           "(kind, id, sort_order, owner_id, payload, updated_at) "
           "SELECT kind, id, sort_order, owner_id, payload, updated_at "
-          "FROM merge_source.extension_entity_rows WHERE kind IN ('workspace', 'skill', 'composerPublishedFile');",
+          "FROM merge_source.extension_entity_rows WHERE kind IN ('workspace', 'skill', 'composerPublishedFile', 'conversationFolder');",
         );
         final compressionTemplateIds = await _importCompressionLibrary();
         final sourceRows = await _db.customSelect(
@@ -6914,6 +6999,13 @@ WHERE g.conversation_id=? AND g.anchor_order>?
           imported += 1;
           importedIds.add(targetId);
           inserted[sourceId] = targetId;
+          await _db.customStatement(
+            "INSERT OR IGNORE INTO extension_entity_rows "
+            "(kind,id,sort_order,owner_id,payload,updated_at) "
+            "SELECT kind,?,sort_order,?,json_set(payload,'\$.id',?),updated_at "
+            "FROM merge_source.extension_entity_rows WHERE kind='conversationFolderLink' AND id=? AND json_valid(payload)",
+            [targetId, targetId, targetId, sourceId],
+          );
         }
 
         // A quote can refer to a different conversation, including one sorted
@@ -8461,6 +8553,7 @@ WHERE g.conversation_id=? AND g.anchor_order>?
                 CompressionConfig.conversationKind,
                 ImageContextSettings.entityKind,
                 MessageFavoritesRepository.kind,
+                FolderEntry.linkKind,
                 _mergeLinksReceipt,
               ]) &
               row.ownerId.equals(id),
@@ -8799,7 +8892,7 @@ FROM json_each(?2) s WHERE NOT EXISTS (
   Future<void> _clearChatRows() async {
     genUiStates.invalidateAfterCommit(all: true);
     await _db.customUpdate(
-      "DELETE FROM extension_entity_rows WHERE kind IN ('$_mergeLinksReceipt','composerDraft','composerNewEntry','composerPrivateFile','composerPublishedFile','conversationContext','contextCompressionTask','conversationImageContext','conversationCompression','messageFavorite')",
+      "DELETE FROM extension_entity_rows WHERE kind IN ('$_mergeLinksReceipt','composerDraft','composerNewEntry','composerPrivateFile','composerPublishedFile','conversationContext','contextCompressionTask','conversationImageContext','conversationCompression','messageFavorite','conversationFolder','conversationFolderLink')",
       updates: {_db.extensionEntityRows},
       updateKind: UpdateKind.delete,
     );
@@ -8809,9 +8902,13 @@ FROM json_each(?2) s WHERE NOT EXISTS (
     // A bulk reset replaces the whole local state; stale tombstones would
     // otherwise mark freshly imported conversations as deleted elsewhere.
     await _db.delete(_db.tombstoneRows).go();
-    await (_db.delete(
-      _db.chatStorageMetaRows,
-    )..where((t) => t.key.equals(ChatStorageMetaKeys.activeStreamingIds))).go();
+    await (_db.delete(_db.chatStorageMetaRows)..where(
+          (t) =>
+              t.key.equals(ChatStorageMetaKeys.activeStreamingIds) |
+              t.key.equals(ConversationFolderRepository.foldedKey) |
+              t.key.like('lan2:%'),
+        ))
+        .go();
   }
 
   Future<List<Map<String, dynamic>>> getToolEvents(String messageId) async {
@@ -9998,6 +10095,28 @@ FROM json_each(?2) s WHERE NOT EXISTS (
     } catch (_) {
       return <String>[];
     }
+  }
+
+  Future<Set<String>> activeGenerationChatIds([Set<String>? ids]) async {
+    if (ids != null && ids.isEmpty) return {};
+    // Reuse the numbered parameters for both sides of the UNION.
+    final filter = ids == null
+        ? ''
+        : 'AND conversation_id IN (${List.generate(ids.length, (i) => '?${i + 1}').join(',')})';
+    final rows = await _db
+        .customSelect(
+          """
+      SELECT conversation_id FROM generation_run_rows
+      WHERE state IN ('preparing','requesting','streaming','waiting_tool') $filter
+      UNION SELECT conversation_id FROM message_rows WHERE is_streaming = 1 $filter
+    """,
+          variables: [
+            if (ids != null)
+              for (final id in ids) Variable.withString(id),
+          ],
+        )
+        .get();
+    return rows.map((row) => row.read<String>('conversation_id')).toSet();
   }
 
   static Map<String, dynamic> _decodeExtrasJson(String raw) {

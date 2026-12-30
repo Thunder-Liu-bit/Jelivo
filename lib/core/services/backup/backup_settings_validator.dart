@@ -4,13 +4,34 @@ import 'dart:typed_data';
 
 import 'backup_archive_limits.dart';
 
+import '../../database/backup_content_filter.dart';
 import '../../database/backup_portability.dart';
+import '../../database/business_data.dart';
+import '../../models/backup_scope.dart';
 import '../../models/environment_variable.dart';
 import '../../database/business_settings_router.dart';
 
 /// Settings decoding and validation shared by backup preflight and business-data restoration.
 final class BackupSettingsValidator {
   BackupSettingsValidator._();
+
+  /// One export boundary for archives and paired incremental sync. Credentials
+  /// are part of the portable account settings, device state is not.
+  static BusinessSettingsExport exportPortable(
+    BusinessSnapshot snapshot, {
+    BackupScope scope = const BackupScope(),
+  }) {
+    final exported = BusinessSettingsRouter.exportSnapshotWithRowIds(
+      BackupPortability.portable(snapshot),
+    );
+    final settings = BackupContentFilter.select(exported.settings, scope);
+    settings.removeWhere((key, _) => shouldIgnore(key));
+    retainCloudAsrForExport(settings);
+    return (
+      settings: settings,
+      entityRowIds: BackupContentFilter.select(exported.entityRowIds, scope),
+    );
+  }
 
   static Map<String, dynamic> readFile(
     File file, {

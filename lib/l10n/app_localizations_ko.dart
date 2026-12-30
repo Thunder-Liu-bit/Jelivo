@@ -2313,6 +2313,211 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupPageBackupNow => '지금 백업';
 
   @override
+  String get lanTitle => 'LAN 동기화';
+
+  @override
+  String get lanAuto => '포그라운드 자동 동기화';
+
+  @override
+  String get lanAutoHint =>
+      '신뢰하는 본인 기기만 페어링하고 두 앱을 모두 화면에 열어 두세요. 채팅과 백업 설정이 암호화되어 동기화되며 API 키, 사용자 지정 요청 헤더와 본문도 포함됩니다. 채팅 삭제는 이 기기에만 적용됩니다. 코드는 2분간 유효합니다. 코드를 만든 기기의 주소가 바뀌면 다시 페어링하세요.';
+
+  @override
+  String get lanAutoConnecting => '연결 중…';
+
+  @override
+  String get lanAutoOnline => '연결됨 · 채팅 및 설정 변경 대기 중';
+
+  @override
+  String get lanAutoRetry => '연결 끊김 · 자동으로 재시도 중…';
+
+  @override
+  String get lanAutoPaused => '자동 동기화 일시 중지됨';
+
+  @override
+  String get lanAutoForget => '기기 연결 해제';
+
+  @override
+  String get lanAutoReset => '대화 데이터베이스가 변경되었습니다. 연결을 해제하고 다시 페어링하세요.';
+
+  @override
+  String get lanAutoStorage => '보안 저장소에 접근할 수 없어 페어링 변경 사항이 저장되지 않았을 수 있습니다.';
+
+  @override
+  String get lanAutoNow => '지금 동기화';
+
+  @override
+  String get lanAutoOnceError =>
+      '동기화가 완료되지 않았습니다. 저장된 채팅은 유지됩니다. 다른 기기에서 동기화가 켜져 있는지 확인한 후 다시 시도하세요.';
+
+  @override
+  String get lanAutoWait => '다른 작업이 끝날 때까지 대기 중…';
+
+  @override
+  String get lanAutoFilesOff => '첨부파일 동기화 꺼짐 · 파일이 있는 대화는 건너뜁니다';
+
+  @override
+  String get lanAutoFilesOn => '대화 첨부파일 포함';
+
+  @override
+  String get lanAutoRecover => '이 기기에서 삭제했지만 페어링한 기기에 사본이 있는 채팅';
+
+  @override
+  String get lanAutoRecoverConfirm =>
+      '페어링한 기기에서 이 채팅의 최신 사본을 복원할까요? 복원하면 이 채팅의 동기화가 재개됩니다.';
+
+  @override
+  String get lanAutoConflicts => '이 대화를 병합할 수 없습니다. 두 기기에서 기록과 어시스턴트를 확인하세요.';
+
+  @override
+  String get lanPartial => '일부 메시지 또는 요약은 기기에 보관하고 나머지 변경 사항은 병합했습니다.';
+
+  @override
+  String get chatFolderShort => '폴더';
+
+  @override
+  String get chatMoveToAssistant => '어시스턴트로 이동';
+
+  @override
+  String get chatFolderCreate => '새 폴더';
+
+  @override
+  String get chatFolderName => '폴더 이름';
+
+  @override
+  String get chatFolderMove => '폴더로 이동';
+
+  @override
+  String get chatFolderRemove => '폴더에서 꺼내기';
+
+  @override
+  String get chatFolderInvalid => '중복되지 않는 이름을 80자 이내로 입력하세요.';
+
+  @override
+  String get chatFolderDelete => '폴더 삭제';
+
+  @override
+  String get chatFolderDeleteHint =>
+      '동기화된 기기에서 대화가 폴더 밖으로 이동합니다. 보관된 대화는 그대로 유지됩니다.';
+
+  @override
+  String get chatFolderFailed => '폴더를 업데이트하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get chatFolderOwner => '먼저 대화를 현재 어시스턴트로 이동하세요.';
+
+  @override
+  String get chatFolderAll => '모든 폴더';
+
+  @override
+  String get chatSearchActive => '보관 안 함';
+
+  @override
+  String get chatSearchArchived => '보관됨';
+
+  @override
+  String get chatSearchBoth => '모든 대화';
+
+  @override
+  String get chatSearchRestore =>
+      '이 기기에서 대화를 복원하고 여시겠어요? 두 기기에서 모두 복원하면 동기화가 재개됩니다.';
+
+  @override
+  String get lanDelta => '채팅 및 설정 변경 사항 동기화(미리 보기)';
+
+  @override
+  String get lanDeltaHint =>
+      '두 기기에서 모두 켜고 신뢰하는 기기만 페어링하세요. 코드는 2분간 유효합니다. 채팅과 백업 설정이 암호화되어 동기화되며 API 키, 사용자 지정 요청 헤더와 본문도 포함됩니다. 채팅 삭제는 이 기기에만 적용됩니다. 제외한 파일이나 지원하지 않는 콘텐츠가 있는 채팅은 건너뜁니다.';
+
+  @override
+  String get lanDeltaFiles => '두 기기에서 선택하여 대화 첨부파일 동기화';
+
+  @override
+  String get lanDeltaScan => '저장된 변경 사항 확인 중…';
+
+  @override
+  String get lanDeltaTransfer => '변경 사항 및 누락된 첨부파일 동기화 중…';
+
+  @override
+  String get lanDeltaConfirm => '상대 기기의 확인 대기 중…';
+
+  @override
+  String get lanDeltaInterrupted =>
+      '동기화가 중단되었거나 확인되지 않았습니다. 저장된 변경 사항은 유지됩니다. 다시 페어링하여 양쪽 진행 상황을 확인하고 계속하세요.';
+
+  @override
+  String lanDeltaResult(int sent, int received, int skipped) {
+    return '동기화 완료. 보낸 메시지 $sent개, 받은 메시지 $received개. 건너뛰거나 충돌한 대화 $skipped개.';
+  }
+
+  @override
+  String get lanHint =>
+      '같은 신뢰할 수 있는 네트워크를 사용하세요. 두 기기는 각자의 백업 범위에 따라 암호화된 백업을 병합하며, 여기에는 키가 포함될 수 있습니다. 본인의 기기와만 페어링하세요. 페어링 코드는 2분 후 만료됩니다.';
+
+  @override
+  String get lanHost => '코드 만들기';
+
+  @override
+  String get lanJoin => '참여 및 동기화';
+
+  @override
+  String get lanCode => '페어링 코드';
+
+  @override
+  String get lanPack => '암호화된 백업 준비 중…';
+
+  @override
+  String get lanSend => '백업을 주고받는 중…';
+
+  @override
+  String get lanStayOpen =>
+      '전송 중 다른 앱으로 전환하면 동기화가 중단될 수 있습니다. Kelivo를 계속 열어 두세요.';
+
+  @override
+  String get lanWaiting => '다른 기기에서 백업을 준비하는 중입니다…';
+
+  @override
+  String get lanConfirm => '두 기기에서 백업을 받았는지 확인하는 중입니다…';
+
+  @override
+  String get lanMerge => '이 기기에서 백업을 병합하는 중입니다…';
+
+  @override
+  String get lanAwaitMerge => '이 기기에서 병합이 완료되었습니다. 다른 기기를 기다리는 중입니다…';
+
+  @override
+  String get lanError => '페어링하지 못했습니다. 네트워크와 방화벽을 확인한 후 새 코드를 만드세요.';
+
+  @override
+  String get lanTimeout => '병합 전에 시간이 초과되었습니다. 두 기기의 네트워크를 확인하고 다시 페어링하세요.';
+
+  @override
+  String get lanDisconnected => '병합 전에 전송이 중단되었습니다. 연결을 확인하고 다시 페어링하세요.';
+
+  @override
+  String get lanInvalidArchive =>
+      '백업 크기가 올바르지 않거나 전송 도중 변경되었습니다. 백업을 새로 준비하고 다시 시도하세요.';
+
+  @override
+  String get lanFileError => '백업 파일을 읽거나 저장할 수 없습니다. 저장 공간과 파일 권한을 확인하세요.';
+
+  @override
+  String get lanExportFailed =>
+      '이 기기에서 암호화된 백업을 준비하지 못했습니다. 백업 설정을 확인하고 다시 시도하세요.';
+
+  @override
+  String get lanReceiptLost =>
+      '수신을 확인하지 못했습니다. 이 기기에서는 병합을 시작하지 않았습니다. 다시 시도하기 전에 다른 기기의 데이터를 확인하세요.';
+
+  @override
+  String get lanMergeFailed =>
+      '이 기기에서 병합을 완료하지 못했습니다. 다시 시도하기 전에 두 기기의 데이터를 확인하세요.';
+
+  @override
+  String get lanLocalMerged =>
+      '이 기기의 병합은 끝났으나 다른 기기의 완료 여부를 확인하지 못했습니다. Kelivo를 다시 시작하고 두 기기의 데이터를 확인한 후 다시 동기화하세요.';
+
+  @override
   String get backupPageLocalBackup => '로컬 백업';
 
   @override
@@ -21214,4 +21419,274 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get keyGroupKeep => '함께 유지';
+
+  @override
+  String get chatFolderNew => '여기에 새 대화 만들기';
+
+  @override
+  String get chatFolderDrafts => '폴더의 초안';
+
+  @override
+  String get chatFolderUnfiled => '폴더 없음';
+
+  @override
+  String get chatFolderUnavailable => '폴더를 사용할 수 없어 폴더 없이 저장됩니다.';
+
+  @override
+  String get chatForkRange => '분기 범위 선택';
+
+  @override
+  String get chatForkAll => '처음부터 이 메시지까지';
+
+  @override
+  String get chatForkSummary => '최근 요약부터';
+
+  @override
+  String get chatForkSummaryHint => '이 요약과 그 이후부터 선택한 메시지까지 모든 버전을 포함합니다.';
+
+  @override
+  String get chatForkFailed => '분기를 만들 수 없습니다. 생성이 끝나면 메시지를 다시 선택하세요.';
+
+  @override
+  String get chatLinkCopy => '위치 링크 복사';
+
+  @override
+  String get chatLinkCopied => '링크를 복사했습니다. 기록이 있는 기기의 검색창에 붙여넣으세요.';
+
+  @override
+  String get chatLinkMissing => '이 기기에 기록이 없습니다. 링크를 확인하거나 대화를 동기화하세요.';
+
+  @override
+  String get chatLinkInvalid => '위치 링크 형식이 올바르지 않습니다';
+
+  @override
+  String get chatLinkCopyError => '위치 링크를 복사할 수 없습니다.';
+
+  @override
+  String get chatLinkOpen => '링크된 대화 열기';
+
+  @override
+  String get chatLinkMessage => '지정한 메시지 버전으로 이동';
+
+  @override
+  String get chatLinkVersion => '다른 버전 미리 보기';
+
+  @override
+  String get chatLinkSelect => '이 기기에서만 전환';
+
+  @override
+  String get chatLinkEmpty => '미리 볼 텍스트가 없습니다.';
+
+  @override
+  String get chatLinkScope => '위치 링크는 필터와 관계없이 이 기기의 기록만 엽니다.';
+
+  @override
+  String get lanReportTitle => '동기화 세부 정보';
+
+  @override
+  String lanReportSummary(int changed, int pending) {
+    return '대화 $changed개 변경 · $pending개 확인 필요';
+  }
+
+  @override
+  String lanReportTotals(int sent, int received) {
+    return '상대 기기 확인 $sent건 · 이 기기 저장 $received건';
+  }
+
+  @override
+  String get lanReportFolders => '이 기기에 저장한 폴더 변경';
+
+  @override
+  String get lanReportUnconfirmed =>
+      '최종 확인을 받지 못했습니다. 저장한 변경은 유지됩니다. 다시 연결해 확인하세요.';
+
+  @override
+  String get lanReportPending => '확인 대기 중인 기록';
+
+  @override
+  String get lanReportRetention => '이번 실행 중 최근 내역만 보관하며 현재 기기의 대화 이름을 표시합니다.';
+
+  @override
+  String get lanReportUnknown => '이 기기에서 볼 수 없는 대화';
+
+  @override
+  String get lanReportSent => '상대 기기 확인';
+
+  @override
+  String get lanReportReceived => '이 기기에 저장';
+
+  @override
+  String get lanReportMessages => '새 메시지';
+
+  @override
+  String get lanReportVersions => '새 버전';
+
+  @override
+  String get lanReportEdits => '기존 버전 업데이트';
+
+  @override
+  String get lanReportRepairs => '첨부 파일 복구';
+
+  @override
+  String get lanReportCreated => '새 대화';
+
+  @override
+  String get lanReportRenamed => '제목 업데이트됨';
+
+  @override
+  String get lanReportHistory => '컨텍스트 기록 업데이트됨';
+
+  @override
+  String get lanReportAssigned => '대화 폴더 변경됨';
+
+  @override
+  String get lanReportOrder => '메시지 순서 업데이트됨';
+
+  @override
+  String get lanReportBytes => '첨부 파일 전송량';
+
+  @override
+  String get lanReportReview => '확인 필요';
+
+  @override
+  String get lanReportCompare => '변경 사항 비교 중…';
+
+  @override
+  String get lanReportSend => '변경 사항 전송 중…';
+
+  @override
+  String get lanReportReceive => '변경 사항 수신 중…';
+
+  @override
+  String get lanReportSave => '이 기기에 저장 중…';
+
+  @override
+  String get lanReportViewVersions => '이 기기의 버전 보기';
+
+  @override
+  String get lanReportViewHistory => '이 기기의 요약 보기';
+
+  @override
+  String get lanReasonBusy => '이 기기에서 생성이 끝나면 다시 동기화하세요.';
+
+  @override
+  String get lanReasonSubtask => '하위 작업 대화는 제외됩니다.';
+
+  @override
+  String get lanReasonChanged => '전송 중 대화 상태가 변경되어 다음에 다시 확인합니다.';
+
+  @override
+  String get lanReasonArchived => '이 기기에서 보관됨. 보관 해제 후 동기화하세요.';
+
+  @override
+  String get lanReasonPeerPaused => '상대 기기에서 이 대화를 일시 중지했습니다. 해당 기기를 확인하세요.';
+
+  @override
+  String get lanReasonPeerSkipped =>
+      '상대 기기가 이유 없이 대화를 건너뛰었습니다. 해당 기기에서 내역을 확인하세요.';
+
+  @override
+  String get lanReasonDeleted => '이 기기의 삭제 기록을 보호합니다. 복구하려면 확인이 필요합니다.';
+
+  @override
+  String get lanReasonFilesDisabled =>
+      '두 기기 모두 첨부 파일 동기화를 허용해야 합니다. 페어링 설정을 확인하세요.';
+
+  @override
+  String get lanReasonFileUnavailable => '첨부 파일을 사용할 수 없습니다. 원본 파일과 크기를 확인하세요.';
+
+  @override
+  String get lanReasonUnsupported => '지원되지 않는 메시지 형식입니다. 두 기기의 앱 버전을 확인하세요.';
+
+  @override
+  String get lanReasonOversized => '단일 기록이 전송 한도를 초과했습니다.';
+
+  @override
+  String get lanReasonPeerVersion => '상대 기기에 필요한 기능이 없습니다. 업데이트 후 재시도하세요.';
+
+  @override
+  String get lanReasonHistoryMismatch => '공통 기록을 확인하지 못했습니다. 두 기기의 원본을 확인하세요.';
+
+  @override
+  String get lanReasonRevisionMismatch =>
+      '메시지의 대화 또는 버전 그룹이 다릅니다. 양쪽 출처를 확인하세요.';
+
+  @override
+  String get lanReasonDeletionProtected =>
+      '삭제한 메시지는 복구되지 않으며 다른 메시지는 따로 병합됩니다.';
+
+  @override
+  String get lanReasonRevisionHeld => '안전하게 덮어쓸 수 없는 버전이 있습니다. 양쪽 내용을 확인하세요.';
+
+  @override
+  String get lanReasonContextInvalid => '컨텍스트 기록을 검증하지 못했습니다. 이 기기의 요약을 확인하세요.';
+
+  @override
+  String get lanReasonContextHeld =>
+      '요약이나 출처가 달라 각 기기의 기록을 유지했습니다. 메시지 병합 수는 별도로 표시됩니다.';
+
+  @override
+  String get lanReasonAssistantUnavailable =>
+      '소유 어시스턴트를 확인하지 못했습니다. 설정을 확인하세요.';
+
+  @override
+  String get lanReasonInterrupted => '전송이 중단되었습니다. 다시 연결한 뒤 대화를 확인하세요.';
+
+  @override
+  String get lanReasonLocalTitle => '각 기기의 제목을 유지했습니다.';
+
+  @override
+  String get lanReasonLocalOwner => '각 기기의 어시스턴트 연결을 유지했습니다.';
+
+  @override
+  String get lanReasonLocalSelection => '이 기기에서 선택했던 버전을 유지했습니다.';
+
+  @override
+  String get lanSettingsRule =>
+      '처음에는 모델 목록을 합치고 서로 다른 기존 설정은 각 기기에 유지합니다. 이후 변경 사항은 양방향으로 동기화됩니다.';
+
+  @override
+  String lanSettingsTotals(int sent, int received) {
+    return '설정 · 상대 기기에서 $sent개 확인 · 이 기기에 $received개 저장';
+  }
+
+  @override
+  String lanSettingsHeld(int count) {
+    return '서로 다른 설정 $count개는 각 기기의 값을 유지했습니다. 다른 변경 사항은 계속 동기화됩니다.';
+  }
+
+  @override
+  String get lanSettingsUnsupported =>
+      '상대 기기 버전에서는 설정 동기화를 지원하지 않습니다. 상대 기기의 앱을 업데이트하세요.';
+
+  @override
+  String get lanSettingsDeferred =>
+      '설정 동기화가 완료되지 않았습니다. 두 기기에서 변경 사항을 저장한 후 다시 시도하세요.';
+
+  @override
+  String get lanSettingsChecked => '설정 확인 완료 · 동기화할 변경 사항 없음';
+
+  @override
+  String get lanSettingsUnavailable =>
+      '한쪽 기기에서 설정을 읽지 못했습니다. 두 앱이 모두 실행되었는지 확인하세요.';
+
+  @override
+  String get lanSettingsTooLarge =>
+      '설정 변경 사항이 64MiB를 초과했습니다. 암호화된 백업을 사용해 옮기세요.';
+
+  @override
+  String get lanSettingsInvalid =>
+      '설정 검증에 실패하여 이번에는 설정을 교체하지 않았습니다. 두 앱의 버전을 확인하세요.';
+
+  @override
+  String get lanSettingsWriteFailed =>
+      '한쪽 기기에서 설정을 저장하지 못했습니다. 저장 공간을 확인하고 다시 시도하세요.';
+
+  @override
+  String get lanSettingsRefreshFailed =>
+      '설정이 저장되었지만 한 앱에서 새로 고치지 못했습니다. 다시 동기화하거나 앱을 다시 시작하세요.';
+
+  @override
+  String get lanSettingsReceiptFailed =>
+      '설정이 저장되었지만 양쪽 확인이 끝나지 않았습니다. 다시 동기화하여 확인하세요.';
 }

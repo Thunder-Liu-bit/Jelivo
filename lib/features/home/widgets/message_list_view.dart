@@ -23,6 +23,8 @@ import '../../../core/providers/tts_provider.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
 import '../../../core/models/chat_message.dart';
+import '../../../core/services/chat/chat_service.dart';
+import 'conversation_location_actions.dart';
 import '../../../core/providers/settings_provider.dart'
     show SettingsProvider, TokenFooterPlacement, TokenFooterItem;
 import '../../../core/models/message_part.dart';
@@ -2890,11 +2892,16 @@ class _MessageListViewState extends State<MessageListView> {
           : null,
       onMore: () async {
         final start = ContextHistory.fixedStart(widget.contextOperations);
+        final chat = context.read<ChatService?>();
+        final canCopy =
+            !message.isStreaming &&
+            chat?.getListedConversation(message.conversationId) != null;
         final action = await showMessageMoreSheet(
           context,
           message,
           hasMultipleVersions: hasMultipleVersions,
           canCreateBranch: widget.onForkConversation != null,
+          canCopyLocation: canCopy,
           canRegenerateSpeech:
               widget.onSpeakMessage != null &&
               message.role == 'assistant' &&
@@ -2925,6 +2932,15 @@ class _MessageListViewState extends State<MessageListView> {
           await widget.onDeleteMessage?.call(message, scope);
         } else if (action == MessageMoreAction.edit) {
           widget.onEditMessage?.call(message);
+        } else if (action == MessageMoreAction.copyLocation) {
+          if (chat != null && context.mounted) {
+            await copyConversationLocation(
+              context,
+              chat,
+              message.conversationId,
+              revisionId: message.id,
+            );
+          }
         } else if (action == MessageMoreAction.fork) {
           await widget.onForkConversation?.call(message);
         } else if (action == MessageMoreAction.selectMessages) {

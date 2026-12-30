@@ -474,7 +474,7 @@ def main():
         raise RuntimeError('\n'.join(failures))
     if args.command == 'sync' and not args.no_generate:
         write(ARB/'app_zh_Hans.arb', zh)
-        subprocess.run(['flutter', 'gen-l10n'], cwd=ROOT, check=True)
+        subprocess.run([shutil.which('flutter') or 'flutter', 'gen-l10n'], cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':

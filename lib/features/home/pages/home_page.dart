@@ -1416,6 +1416,10 @@ class _HomePageState extends State<HomePage>
           );
           _controller.switchConversationAnimated(id);
         },
+        onFolderStart: (start) async {
+          _openChatSurface();
+          await _controller.createNewConversationAnimated(folder: start);
+        },
         onNewConversation: () async {
           await _controller.createNewConversationAnimated();
         },
@@ -1569,6 +1573,11 @@ class _HomePageState extends State<HomePage>
       onSelectConversation: (id) {
         _controller.closeCompactSidebar();
         _controller.switchConversationAnimated(id);
+      },
+      onFolderStart: (start) async {
+        _controller.closeCompactSidebar();
+        _openChatSurface();
+        await _controller.createNewConversationAnimated(folder: start);
       },
       onNewConversation: () async {
         _controller.closeCompactSidebar();

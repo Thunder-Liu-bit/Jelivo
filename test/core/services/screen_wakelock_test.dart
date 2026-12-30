@@ -6,6 +6,34 @@ import 'package:Kelivo/core/services/screen_wakelock.dart';
 void main() {
   tearDown(ScreenWakelock.debugReset);
 
+  test(
+    'LAN transfer keeps the screen awake independently of chat settings',
+    () {
+      final calls = <bool>[];
+      ScreenWakelock.debugReset(platformApply: calls.add);
+      ScreenWakelock.acquireTransfer();
+      ScreenWakelock.setEnabled(false);
+      ScreenWakelock.releaseNow();
+      expect(calls, [true]);
+      ScreenWakelock.reassert();
+      ScreenWakelock.releaseTransfer();
+      expect(calls, [true, true, false]);
+      expect(ScreenWakelock.debugEnabled, isFalse);
+    },
+  );
+
+  test('finishing a transfer respects an active chat holder', () {
+    final calls = <bool>[];
+    ScreenWakelock.debugReset(platformApply: calls.add);
+    ScreenWakelock.setEnabled(true);
+    ScreenWakelock.acquire();
+    ScreenWakelock.acquireTransfer();
+    ScreenWakelock.releaseTransfer();
+    expect(calls, [true]);
+    ScreenWakelock.releaseNow();
+    expect(calls, [true, false]);
+  });
+
   test('acquire twice then one release stays held; two releases debounce', () {
     fakeAsync((async) {
       final calls = <bool>[];

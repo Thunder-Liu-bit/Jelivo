@@ -29,6 +29,11 @@ class WorkspaceProvider extends ChangeNotifier {
     return null;
   }
 
+  Future<void> reloadFromLan() async {
+    await loaded;
+    await _load();
+  }
+
   Future<void> _load() async {
     try {
       final entities = await store.listByKind(
