@@ -16,7 +16,7 @@
 
 </div>
 
-Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独立开源 AI 客户端。我们把名字的首字母换成了 J，也希望用尽量小的改动持续跟进 Kelivo 的功能与修复。**Jelivo 1.0.0 基于 Kelivo 1.3.11**，两个项目独立发布。
+Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独立开源 AI 客户端。我们把名字的首字母换成了 J，也希望用尽量小的改动持续跟进 Kelivo 的功能与修复。**Jelivo 1.0.0 基于 Kelivo 1.3.11**，两个项目独立发布。Jelivo 当前版本由 **GPT 6.3 Astra** 辅助开发。
 
 在电脑上聊到一半，拿起手机接着问。回到电脑后，新的问答、编辑版本、压缩摘要和模型设置能通过局域网传回来。对话多了，可以按文件夹整理，归档暂时不用的记录，再按消息正文搜回来。聊天记录保存在本机，设备间同步无需注册 Jelivo 账号或自建中转服务器。
 

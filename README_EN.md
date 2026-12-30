@@ -16,7 +16,7 @@
 
 </div>
 
-Jelivo is an independently maintained, open-source fork of [Chevey339/Kelivo](https://github.com/Chevey339/kelivo). We changed one letter in the name and intend to stay close to upstream features and fixes. **Jelivo 1.0.0 is based on Kelivo 1.3.11.** Each project ships its own releases.
+Jelivo is an independently maintained, open-source fork of [Chevey339/Kelivo](https://github.com/Chevey339/kelivo). We changed one letter in the name and intend to stay close to upstream features and fixes. **Jelivo 1.0.0 is based on Kelivo 1.3.11.** Each project ships its own releases. The current version of Jelivo was developed with assistance from **GPT 6.3 Astra**.
 
 Work through a long chat on your PC, then pick it up on your phone. New replies, edits, summaries and model settings can travel back over your local network. Organize chats in folders, archive them and find them later by searching their messages. History stays on your devices. Pairing requires no Jelivo account or relay server.
 
