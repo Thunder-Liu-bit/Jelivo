@@ -10,6 +10,7 @@
 [![Kelivo 1.3.11](https://img.shields.io/badge/Kelivo-1.3.11-178576)](https://github.com/Chevey339/kelivo/releases/tag/v1.3.11)
 [![Android & Windows](https://img.shields.io/badge/Android_%C2%B7_Windows-1c3156)](https://github.com/Thunder-Liu-bit/Jelivo/releases)
 [![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-6c48b7)](LICENSE)
+[![Built with Flutter](https://img.shields.io/badge/built%20with-Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
 
 [简体中文](README.md) · English · [Download](https://github.com/Thunder-Liu-bit/Jelivo/releases/latest) · [Release notes](https://github.com/Thunder-Liu-bit/Jelivo/releases) · [Feedback](https://github.com/Thunder-Liu-bit/Jelivo/issues)
 
@@ -28,6 +29,8 @@ Work through a long chat on your PC, then pick it up on your phone. New replies,
 
 ## Download and migrate
 
+**Data portability with Kelivo and Cuplivo.** Move chats, attachments and settings using compatible backup files. When exporting from Cuplivo for Jelivo, select Kelivo under **Data backup → Backup target**. Support for fork-specific data depends on the target version.
+
 [Latest GitHub release](https://github.com/Thunder-Liu-bit/Jelivo/releases/latest) · Most Android phones use **arm64-v8a**. On Windows, start with the **default installer**.
 
 | Device | Jelivo 1.0.0 | Notes |
@@ -40,16 +43,16 @@ Work through a long chat on your PC, then pick it up on your phone. New replies,
 
 All three APKs require Android 7.0 (API 24) or later. Select the one matching your processor. Windows binaries have no Authenticode signature, so Windows may show an unknown publisher warning. Verify manual downloads against [SHA256SUMS.txt](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/SHA256SUMS.txt). **Settings → About** checks the latest stable GitHub release and selects a package matching your architecture, installation type and renderer.
 
-> **Coming from Kelivo or an early preview?** Keep the old app and save unsent drafts separately. Under **Settings → Backup**, include chats, attachments and settings, enable **Encrypt backups** and choose **Backup Now**. Save the password. Use **Import Backup File** in an empty Jelivo installation, restart and verify your data before pairing again. You can keep both apps installed. Use separate data directories. Review any restored cloud backup paths.
+> **Coming from Kelivo, Cuplivo or an early preview?** Keep the old app and save unsent drafts separately. Under **Settings → Backup**, include chats, attachments and settings, enable **Encrypt backups** and choose **Backup Now**. Save the password. Use **Import Backup File** in an empty Jelivo installation, restart and verify your data before pairing again. You can keep these apps installed side by side. Use separate data directories. Review any restored cloud backup paths.
 
-## Get started
+## 🧭 Get started
 
 1. Open **Settings → Providers**. All providers start disabled. Choose a service, enter your key, fetch or add models, enable the provider and select a model.
 2. Create a folder under an assistant and start a chat there, or move an existing chat into it. Archive older conversations to hide them from the regular list.
 3. Connect two trusted devices to the same LAN. Open **Settings → Backup**. On the **Backup & Restore** page, choose **LAN sync** for a manual exchange or **Foreground auto-sync** for an ongoing connection. Select the same mode on both devices.
 4. Choose **Create code** on the PC. On Android, tap **Scan QR**, then **Join and sync**. Either device can also enter a code manually. Codes expire in two minutes. For incremental and automatic sync, allow attachments on both sides before pairing if needed. Keep both apps open until the transfer finishes.
 
-## What Jelivo adds
+## ✨ What Jelivo adds
 
 ### Encrypted LAN sync
 
@@ -99,22 +102,24 @@ All three APKs require Android 7.0 (API 24) or later. Select the one matching yo
 
 Multi-provider chat, assistants, memory, prompts, world books, reasoning, Markdown and math, speech, web search, an in-app browser, MCP tools, workspaces, scheduled tasks, local snapshots, WebDAV and S3 backups. Requests are sent to the models and third-party services you configure. Windows workspace commands run as your user, so review tool permissions carefully.
 
-## Sponsors and support
-
-<a href="https://naapi.cc"><img align="right" width="86" src="assets/icons/naapi.png" alt="钠API" /></a>
+## 💖 Sponsors and support
 
 ### Thank you to 钠API for sponsoring Jelivo
 
-[钠API · naapi.cc](https://naapi.cc) offers an OpenAI-compatible gateway to models from OpenAI, Anthropic, Google and others with a single key, usage-based billing and automatic route failover.
-
-[The new 钠API site · a17.top](https://a17.top) supports OpenAI Chat and Responses, Anthropic Messages and Gemini. It has a model catalog and [developer documentation](https://a17.top/docs). **Credits are separate between the sites.** Create a key on the site you plan to use.
-
-| Preset | API base URL |
-| --- | --- |
-| 钠API | `https://naapi.cc/v1` |
-| 钠API (new site) | `https://a17.top/v1` |
-
-Both appear directly after official APIs, at the top of the third-party list. Both start disabled. Refer to each site for current pricing and availability.
+<table>
+<tr>
+<td width="180" align="center" valign="middle">
+  <a href="https://naapi.cc"><img src="assets/icons/naapi.png" alt="钠API" width="150"></a><br />
+  <b><a href="https://naapi.cc">钠API</a></b>
+</td>
+<td valign="middle">
+  <p><a href="https://naapi.cc">钠API · naapi.cc</a> offers an OpenAI-compatible gateway to models from OpenAI, Anthropic, Google and others with a single key, usage-based billing and automatic route failover.</p>
+  <p><a href="https://a17.top">The new 钠API site · a17.top</a> supports OpenAI Chat and Responses, Anthropic Messages and Gemini. It has a model catalog and <a href="https://a17.top/docs">developer documentation</a>. <strong>Credits are separate between the sites.</strong> Create a key on the site you plan to use.</p>
+  <p><a href="https://naapi.cc/contact/qqgroup.png"><img src="https://img.shields.io/badge/QQ%20Group-1046028388-0366CC?style=for-the-badge&amp;logo=qq&amp;logoColor=white" alt="钠API QQ group 1046028388 · Open the official QR code"></a></p>
+  <p>Both appear directly after official APIs, at the top of the third-party list. Both start disabled. Refer to each site for current pricing and availability.</p>
+</td>
+</tr>
+</table>
 
 ### Thanks to the sponsors of upstream Kelivo
 
@@ -185,11 +190,16 @@ The following acknowledgments are reproduced from Kelivo 1.3.11. References to �
 
 ### Support Jelivo via WeChat
 
-Scan the developer’s WeChat donation code below or find it in **About → Support Jelivo**. Thank you for supporting development.
+<table>
+<tr>
+<td width="240" align="center" valign="middle">
+  <img src="assets/jelivo-wechat.png" width="216" alt="WeChat donation code for the Jelivo developer" />
+</td>
+<td valign="middle">Scan the developer’s WeChat donation code or find it in <strong>About → Support Jelivo</strong>. Thank you for supporting development.</td>
+</tr>
+</table>
 
-<img src="assets/jelivo-wechat.png" width="216" alt="WeChat donation code for the Jelivo developer" />
-
-## Feedback and upstream resources
+## 💬 Feedback and upstream resources
 
 **Jelivo has no separate website, QQ group or Discord server.** Use [Jelivo on GitHub](https://github.com/Thunder-Liu-bit/Jelivo) and [Jelivo Issues](https://github.com/Thunder-Liu-bit/Jelivo/issues/new/choose). For sync problems, include both versions, operating systems and sync mode. Redact keys, pairing codes and private chats.
 
@@ -197,7 +207,7 @@ The links below belong to **upstream Kelivo**. Please keep Jelivo-specific feedb
 
 [Kelivo official website](https://kelivo.psycheas.top/) · [Kelivo official QQ 1](https://qm.qq.com/q/OQaXetKssC) · [Kelivo official QQ 2](https://qm.qq.com/q/7t6VEqSXhm) · [Kelivo official QQ 3](https://qm.qq.com/q/ebEJBgvDMs) · [Kelivo official Discord](https://discord.gg/Tb8DyvvV5T)
 
-## Building from Source
+## 🔧 Building from Source
 
 Use Flutter 3.47.6, Dart 3.13.x and the Rust toolchain. Android builds need JDK 17, the Android SDK, NDK, CMake, Bash and tar. Windows builds need Visual Studio with the **Desktop development with C++** workload. See the [release guide](tool/release/README.md).
 
@@ -212,7 +222,21 @@ flutter run
 
 The Dart package name remains `Kelivo` to simplify upstream merges. Read [AGENTS.md](AGENTS.md) before contributing. This release targets Android and Windows x64.
 
-## Credits and license
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Run `dart format` on changed Dart files, then run these checks. See the [PR workflow](.github/workflows/pr-check.yml) for the full CI suite.
+
+```bash
+dart analyze --fatal-infos lib test integration_test tool
+flutter test
+```
+
+- **Bug reports and feature requests** can use the [Jelivo issue templates](https://github.com/Thunder-Liu-bit/Jelivo/issues/new/choose).
+- **UI changes** should follow the mobile and desktop layout guidance in [AGENTS.md](AGENTS.md#ui-and-localization).
+- **Localization** changes start with both the English and Chinese source strings. Follow the [localization workflow](tool/l10n/README.md) and commit the generated files with the source strings.
+- **Discussion** is welcome in Kelivo’s [Discord server](https://discord.gg/Tb8DyvvV5T) or [QQ group](https://qm.qq.com/q/OQaXetKssC).
+
+## 📄 Credits and license
 
 - [Kelivo](https://github.com/Chevey339/kelivo) is our direct upstream. Thank you to Chevey339 and all contributors. Each release identifies its matching upstream version.
 - [RikkaHub](https://github.com/rikkahub/rikkahub) inspired Kelivo’s UI and informed Jelivo’s folders and search. [Cuplivo](https://github.com/cuplivo/cuplivo) provided ideas for LAN sync and maintaining a community fork.

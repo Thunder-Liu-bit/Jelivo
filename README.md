@@ -10,6 +10,7 @@
 [![Kelivo 1.3.11](https://img.shields.io/badge/Kelivo-1.3.11-178576)](https://github.com/Chevey339/kelivo/releases/tag/v1.3.11)
 [![Android & Windows](https://img.shields.io/badge/Android_%C2%B7_Windows-1c3156)](https://github.com/Thunder-Liu-bit/Jelivo/releases)
 [![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-6c48b7)](LICENSE)
+[![Built with Flutter](https://img.shields.io/badge/built%20with-Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
 
 简体中文 · [English](README_EN.md) · [下载](https://github.com/Thunder-Liu-bit/Jelivo/releases/latest) · [迁移指南](JELIVO_COMPATIBILITY.md) · [反馈问题](https://github.com/Thunder-Liu-bit/Jelivo/issues)
 
@@ -28,6 +29,8 @@ Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独�
 
 ## 下载与迁移
 
+**与Kelivo、Cuplivo数据互通**。通过兼容的备份文件迁移聊天、附件和设置。从 Cuplivo 迁入时，请在「数据备份 → 备份目标」选择 Kelivo 后导出。各分支的专属数据能否恢复取决于目标版本。
+
 从 [GitHub Releases 下载最新版](https://github.com/Thunder-Liu-bit/Jelivo/releases/latest)。**多数安卓手机选 arm64-v8a，Windows 电脑选默认的 setup.exe。**
 
 | 设备 | 下载文件 | 如何使用 |
@@ -40,16 +43,16 @@ Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独�
 
 表内直链对应 **1.0.0**。三份 APK 最低系统版本均为 Android 7.0（API 24），请按处理器架构选择。Windows 版尚无 Authenticode 签名，系统可能提示未知发布者。可对照 [SHA-256 清单](https://github.com/Thunder-Liu-bit/Jelivo/releases/download/v1.0.0/SHA256SUMS.txt) 核验文件。应用在「设置 → 关于」从本仓库的最新正式 Release 检查更新，保留当前架构、安装方式和渲染版本。
 
-> **已在用 Kelivo 或早期测试版？** 保留旧应用，另存未发草稿，在「设置 → 数据备份」中勾选聊天、附件和设置，打开「加密备份」，点「立即备份」并保管好密码。在新安装的 Jelivo 中选「备份文件导入」，恢复并重启，核对会话、摘要、助手和文件后重新配对。两款应用可以并存，请分开使用数据目录。详见[迁移与同步规则](JELIVO_COMPATIBILITY.md)。
+> **已在用 Kelivo、Cuplivo 或早期测试版？** 保留旧应用，另存未发草稿，在「设置 → 数据备份」中勾选聊天、附件和设置，打开「加密备份」，点「立即备份」并保管好密码。在新安装的 Jelivo 中选「备份文件导入」，恢复并重启，核对会话、摘要、助手和文件后重新配对。这些应用可以并存，请分开使用数据目录。详见[迁移与同步规则](JELIVO_COMPATIBILITY.md)。
 
-## 第一次使用
+## 🧭 第一次使用
 
 1. 打开「设置 → 供应商」。全新安装时所有供应商默认关闭。先选一个服务，填写密钥，获取或添加模型，再启用供应商并选择模型。
 2. 在助手下创建文件夹。可以直接在文件夹内新建对话，也可以把已有对话移进去。暂时不用的对话归档后会从普通列表隐藏。
 3. 两台设备连到同一可信局域网，打开「设置 → 数据备份」。在「备份与恢复」页，手动传输点「局域网同步」，持续连接点「前台自动同步」。两端选择相同模式。
 4. 在电脑上点「创建配对码」，在安卓端点「扫码导入」，再点「加入并同步」。也可以在任一端手动输入配对码。配对码两分钟内有效。增量或自动同步如需传附件，配对前两端都要勾选。传输期间请勿切换到其他应用。
 
-## Jelivo 增加了什么
+## ✨ Jelivo 增加了什么
 
 ### 双端加密同步
 
@@ -99,22 +102,24 @@ Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独�
 
 多供应商与多模型对话、助手与记忆、提示词和世界书、深度思考、Markdown 与公式、语音、联网搜索、内置浏览器、MCP 工具、工作区、定时任务、本机快照、WebDAV 与 S3 备份。模型和第三方服务会按你的配置接收请求。Windows 工作区命令以当前用户权限执行，请核对工具授权。
 
-## 赞助与支持
-
-<a href="https://naapi.cc"><img align="right" width="86" src="assets/icons/naapi.png" alt="钠API" /></a>
+## 💖 赞助与支持
 
 ### 感谢钠API 赞助 Jelivo
 
-[钠API · naapi.cc](https://naapi.cc) 提供兼容 OpenAI 的模型网关。用一把密钥即可接入 OpenAI、Anthropic、Google 等厂商的模型，按量计费，支持多线路自动切换。
-
-[钠API 新站 · a17.top](https://a17.top) 支持 OpenAI Chat 与 Responses、Anthropic Messages 和 Gemini 协议，提供[开发文档](https://a17.top/docs)及模型广场。**新站与老站额度不通用**，请在对应站点创建密钥。
-
-| 内置供应商 | API 基础地址 |
-| --- | --- |
-| 钠API | `https://naapi.cc/v1` |
-| 钠API 新站 | `https://a17.top/v1` |
-
-两项紧跟在官方 API 之后，排在第三方服务的前两位。赞助不会自动开启服务。可用模型和价格以各站公布的信息为准。
+<table>
+<tr>
+<td width="180" align="center" valign="middle">
+  <a href="https://naapi.cc"><img src="assets/icons/naapi.png" alt="钠API" width="150"></a><br />
+  <b><a href="https://naapi.cc">钠API</a></b>
+</td>
+<td valign="middle">
+  <p><a href="https://naapi.cc">钠API · naapi.cc</a> 提供兼容 OpenAI 的模型网关。用一把密钥即可接入 OpenAI、Anthropic、Google 等厂商的模型，按量计费，支持多线路自动切换。</p>
+  <p><a href="https://a17.top">钠API 新站 · a17.top</a> 支持 OpenAI Chat 与 Responses、Anthropic Messages 和 Gemini 协议，提供<a href="https://a17.top/docs">开发文档</a>及模型广场。<strong>新站与老站额度不通用</strong>，请在对应站点创建密钥。</p>
+  <p><a href="https://naapi.cc/contact/qqgroup.png"><img src="https://img.shields.io/badge/QQ%20Group-1046028388-0366CC?style=for-the-badge&amp;logo=qq&amp;logoColor=white" alt="钠API QQ 群 1046028388 · 点击查看入群二维码"></a></p>
+  <p>两项紧跟在官方 API 之后，排在第三方服务的前两位。赞助不会自动开启服务。可用模型和价格以各站公布的信息为准。</p>
+</td>
+</tr>
+</table>
 
 ### 感谢支持上游 Kelivo 的供应商
 
@@ -185,11 +190,16 @@ Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独�
 
 ### 微信支持 Jelivo
 
-如果 Jelivo 帮你整理了对话或节省了来回搬运的时间，欢迎通过微信赞赏支持开发。也可以在应用「关于 → 支持 Jelivo」中查看同一张赞赏码。
+<table>
+<tr>
+<td width="240" align="center" valign="middle">
+  <img src="assets/jelivo-wechat.png" width="216" alt="Jelivo 开发者的微信赞赏码" />
+</td>
+<td valign="middle">如果 Jelivo 帮你整理了对话或节省了来回搬运的时间，欢迎通过微信赞赏支持开发。也可以在应用「关于 → 支持 Jelivo」中查看同一张赞赏码。</td>
+</tr>
+</table>
 
-<img src="assets/jelivo-wechat.png" width="216" alt="Jelivo 开发者的微信赞赏码" />
-
-## 反馈与上游资源
+## 💬 反馈与上游资源
 
 **Jelivo 暂无独立官网、QQ群或 Discord 频道。** 版本下载、问题反馈和功能建议请使用 [Jelivo GitHub](https://github.com/Thunder-Liu-bit/Jelivo) 与 [Issues](https://github.com/Thunder-Liu-bit/Jelivo/issues/new/choose)。报告同步问题时请写明两端版本、系统和同步模式，并遮盖密钥、配对码及私人聊天。
 
@@ -197,7 +207,7 @@ Jelivo 是基于 [Chevey339/Kelivo](https://github.com/Chevey339/kelivo) 的独�
 
 [Kelivo 官网](https://kelivo.psycheas.top/) · [Kelivo 官方 QQ 一群](https://qm.qq.com/q/OQaXetKssC) · [Kelivo 官方 QQ 二群](https://qm.qq.com/q/7t6VEqSXhm) · [Kelivo 官方 QQ 三群](https://qm.qq.com/q/ebEJBgvDMs) · [Kelivo 官方 Discord](https://discord.gg/Tb8DyvvV5T)
 
-## 从源码构建
+## 🔧 从源码构建
 
 使用 Flutter 3.47.6、Dart 3.13.x 和 Rust 工具链。Android 需要 JDK 17、Android SDK、NDK、CMake、Bash 和 tar。Windows 需要 Visual Studio 的「使用 C++ 的桌面开发」工作负载。构建细节见[发布指南](tool/release/README.md)。
 
@@ -212,7 +222,21 @@ flutter run
 
 Dart 内部包名保留为 `Kelivo`，便于合并上游更新。提交前请阅读 [AGENTS.md](AGENTS.md)。目前发布与验证范围为 Android 和 Windows x64。
 
-## 来源与许可证
+## 🤝 参与贡献
+
+欢迎提交 Issue 和 Pull Request。提交代码前，请用 `dart format` 格式化改动过的 Dart 文件，再运行以下检查。完整流程见 [PR 检查配置](.github/workflows/pr-check.yml)。
+
+```bash
+dart analyze --fatal-infos lib test integration_test tool
+flutter test
+```
+
+- **问题反馈与功能建议**　请使用 [Jelivo Issue 模板](https://github.com/Thunder-Liu-bit/Jelivo/issues/new/choose)。
+- **界面改动**　请遵循手机端和桌面端的布局规范，详见 [AGENTS.md](AGENTS.md#ui-and-localization)。
+- **本地化**　请同步更新英文和中文源文案，并按[本地化流程](tool/l10n/README.md)更新及提交生成文件。
+- **交流讨论**　欢迎加入Kelivo的[Discord群](https://discord.gg/Tb8DyvvV5T)或[QQ群](https://qm.qq.com/q/OQaXetKssC)。
+
+## 📄 来源与许可证
 
 - [Kelivo](https://github.com/Chevey339/kelivo) 是 Jelivo 的直接上游。感谢 Chevey339 和所有贡献者。每个 Jelivo 正式版都在发布说明中标明对应的 Kelivo 版本。
 - [RikkaHub](https://github.com/rikkahub/rikkahub) 启发了 Kelivo 的界面设计，也为我们的文件夹和搜索体验提供了参考。[Cuplivo](https://github.com/cuplivo/cuplivo) 为局域网同步和社区分支维护方式提供了参考。
