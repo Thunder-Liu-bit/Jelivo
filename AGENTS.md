@@ -25,6 +25,33 @@ flutter pub get --directory tool/l10n --enforce-lockfile
 flutter pub get --directory dependencies/markstream --enforce-lockfile
 ```
 
+## First investigation
+
+Start with one user action and its expected result. For example, how does a
+copied message link identify a particular revision? Read
+[ConversationLocation](lib/core/models/conversation_location.dart) alongside
+[its parsing tests](test/core/models/conversation_location_test.dart). After
+installing the dependencies above, run this check without an API key or paired device.
+
+```sh
+flutter test test/core/models/conversation_location_test.dart
+```
+
+Follow the [navigation tests](test/features/home/pages/home_location_test.dart)
+to see what happens when the linked revision is no longer selected. For a bug
+fix, reproduce the reported behavior in a focused test before changing the code.
+
+## Integrating Kelivo updates
+
+- Start an integration branch from the intended Jelivo commit. Identify the previous
+  Kelivo baseline from [JelivoProject](lib/core/jelivo_project.dart) and the release
+  history. Verify the target tag against the upstream remote. Kelivo and Jelivo
+  can have identically named tags pointing to different commits.
+- Compare the upstream changes since that baseline with Jelivo's changes over the
+  same paths. Review automatic merges too, especially database migrations, backup
+  filters, LAN sync, both layouts, provider defaults and platform identities.
+  Run the affected Jelivo regressions alongside the upstream checks.
+
 ## Where to change behavior
 
 | Task | Start here |
@@ -93,6 +120,10 @@ Include changed ARBs, `tool/l10n/state/*.json`, native resources and generated D
 - Backups use `BackupProvider` and [DataSync](lib/core/services/backup/data_sync.dart).
   Archive format and database schema versions evolve independently. Preserve restore
   staging, recovery checks and user consent for newer data. Use disposable fixtures.
+- For each new persisted field, decide separately whether it travels in a backup
+  and in incremental sync. Check [portable data filtering](lib/core/database/backup_portability.dart)
+  and the LAN change triggers. Test a change to that field alone, including the
+  receiving view and a restart. Verify device-only values stay local.
 
 ## Conversation folders and search
 
@@ -120,12 +151,16 @@ Include changed ARBs, `tool/l10n/state/*.json`, native resources and generated D
   [location parsing](test/core/models/conversation_location_test.dart)
   and [home navigation](test/features/home/pages/home_location_test.dart).
 
-## LAN sync on the fork
+## LAN sync
 
-On branches with [LAN sync](lib/core/services/backup/lan_sync.dart), the Android
-[backup page](lib/features/backup/pages/backup_page.dart) and Windows
-[backup pane](lib/desktop/setting/backup_pane.dart) open the same
-[dialog](lib/features/backup/lan_sync_dialog.dart). In the default KLAN1 mode each peer exports its selected backup
+The Android [backup page](lib/features/backup/pages/backup_page.dart) and Windows
+[backup pane](lib/desktop/setting/backup_pane.dart) share [LanSyncButton](lib/features/backup/lan_sync_dialog.dart).
+The manual dialog offers KLAN1 and KLAN2. [AutoLanDialog](lib/features/backup/auto_lan_dialog.dart)
+manages the foreground KLAN3 pair.
+
+### Manual backup exchange (KLAN1)
+
+In the [default manual mode](lib/core/services/backup/lan_sync.dart) each peer exports its selected backup
 scope and imports the other archive via `BackupProvider.restoreFromLocalFile` with
 `RestoreMode.merge`. The two merges can finish independently.
 
@@ -134,13 +169,14 @@ scope and imports the other archive via `BackupProvider.restoreFromLocalFile` wi
   encrypted `.kbackup` files and retain receipt and merge confirmations.
 - Preserve timeouts, size limits and cleanup on every exit. Allow retries only before
   merging starts. Keep the restart prompt after a successful local merge.
-- Run `flutter test test/lan_sync_encrypted_test.dart`. The exchange case skips without
-  a private IPv4 interface. On a trusted LAN, run `dart run test/lan_sync_smoke.dart`
-  separately for synthetic exchange, wrong key, disconnect and merge failure. Neither
-  check exercises a live database restore. For restore flow changes, verify both devices
+- Run `flutter test test/lan_sync_encrypted_test.dart test/lan_sync_reliability_test.dart`
+  for encrypted exchange, stalls, slow transfers and merge failures. Network cases
+  skip without a private IPv4 interface. On a trusted LAN, run `dart run test/lan_sync_smoke.dart`
+  separately for synthetic exchange, wrong key, disconnect and merge failure. These
+  checks use simulated restores. For restore flow changes, verify both devices
   after restart with disposable data.
 
-### Manual incremental chat sync (KLAN2 preview)
+### Manual incremental chat and settings sync (KLAN2 preview)
 
 - The [engine](lib/core/services/lan/lan_chat_sync.dart) uses a separate one-use
   [TLS channel](lib/core/services/lan/lan_channel.dart). Both peers explicitly select
@@ -207,7 +243,7 @@ scope and imports the other archive via `BackupProvider.restoreFromLocalFile` wi
   Verify the open model picker, an already-open editor, offline edits and a
   restart with synthetic accounts. Compare the new backup scope on both devices.
 
-### Foreground automatic sync (KLAN3 preview)
+### Foreground automatic sync (KLAN3)
 
 - The [provider](lib/core/providers/auto_lan_provider.dart) owns one opt-in pair on
   Android and Windows. Keep automatic invitations separate from manual ones. Store
@@ -228,11 +264,23 @@ scope and imports the other archive via `BackupProvider.restoreFromLocalFile` wi
 - Keep the first eight official API presets ahead of third-party services.
   The two independent 钠API sites come next. All presets and new accounts
   start disabled. Keep explicit user choices on restore or sync. Mobile and
-  desktop must use the same preset IDs and localized names.
+  desktop share [preset IDs and localized names](lib/features/provider/provider_presets.dart).
+  Preserve the stable keys in `SettingsProvider.builtInProviderKeysInOrder`.
 - Keep the Jelivo repository, feedback, release and supporter links distinct
-  from upstream Kelivo community resources. Only link Jelivo releases from
-  the updater. Never carry over upstream store IDs or signing material.
-- Check the [provider presets](test/features/provider/jelivo_preset_test.dart),
+  from upstream Kelivo community resources. Use `JelivoProject.appIcon` on both
+  About screens and in the Windows title bar and tray. The [updater](lib/core/services/update/update_manifest.dart)
+  defines its own GitHub path and asset names. Match them to Jelivo Releases.
+  Never carry over upstream store IDs or signing material.
+- Keep [Chinese](README.md) and [English](README_EN.md) documentation aligned.
+  Check [interface languages](lib/l10n/app_language.dart) separately from
+  [translation presets](lib/core/models/translation_language.dart). Describe backup
+  migration and live pairing limits using the [compatibility guide](JELIVO_COMPATIBILITY.md).
+- For a new release, increment both version and build, update the Kelivo baseline
+  and add matching Markdown and bilingual JSON notes under `docs/releases/`.
+  Run `python tool/release/prepare.py` without a directory for the read-only CI
+  metadata check. Keep published tags and binaries unchanged. Ship fixes in a new release.
+- Check the [Windows title bar](test/desktop/jelivo_window_brand_test.dart),
+  [provider presets](test/features/provider/jelivo_preset_test.dart),
   [update logic](test/core/services/update/), [update UI](test/features/update/)
   and [release metadata](tool/release/prepare.py) before publishing.
 
@@ -259,6 +307,10 @@ cd ../..
 - **Major integrations** — run the full `flutter test` suite in the root and again in
   `dependencies/markstream/`. PRs to `master` also check formatting, regenerated l10n
   output, translation freshness and the Python tests for localization and AppImage packaging.
+- **Windows** — run separate Flutter builds and test invocations sequentially in
+  a shared checkout to avoid contention over native libraries. When comparing
+  failures, use the same environment and match test paths, full names and failure
+  details against the base commit. Report skips separately.
 - **Performance** — `test/perf/*_bench.dart` reports timings outside default test discovery.
   Run a benchmark explicitly, e.g. `flutter test test/perf/timeline_scroll_bench.dart`.
   Use assertion-based tests for regressions.
